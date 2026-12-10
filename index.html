@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StoryForge - 創作者のためのオールインワン設定制作ツール</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-bg: #0f172a;
+    --sidebar-text: #f1f5f9;
+    --accent: #0ea5e9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+  }
+
+  /* ヘッダー */
+  header {
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  .logo span { color: var(--accent); }
+  .header-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-outline { background: transparent; border: 1px solid #475569; color: #f1f5f9; }
+  .btn-outline:hover { background: #1e293b; }
+  .btn-light { background: #f1f5f9; color: var(--text-main); border: 1px solid var(--border); }
+  .btn-light:hover { background: #e2e8f0; }
+  .btn-danger { background: #ef4444; color: #fff; }
+  .btn-danger:hover { background: #dc2626; }
+
+  /* レイアウト */
+  .app-container {
+    display: flex;
+    min-height: calc(100vh - 54px);
+  }
+
+  /* サイドバー */
+  nav.sidebar {
+    width: 240px;
+    background: #1e293b;
+    color: #cbd5e1;
+    padding: 1rem 0;
+    flex-shrink: 0;
+  }
+  .nav-section-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    padding: 0.75rem 1.25rem 0.25rem;
+    font-weight: 700;
+  }
+  .nav-item {
+    padding: 0.65rem 1.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    transition: background 0.15s;
+  }
+  .nav-item:hover { background: #334155; color: #fff; }
+  .nav-item.active {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+  }
+  .badge {
+    font-size: 0.65rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: #334155;
+    color: #94a3b8;
+  }
+  .badge-ready { background: #0284c7; color: #fff; }
+
+  /* メインエリア */
+  main {
+    flex: 1;
+    padding: 1.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* トップページ（ヒーロー＆カード） */
+  .hero {
+    background: linear-gradient(135deg, #1e293b 0%, #312e81 100%);
+    color: #fff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .hero h1 { font-size: 1.75rem; margin-bottom: 0.75rem; }
+  .hero p { color: #cbd5e1; max-width: 720px; margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .tool-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+    border-color: var(--primary);
+  }
+  .tool-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; }
+  .tool-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+
+  /* フォーム＆カードUI */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border);
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+
+  .form-group { margin-bottom: 0.85rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.25rem; }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: #fff;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+  }
+
+  /* キャラカード */
+  .char-card {
+    border-left: 4px solid var(--primary);
+    position: relative;
+  }
+  .char-meta { font-size: 0.8rem; color: var(--primary); font-weight: 700; margin-bottom: 0.25rem; }
+  .char-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .char-desc { font-size: 0.85rem; color: var(--text-muted); white-space: pre-wrap; }
+
+  /* 相関図キャンバス */
+  .relation-board {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    background-color: #f1f5f9;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    user-select: none;
+  }
+  .rel-node {
+    position: absolute;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+    min-width: 110px;
+    text-align: center;
+    cursor: grab;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+    z-index: 10;
+  }
+  .rel-node:active { cursor: grabbing; }
+  .rel-node-title { font-weight: 700; font-size: 0.9rem; }
+  .rel-node-sub { font-size: 0.7rem; color: var(--text-muted); }
+  svg.rel-lines {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* 語彙リスト */
+  .vocab-tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin: 0.25rem;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .vocab-tag:hover { background: #c7d2fe; }
+
+  /* トースト通知 */
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 999;
+  }
+  #toast.show { opacity: 1; }
+
+  @media (max-width: 768px) {
+    .app-container { flex-direction: column; }
+    nav.sidebar { width: 100%; display: flex; overflow-x: auto; padding: 0.5rem; }
+    .nav-section-title { display: none; }
+    .nav-item { white-space: nowrap; padding: 0.5rem 0.85rem; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="switchView('home')">
+    ✦ Story<span>Forge</span>
+  </div>
+  <div class="header-actions">
+    <span id="project-badge" style="font-size:0.8rem; color:#94a3b8; margin-right:0.5rem;">自動保存中</span>
+    <button class="btn btn-outline" onclick="loadSampleData()">サンプル読込</button>
+    <button class="btn btn-outline" onclick="exportJSON()">JSON保存</button>
+    <label class="btn btn-outline" style="margin:0;">
+      JSON読込 <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)">
+    </label>
+  </div>
+</header>
+
+<div class="app-container">
+  <nav class="sidebar">
+    <div class="nav-section-title">メニュー</div>
+    <div class="nav-item active" data-target="home" onclick="switchView('home')">🏠 トップ・ツール一覧</div>
+
+    <div class="nav-section-title">キャラクター・関係</div>
+    <div class="nav-item" data-target="char" onclick="switchView('char')">
+      👤 キャラ履歴書 <span class="badge badge-ready">稼働中</span>
+    </div>
+    <div class="nav-item" data-target="relation" onclick="switchView('relation')">
+      🔗 相関図メーカー <span class="badge badge-ready">稼働中</span>
+    </div>
+    <div class="nav-item" data-target="deep-rel" onclick="switchView('deep-rel')">
+      📜 詳細関係図 <span class="badge">準備中</span>
+    </div>
+    <div class="nav-item" data-target="member" onclick="switchView('member')">
+      📋 構成員メーカー <span class="badge">準備中</span>
+    </div>
+
+    <div class="nav-section-title">世界・組織・空間</div>
+    <div class="nav-item" data-target="org" onclick="switchView('org')">
+      🏛️ 組織図メーカー <span class="badge">準備中</span>
+    </div>
+    <div class="nav-item" data-target="map" onclick="switchView('map')">
+      🗺️ マップメーカー <span class="badge">準備中</span>
+    </div>
+
+    <div class="nav-section-title">構成・執筆支援</div>
+    <div class="nav-item" data-target="plot" onclick="switchView('plot')">
+      🎬 プロット・各話リスト <span class="badge badge-ready">稼働中</span>
+    </div>
+    <div class="nav-item" data-target="vocab" onclick="switchView('vocab')">
+      📖 創作向け語彙リスト <span class="badge badge-ready">稼働中</span>
+    </div>
+  </nav>
+
+  <main>
