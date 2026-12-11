@@ -373,7 +373,7 @@
       // ② LoreGraph 相関図データ
       relData: {
         title: '蒼穹のクロニクル 相関図',
-        darkMode: true,
+        darkMode: false,
         showGrid: true,
         viewport: { x: 40, y: 40, scale: 0.9 },
         groups: [
@@ -439,6 +439,7 @@
       // ⑤ ATLAS ARCHITECT マップデータ
       mapData: {
         mapMode: 'world',
+        darkMode: false,
         title: 'アストレア大陸・王都周辺図',
         gridType: 'hex',
         snapToGrid: true,
@@ -564,7 +565,7 @@
   // =====================================================================
   // 3. GLOBAL STATE & STORAGE
   // =====================================================================
-  const STORAGE_KEY = 'ssm_creator_studio_v2';
+  const STORAGE_KEY = 'ssm_creator_studio_v3';
   let state = {
     page: 'portal',
     activeTool: 'char',
@@ -573,6 +574,9 @@
     selectedCharId: 'c1',
     selectedDeepId: 'dr1',
     orgTab: 'tree', // 'tree' | 'roster'
+    orgRosterSort: 'added', // 'added' | 'name' | 'org'
+    mapInspOpen: true,
+    mapUi: null,
     vocabTab: 'dict', // 'dict' | 'my'
     vocabCatFilter: 'すべて',
     vocabQuery: ''
@@ -580,12 +584,23 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      let raw = localStorage.getItem(STORAGE_KEY);
+      let migrated = false;
+      if (!raw) {
+        raw = localStorage.getItem('ssm_creator_studio_v2');
+        migrated = !!raw;
+      }
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
           state.projects = parsed.projects;
           state.activeProjectId = parsed.activeProjectId || parsed.projects[0].id;
+          if (migrated) {
+            state.projects.forEach(pr => {
+              if (pr.relData) pr.relData.darkMode = false;
+              if (pr.mapData) pr.mapData.darkMode = false;
+            });
+          }
         }
       }
     } catch (e) {}
@@ -1211,9 +1226,13 @@
   // TOOL 2: 相関図メーカー (LoreGraph Engine, Ad-Free + Char Sheet Import)
   // =====================================================================
   function renderRelTool(main, p) {
-    if (!p.relData) p.relData = { title: p.name, darkMode: true, showGrid: true, viewport: { x: 40, y: 40, scale: 1 }, nodes: [], edges: [], groups: [] };
+    if (window._relAbort) window._relAbort.abort();
+    const relAc = new AbortController();
+    window._relAbort = relAc;
+
+    if (!p.relData) p.relData = { title: p.name, darkMode: false, showGrid: true, viewport: { x: 40, y: 40, scale: 1 }, nodes: [], edges: [], groups: [] };
     const rState = p.relData;
-    const isDark = rState.darkMode !== false;
+    const isDark = rState.darkMode === true;
 
     const EDGE_COLOR_PRESETS = [
       { name: '敵対・恋愛 (赤)', hex: '#ef4444' },
@@ -1232,6 +1251,7 @@
       leftOpen: false, rightOpen: window.innerWidth >= 900,
       draggingNodeId: null, draggingGroupId: null, resizingGroupId: null,
       isDraggingCanvas: false, drawingEdgeFromId: null,
+      pointerDownOnCanvas: false,
       dragStartClient: { x: 0, y: 0 }, dragStartVp: { x: 0, y: 0 },
       dragOffset: { x: 0, y: 0 }, groupChildIds: [], moved: false
     };
@@ -1307,6 +1327,17 @@
       document.getElementById('lg-ztext').textContent = `${Math.round(rState.viewport.scale * 100)}%`;
     }
 
+    function zoomAt(clientX, clientY, newScale) {
+      const rect = canvasEl.getBoundingClientRect();
+      const clamped = Math.min(2.5, Math.max(0.25, newScale));
+      const wx = (clientX - rect.left - rState.viewport.x) / rState.viewport.scale;
+      const wy = (clientY - rect.top - rState.viewport.y) / rState.viewport.scale;
+      rState.viewport.scale = clamped;
+      rState.viewport.x = clientX - rect.left - wx * clamped;
+      rState.viewport.y = clientY - rect.top - wy * clamped;
+      updateVp();
+    }
+
     function s2w(cx, cy) {
       const rect = canvasEl.getBoundingClientRect();
       return { x: (cx - rect.left - rState.viewport.x) / rState.viewport.scale, y: (cy - rect.top - rState.viewport.y) / rState.viewport.scale };
@@ -1347,7 +1378,7 @@
           </div>
         `;
         el.addEventListener('pointerdown', (e) => {
-          e.stopPropagation(); ui.moved = false;
+          e.stopPropagation(); ui.moved = false; ui.pointerDownOnCanvas = true;
           ui.selectedType = 'group'; ui.selectedId = g.id;
           if (e.target.closest('.lg-gresize')) { ui.resizingGroupId = g.id; }
           else {
@@ -1381,7 +1412,7 @@
           <div class="p-2.5 flex items-center gap-2">
             ${av}
             <div class="min-w-0 flex-1">
-              <div class="text-[9px] font-bold ${isOrg ? 'text-amber-500' : 'text-indigo-400'}">${isOrg ? '組織' : '人物'}</div>
+              <div class="text-[9px] font-bold ${isOrg ? 'text-amber-500' : 'text-indigo-500'}">${isOrg ? '組織' : '人物'}</div>
               <div class="font-bold text-xs truncate">${esc(n.name)}</div>
               <div class="text-[10px] opacity-70 truncate">${esc(n.subtitle || '')}</div>
             </div>
@@ -1391,7 +1422,7 @@
           </div>
         `;
         el.addEventListener('pointerdown', (e) => {
-          e.stopPropagation(); ui.moved = false;
+          e.stopPropagation(); ui.moved = false; ui.pointerDownOnCanvas = true;
           if (e.target.closest('.lg-conn-handle')) { ui.drawingEdgeFromId = n.id; return; }
           if (ui.connectMode) {
             if (!ui.connectSourceId) { ui.connectSourceId = n.id; document.getElementById('lg-connect-text').textContent = `「${n.name}」→ 接続先をタップ`; renderLgNodes(); }
@@ -1487,7 +1518,7 @@
       const panel = document.getElementById('lg-right-panel');
       const inCls = `w-full px-2.5 py-1.5 rounded-lg border text-xs ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`;
       if (!ui.selectedType || !ui.selectedId) {
-        panel.innerHTML = `<div class="text-xs opacity-60 text-center py-8">要素をタップすると編集できます。<br><br>「+ 履歴書キャラ追加」で①で作成したキャラを呼び出せます。</div>`;
+        panel.innerHTML = `<div class="text-xs opacity-60 text-center py-8">要素をタップすると編集できます。<br><br>「+ 履歴書キャラ追加」で①で作成したキャラを呼び出せます。<br><br>ホイールや2本指ピンチで拡大縮小できます。</div>`;
         return;
       }
       if (ui.selectedType === 'node') {
@@ -1567,14 +1598,46 @@
       }
     }
 
-    // Canvas Pointer Events
+    // Two-finger pinch & single-pointer pan/drag
+    const activePtrs = new Map();
+    let pinchLast = null;
+
     canvasEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      ui.pointerDownOnCanvas = true;
+      if (activePtrs.size === 2) {
+        ui.isDraggingCanvas = false;
+        const pts = [...activePtrs.values()];
+        pinchLast = {
+          dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+          midX: (pts[0].x + pts[1].x) / 2,
+          midY: (pts[0].y + pts[1].y) / 2
+        };
+        return;
+      }
       ui.moved = false; ui.isDraggingCanvas = true;
       ui.dragStartClient = { x: e.clientX, y: e.clientY };
       ui.dragStartVp = { ...rState.viewport };
     });
+
     window.addEventListener('pointermove', (e) => {
       if (state.activeTool !== 'rel') return;
+      if (activePtrs.has(e.pointerId)) activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePtrs.size === 2 && pinchLast) {
+        const pts = [...activePtrs.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
+        if (pinchLast.dist > 5) {
+          const factor = dist / pinchLast.dist;
+          rState.viewport.x += (midX - pinchLast.midX);
+          rState.viewport.y += (midY - pinchLast.midY);
+          zoomAt(midX, midY, rState.viewport.scale * factor);
+        }
+        pinchLast = { dist, midX, midY };
+        ui.moved = true;
+        return;
+      }
       if (ui.isDraggingCanvas) {
         const dx = e.clientX - ui.dragStartClient.x, dy = e.clientY - ui.dragStartClient.y;
         if (Math.hypot(dx, dy) > 4) ui.moved = true;
@@ -1609,9 +1672,15 @@
         const tl = document.getElementById('lg-temp-edge'); tl.classList.remove('hidden');
         tl.setAttribute('d', `M ${s.x + 88} ${s.y + 37} L ${wp.x} ${wp.y}`);
       }
-    });
+    }, { signal: relAc.signal });
+
     window.addEventListener('pointerup', (e) => {
+      activePtrs.delete(e.pointerId);
+      if (activePtrs.size < 2) pinchLast = null;
       if (state.activeTool !== 'rel') return;
+      if (!ui.pointerDownOnCanvas) return;
+      ui.pointerDownOnCanvas = false;
+
       if (ui.isDraggingCanvas) {
         ui.isDraggingCanvas = false;
         if (!ui.moved) { ui.selectedType = null; ui.selectedId = null; renderLgAll(); }
@@ -1632,19 +1701,25 @@
         }
         ui.drawingEdgeFromId = null;
       }
-    });
+    }, { signal: relAc.signal });
+
+    window.addEventListener('pointercancel', (e) => { activePtrs.delete(e.pointerId); if (activePtrs.size < 2) pinchLast = null; }, { signal: relAc.signal });
+
+    let relWheelTimer = null;
     canvasEl.addEventListener('wheel', (e) => {
       e.preventDefault();
-      rState.viewport.scale = Math.min(2.2, Math.max(0.3, +(rState.viewport.scale + (e.deltaY < 0 ? 0.1 : -0.1)).toFixed(2)));
-      updateVp(); saveState();
+      const factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0022));
+      zoomAt(e.clientX, e.clientY, rState.viewport.scale * factor);
+      clearTimeout(relWheelTimer);
+      relWheelTimer = setTimeout(saveState, 250);
     }, { passive: false });
 
     // Toolbar actions
     document.getElementById('lg-left-btn').onclick = () => { ui.leftOpen = !ui.leftOpen; document.getElementById('lg-left-panel').classList.toggle('hidden', !ui.leftOpen); };
     document.getElementById('lg-right-btn').onclick = () => { ui.rightOpen = !ui.rightOpen; document.getElementById('lg-right-panel').classList.toggle('hidden', !ui.rightOpen); document.getElementById('lg-right-panel').classList.toggle('flex', ui.rightOpen); };
     document.getElementById('lg-theme-btn').onclick = () => { rState.darkMode = !isDark; saveState(); renderWorkspace(); };
-    document.getElementById('lg-zin').onclick = () => { rState.viewport.scale = Math.min(2.2, +(rState.viewport.scale + 0.15).toFixed(2)); updateVp(); saveState(); };
-    document.getElementById('lg-zout').onclick = () => { rState.viewport.scale = Math.max(0.3, +(rState.viewport.scale - 0.15).toFixed(2)); updateVp(); saveState(); };
+    document.getElementById('lg-zin').onclick = () => { const r = canvasEl.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, rState.viewport.scale * 1.15); saveState(); };
+    document.getElementById('lg-zout').onclick = () => { const r = canvasEl.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, rState.viewport.scale / 1.15); saveState(); };
     document.getElementById('lg-fit').onclick = () => { rState.viewport = { x: 40, y: 40, scale: 0.9 }; updateVp(); saveState(); };
     document.getElementById('lg-add-person').onclick = () => {
       const n = { id: 'rn_' + Date.now(), type: 'person', name: '新しい人物', subtitle: '役割', icon: '🧑', imageUrl: '', color: '#6366f1', x: 160, y: 160, memo: '' };
@@ -1898,57 +1973,85 @@
   // TOOL 4: 組織図＆構成員メーカー (Visual Tree Diagram + Integrated Roster)
   // =====================================================================
   function renderOrgTool(main, p) {
-    if (!p.org) p.org = { nodes: [], history: [], roster: [] };
-    if (!p.org.roster) p.org.roster = [];
+    if (window._orgAbort) window._orgAbort.abort();
+    const orgAc = new AbortController();
+    window._orgAbort = orgAc;
 
-    // Recursive tree HTML builder (visual diagram like standard org chart templates)
-    function buildTreeHtml(parentId) {
-      const children = p.org.nodes.filter(n => (n.parentId || null) === parentId);
-      if (children.length === 0) return '';
-      return `
-        <div class="flex flex-wrap justify-center gap-6 pt-6 relative">
-          ${children.map(node => {
-            const subHtml = buildTreeHtml(node.id);
-            const members = (node.memberIds || []).map(cid => p.characters.find(c => c.id === cid)).filter(Boolean);
-            const rosterMembers = p.org.roster.filter(r => r.orgNodeId === node.id);
-            return `
-              <div class="flex flex-col items-center relative">
-                ${parentId ? `<div class="w-0.5 h-6 bg-slate-300 -mt-6"></div>` : ''}
-                <div data-drop-org="${node.id}" class="w-64 bg-white rounded-2xl border-2 shadow-sm hover:shadow-md transition overflow-hidden text-left" style="border-color:${esc(node.color || '#10b981')}">
-                  <div class="px-3.5 py-2 flex items-center justify-between text-white text-xs font-bold" style="background:${esc(node.color || '#10b981')}">
-                    <span>${esc(node.kind || '組織')}・${esc(node.rank || '')}</span>
-                    <div class="flex items-center gap-1">
-                      <button data-add-sub="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]" title="配下の部隊/組織を追加">+ 配下</button>
-                      <button data-edit-org="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]">編集</button>
-                    </div>
-                  </div>
-                  <div class="p-3 space-y-2">
-                    <div class="font-bold text-sm text-slate-900">${esc(node.title)}</div>
-                    <div class="text-[11px] text-slate-500 leading-snug">${esc(node.purpose || '目的未設定')}</div>
-                    <div class="text-[10px] text-slate-400">拠点: ${esc(node.base || '-')} / 規模: ${esc(node.scale || '-')}</div>
-                    <div class="pt-1.5 border-t border-slate-100">
-                      <div class="text-[10px] font-bold text-slate-400 mb-1">所属メンバー (${members.length + rosterMembers.length})</div>
-                      <div class="flex flex-wrap gap-1">
-                        ${members.map(m => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 text-[11px] font-semibold">${esc(m.name)} <button data-rm-om="${node.id}:${m.id}" class="text-indigo-400 hover:text-rose-600">×</button></span>`).join('')}
-                        ${rosterMembers.map(r => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 text-[11px]">${esc(r.name)}</span>`).join('')}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                ${subHtml ? `<div class="w-0.5 h-6 bg-slate-300"></div><div class="border-t-2 border-slate-300 px-2">${subHtml}</div>` : ''}
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
+    if (!p.org) p.org = { nodes: [], history: [], roster: [], layoutDir: 'vertical', vp: { x: 24, y: 24, scale: 1 } };
+    if (!p.org.roster) p.org.roster = [];
+    if (!p.org.layoutDir) p.org.layoutDir = 'vertical';
+    if (!p.org.vp) p.org.vp = { x: 24, y: 24, scale: 1 };
+
+    const CARD_W = 248, CARD_H = 165, GAP_X = 42, GAP_Y = 64;
+
+    function layoutOrgTree(dir = p.org.layoutDir) {
+      p.org.layoutDir = dir;
+      const nodes = p.org.nodes;
+      if (!nodes.length) return;
+      const byParent = {};
+      nodes.forEach(n => {
+        const pid = (n.parentId && nodes.some(x => x.id === n.parentId)) ? n.parentId : '__root__';
+        (byParent[pid] ||= []).push(n);
+      });
+
+      function measure(id) {
+        const ch = byParent[id] || [];
+        if (!ch.length) return dir === 'vertical' ? CARD_W : CARD_H;
+        const sum = ch.reduce((acc, c) => acc + measure(c.id), 0) + GAP_X * (ch.length - 1);
+        return Math.max(dir === 'vertical' ? CARD_W : CARD_H, sum);
+      }
+
+      function place(id, startOffset, depth) {
+        const ch = byParent[id] || [];
+        let cursor = startOffset;
+        ch.forEach(node => {
+          const span = measure(node.id);
+          if (dir === 'vertical') {
+            node.x = Math.round(cursor + span / 2 - CARD_W / 2);
+            node.y = Math.round(24 + depth * (CARD_H + GAP_Y));
+          } else {
+            node.x = Math.round(24 + depth * (CARD_W + GAP_X + 28));
+            node.y = Math.round(cursor + span / 2 - CARD_H / 2);
+          }
+          place(node.id, cursor, depth + 1);
+          cursor += span + GAP_X;
+        });
+      }
+      place('__root__', 24, 0);
     }
+
+    if (p.org.nodes.some(n => typeof n.x !== 'number' || typeof n.y !== 'number')) {
+      layoutOrgTree(p.org.layoutDir);
+    }
+
+    function getSortedRoster() {
+      const list = [...p.org.roster];
+      if (state.orgRosterSort === 'name') {
+        list.sort((a, b) => {
+          if (!a.name && b.name) return 1;
+          if (a.name && !b.name) return -1;
+          return (a.name || '').localeCompare(b.name || '', 'ja');
+        });
+      } else if (state.orgRosterSort === 'org') {
+        const orgOrder = new Map(p.org.nodes.map((n, i) => [n.id, i]));
+        list.sort((a, b) => {
+          const ia = orgOrder.has(a.orgNodeId) ? orgOrder.get(a.orgNodeId) : 9999;
+          const ib = orgOrder.has(b.orgNodeId) ? orgOrder.get(b.orgNodeId) : 9999;
+          if (ia !== ib) return ia - ib;
+          return (a.name || '').localeCompare(b.name || '', 'ja');
+        });
+      }
+      return list;
+    }
+
+    const sortedRoster = getSortedRoster();
 
     main.innerHTML = `
       <div class="max-w-7xl mx-auto space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-bold text-slate-900">④ 組織図＆構成員メーカー</h2>
-            <p class="text-xs text-slate-500">階層ツリー図（組織下の部隊・支部追加対応）と、組織内構成員の一覧・昇格機能を統合</p>
+            <p class="text-xs text-slate-500">組織カードの自由ドラッグ移動・横並び配置・縦/横ツリー整列と、構成員一覧の並べ替えに対応</p>
           </div>
           <div class="flex bg-white p-1 rounded-xl border border-slate-200">
             <button data-otab="tree" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${state.orgTab === 'tree' ? 'bg-emerald-600 text-white' : 'text-slate-600'}">組織ツリー図</button>
@@ -1959,7 +2062,11 @@
         ${state.orgTab === 'tree' ? `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-3 bg-white p-4 rounded-2xl border border-slate-200 h-fit space-y-3">
-              <button id="org-add-root" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ トップ組織を追加</button>
+              <button id="org-add-root" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ 組織を追加</button>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="org-align-v" class="py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold ${p.org.layoutDir === 'vertical' ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'text-slate-600'}">縦ツリー整列</button>
+                <button id="org-align-h" class="py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold ${p.org.layoutDir === 'horizontal' ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'text-slate-600'}">横ツリー整列</button>
+              </div>
               <h3 class="font-bold text-xs text-slate-700 pt-2 border-t">配属可能なキャラ（ドラッグ可）</h3>
               <div class="space-y-1.5">
                 ${p.characters.map(c => `
@@ -1972,8 +2079,18 @@
             </div>
 
             <div class="lg:col-span-9 space-y-4">
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 overflow-x-auto min-h-[340px]">
-                ${p.org.nodes.length === 0 ? `<div class="text-center text-sm text-slate-400 py-16">「+ トップ組織を追加」から階層図を作成できます。</div>` : buildTreeHtml(null)}
+              <div id="org-canvas" class="relative bg-white rounded-2xl border border-slate-200 overflow-hidden h-[540px] canvas-grid-light cursor-grab active:cursor-grabbing no-select" style="touch-action:none;">
+                ${p.org.nodes.length === 0 ? `<div class="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">「+ 組織を追加」から階層図を作成できます。カードは自由にドラッグ移動できます。</div>` : ''}
+                <div id="org-world" class="absolute top-0 left-0 origin-top-left pointer-events-none" style="width:4000px;height:4000px;">
+                  <svg id="org-edges-svg" class="absolute inset-0 w-full h-full overflow-visible pointer-events-none"></svg>
+                  <div id="org-nodes-layer" class="absolute inset-0 pointer-events-none"></div>
+                </div>
+                <div class="absolute bottom-3 right-3 z-20 flex items-center gap-1 bg-white/95 border border-slate-200 p-1 rounded-xl shadow-md">
+                  <button id="org-zout" class="px-2 py-1 rounded-lg hover:bg-slate-100 text-xs font-bold">−</button>
+                  <span id="org-ztxt" class="text-xs font-mono w-10 text-center">100%</span>
+                  <button id="org-zin" class="px-2 py-1 rounded-lg hover:bg-slate-100 text-xs font-bold">＋</button>
+                  <button id="org-zfit" class="px-2 py-1 rounded-lg hover:bg-slate-100 text-[11px] font-bold">リセット</button>
+                </div>
               </div>
 
               <div class="bg-white p-5 rounded-2xl border border-slate-200">
@@ -1999,6 +2116,10 @@
             <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
               <p class="text-xs text-slate-600">組織内の構成員（一般隊員・モブ・生徒など）を表形式で一覧管理し、重要キャラは履歴書へ昇格できます。</p>
               <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs">
+                  <span class="px-2 text-[11px] font-bold text-slate-500">並び順:</span>
+                  ${[['added', '追加順'], ['name', '名簿順'], ['org', '組織順']].map(([k, l]) => `<button data-ros-sort="${k}" class="px-2.5 py-1 rounded-lg font-bold transition ${state.orgRosterSort === k ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">${l}</button>`).join('')}
+                </div>
                 <select id="ros-gen-style" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 font-semibold">
                   <option value="jp">日本人名</option><option value="west">西洋風</option><option value="fantasy">ファンタジー風</option><option value="sf">SF風</option>
                 </select>
@@ -2021,29 +2142,29 @@
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-sm">
-                  ${p.org.roster.map((r, idx) => `
+                  ${sortedRoster.map(r => `
                     <tr>
-                      <td class="p-2"><input data-r="${idx}:name" value="${esc(r.name)}" class="ros-in w-full px-2 py-1 rounded border border-transparent hover:border-slate-200 font-semibold" /></td>
+                      <td class="p-2"><input data-r="${r.id}:name" value="${esc(r.name)}" class="ros-in w-full px-2 py-1 rounded border border-transparent hover:border-slate-200 font-semibold" /></td>
                       <td class="p-2">
-                        <select data-r="${idx}:orgNodeId" class="ros-in w-full px-2 py-1 rounded border border-slate-200 text-xs">
+                        <select data-r="${r.id}:orgNodeId" class="ros-in w-full px-2 py-1 rounded border border-slate-200 text-xs">
                           <option value="">（未所属）</option>
                           ${p.org.nodes.map(on => `<option value="${on.id}" ${r.orgNodeId === on.id ? 'selected' : ''}>${esc(on.title)}</option>`).join('')}
                         </select>
                       </td>
-                      <td class="p-2"><input data-r="${idx}:role" value="${esc(r.role)}" class="ros-in w-full px-2 py-1 rounded border border-transparent hover:border-slate-200" /></td>
-                      <td class="p-2"><input data-r="${idx}:gender" value="${esc(r.gender)}" class="ros-in w-full px-2 py-1 rounded border border-transparent hover:border-slate-200" /></td>
-                      <td class="p-2"><input data-r="${idx}:trait" value="${esc(r.trait)}" class="ros-in w-full px-2 py-1 rounded border border-transparent hover:border-slate-200" /></td>
+                      <td class="p-2"><input data-r="${r.id}:role" value="${esc(r.role)}" class="ros-in w-full px-2 py-1 rounded border border-transparent hover:border-slate-200" /></td>
+                      <td class="p-2"><input data-r="${r.id}:gender" value="${esc(r.gender)}" class="ros-in w-full px-2 py-1 rounded border border-transparent hover:border-slate-200" /></td>
+                      <td class="p-2"><input data-r="${r.id}:trait" value="${esc(r.trait)}" class="ros-in w-full px-2 py-1 rounded border border-transparent hover:border-slate-200" /></td>
                       <td class="p-2">
-                        <select data-r="${idx}:status" class="ros-in w-full px-2 py-1 rounded border border-slate-200 text-xs font-semibold">
+                        <select data-r="${r.id}:status" class="ros-in w-full px-2 py-1 rounded border border-slate-200 text-xs font-semibold">
                           ${['生存', '負傷', '行方不明', '死亡', '離脱'].map(s => `<option ${r.status === s ? 'selected' : ''}>${s}</option>`).join('')}
                         </select>
                       </td>
                       <td class="p-2 text-right space-x-1">
                         ${r.promotedCharId
                           ? `<button data-go-char="${r.promotedCharId}" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">昇格済 →</button>`
-                          : `<button data-promote="${idx}" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">履歴書へ昇格</button>`
+                          : `<button data-promote="${r.id}" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">履歴書へ昇格</button>`
                         }
-                        <button data-del-ros="${idx}" class="p-1 text-slate-400 hover:text-rose-600">×</button>
+                        <button data-del-ros="${r.id}" class="p-1 text-slate-400 hover:text-rose-600">×</button>
                       </td>
                     </tr>
                   `).join('')}
@@ -2058,7 +2179,176 @@
     main.querySelectorAll('[data-otab]').forEach(b => b.addEventListener('click', () => { state.orgTab = b.getAttribute('data-otab'); renderWorkspace(); }));
 
     if (state.orgTab === 'tree') {
-      function openOrgModal(parentId, editNode = null) {
+      const orgCanvas = document.getElementById('org-canvas');
+      const orgWorld = document.getElementById('org-world');
+      const orgEdgesSvg = document.getElementById('org-edges-svg');
+      const orgNodesLayer = document.getElementById('org-nodes-layer');
+
+      function updateOrgVp() {
+        orgWorld.style.transform = `translate(${p.org.vp.x}px, ${p.org.vp.y}px) scale(${p.org.vp.scale})`;
+        document.getElementById('org-ztxt').textContent = `${Math.round(p.org.vp.scale * 100)}%`;
+      }
+
+      function orgS2w(cx, cy) {
+        const r = orgCanvas.getBoundingClientRect();
+        return { x: (cx - r.left - p.org.vp.x) / p.org.vp.scale, y: (cy - r.top - p.org.vp.y) / p.org.vp.scale };
+      }
+
+      function renderOrgEdges() {
+        let svg = '';
+        p.org.nodes.forEach(node => {
+          if (!node.parentId) return;
+          const par = p.org.nodes.find(x => x.id === node.parentId);
+          if (!par) return;
+          const parEl = document.getElementById(`org-card-${par.id}`);
+          const chEl = document.getElementById(`org-card-${node.id}`);
+          const pw = parEl ? parEl.offsetWidth : CARD_W;
+          const ph = parEl ? parEl.offsetHeight : CARD_H;
+          const cw = chEl ? chEl.offsetWidth : CARD_W;
+          const ch = chEl ? chEl.offsetHeight : CARD_H;
+
+          const pcx = par.x + pw / 2, pcy = par.y + ph / 2;
+          const ccx = node.x + cw / 2, ccy = node.y + ch / 2;
+          let d = '';
+          if (Math.abs(ccx - pcx) > Math.abs(ccy - pcy) && p.org.layoutDir === 'horizontal') {
+            const x1 = ccx >= pcx ? par.x + pw : par.x;
+            const x2 = ccx >= pcx ? node.x : node.x + cw;
+            const mx = (x1 + x2) / 2;
+            d = `M ${x1} ${pcy} L ${mx} ${pcy} L ${mx} ${ccy} L ${x2} ${ccy}`;
+          } else {
+            const y1 = ccy >= pcy ? par.y + ph : par.y;
+            const y2 = ccy >= pcy ? node.y : node.y + ch;
+            const my = (y1 + y2) / 2;
+            d = `M ${pcx} ${y1} L ${pcx} ${my} L ${ccx} ${my} L ${ccx} ${y2}`;
+          }
+          svg += `<path d="${d}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />`;
+        });
+        orgEdgesSvg.innerHTML = svg;
+      }
+
+      let dragNodeId = null, dragOff = { x: 0, y: 0 }, panCanvas = false, panStart = { x: 0, y: 0 }, vpStart = { x: 0, y: 0 };
+
+      function renderOrgNodes() {
+        orgNodesLayer.innerHTML = p.org.nodes.map(node => {
+          const members = (node.memberIds || []).map(cid => p.characters.find(c => c.id === cid)).filter(Boolean);
+          const rosterMembers = p.org.roster.filter(r => r.orgNodeId === node.id);
+          return `
+            <div id="org-card-${node.id}" data-drop-org="${node.id}" style="left:${node.x}px;top:${node.y}px;width:${CARD_W}px;border-color:${esc(node.color || '#10b981')};touch-action:none;" class="org-card-box absolute pointer-events-auto bg-white rounded-2xl border-2 shadow-sm hover:shadow-md transition-shadow overflow-hidden text-left cursor-grab active:cursor-grabbing">
+              <div class="px-3 py-2 flex items-center justify-between text-white text-xs font-bold" style="background:${esc(node.color || '#10b981')}">
+                <span class="truncate mr-1">${esc(node.kind || '組織')}・${esc(node.rank || '')}</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button data-add-sub="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]" title="配下の部隊/組織を追加">+配下</button>
+                  <button data-add-side="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]" title="横に組織を追加">+横</button>
+                  <button data-edit-org="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]">編集</button>
+                </div>
+              </div>
+              <div class="p-3 space-y-1.5">
+                <div class="font-bold text-sm text-slate-900 truncate">${esc(node.title)}</div>
+                <div class="text-[11px] text-slate-500 leading-snug line-clamp-2">${esc(node.purpose || '目的未設定')}</div>
+                <div class="text-[10px] text-slate-400 truncate">拠点: ${esc(node.base || '-')} / 規模: ${esc(node.scale || '-')}</div>
+                <div class="pt-1.5 border-t border-slate-100">
+                  <div class="text-[10px] font-bold text-slate-400 mb-1">所属 (${members.length + rosterMembers.length})</div>
+                  <div class="flex flex-wrap gap-1">
+                    ${members.map(m => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 text-[11px] font-semibold">${esc(m.name)} <button data-rm-om="${node.id}:${m.id}" class="text-indigo-400 hover:text-rose-600">×</button></span>`).join('')}
+                    ${rosterMembers.map(r => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 text-[11px]">${esc(r.name)}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        orgNodesLayer.querySelectorAll('.org-card-box').forEach(card => {
+          const nid = card.id.replace('org-card-', '');
+          card.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            e.stopPropagation();
+            const node = p.org.nodes.find(x => x.id === nid);
+            if (!node) return;
+            dragNodeId = nid;
+            const wp = orgS2w(e.clientX, e.clientY);
+            dragOff = { x: wp.x - node.x, y: wp.y - node.y };
+            card.classList.add('z-30', 'shadow-xl');
+          });
+        });
+
+        orgNodesLayer.querySelectorAll('[data-add-sub]').forEach(b => b.onclick = (e) => { e.stopPropagation(); openOrgModal(b.getAttribute('data-add-sub')); });
+        orgNodesLayer.querySelectorAll('[data-add-side]').forEach(b => b.onclick = (e) => {
+          e.stopPropagation();
+          const ref = p.org.nodes.find(x => x.id === b.getAttribute('data-add-side'));
+          if (ref) openOrgModal(ref.parentId || null, null, { x: ref.x + CARD_W + 42, y: ref.y });
+        });
+        orgNodesLayer.querySelectorAll('[data-edit-org]').forEach(b => b.onclick = (e) => { e.stopPropagation(); openOrgModal(null, p.org.nodes.find(x => x.id === b.getAttribute('data-edit-org'))); });
+        orgNodesLayer.querySelectorAll('[data-rm-om]').forEach(b => b.onclick = (e) => {
+          e.stopPropagation();
+          const [nid, cid] = b.getAttribute('data-rm-om').split(':');
+          const node = p.org.nodes.find(x => x.id === nid);
+          if (node) { node.memberIds = node.memberIds.filter(x => x !== cid); saveState(); renderOrgNodes(); }
+        });
+        orgNodesLayer.querySelectorAll('[data-drop-org]').forEach(box => {
+          box.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('ring-4', 'ring-emerald-400/40'); });
+          box.addEventListener('dragleave', () => box.classList.remove('ring-4', 'ring-emerald-400/40'));
+          box.addEventListener('drop', e => {
+            e.preventDefault(); box.classList.remove('ring-4', 'ring-emerald-400/40');
+            const cid = e.dataTransfer.getData('text/plain');
+            const node = p.org.nodes.find(x => x.id === box.getAttribute('data-drop-org'));
+            if (node && cid && !node.memberIds.includes(cid)) { node.memberIds.push(cid); saveState(); renderOrgNodes(); showToast('メンバーを配属しました'); }
+          });
+        });
+
+        renderOrgEdges();
+      }
+
+      orgCanvas.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button') || e.target.closest('.org-card-box')) return;
+        panCanvas = true;
+        panStart = { x: e.clientX, y: e.clientY };
+        vpStart = { ...p.org.vp };
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (state.activeTool !== 'org' || state.orgTab !== 'tree') return;
+        if (dragNodeId) {
+          const node = p.org.nodes.find(x => x.id === dragNodeId);
+          if (!node) return;
+          const wp = orgS2w(e.clientX, e.clientY);
+          node.x = Math.max(0, Math.round(wp.x - dragOff.x));
+          node.y = Math.max(0, Math.round(wp.y - dragOff.y));
+          const card = document.getElementById(`org-card-${node.id}`);
+          if (card) { card.style.left = `${node.x}px`; card.style.top = `${node.y}px`; }
+          renderOrgEdges();
+        } else if (panCanvas) {
+          p.org.vp.x = vpStart.x + (e.clientX - panStart.x);
+          p.org.vp.y = vpStart.y + (e.clientY - panStart.y);
+          updateOrgVp();
+        }
+      }, { signal: orgAc.signal });
+      window.addEventListener('pointerup', () => {
+        if (state.activeTool !== 'org' || state.orgTab !== 'tree') return;
+        if (dragNodeId) {
+          const card = document.getElementById(`org-card-${dragNodeId}`);
+          if (card) card.classList.remove('z-30', 'shadow-xl');
+          dragNodeId = null; saveState();
+        }
+        if (panCanvas) { panCanvas = false; saveState(); }
+      }, { signal: orgAc.signal });
+      orgCanvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const r = orgCanvas.getBoundingClientRect();
+        const factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.002));
+        const ns = Math.min(2.0, Math.max(0.3, p.org.vp.scale * factor));
+        const wx = (e.clientX - r.left - p.org.vp.x) / p.org.vp.scale;
+        const wy = (e.clientY - r.top - p.org.vp.y) / p.org.vp.scale;
+        p.org.vp.scale = ns;
+        p.org.vp.x = e.clientX - r.left - wx * ns;
+        p.org.vp.y = e.clientY - r.top - wy * ns;
+        updateOrgVp();
+      }, { passive: false });
+
+      document.getElementById('org-zin').onclick = () => { p.org.vp.scale = Math.min(2.0, +(p.org.vp.scale * 1.15).toFixed(2)); updateOrgVp(); saveState(); };
+      document.getElementById('org-zout').onclick = () => { p.org.vp.scale = Math.max(0.3, +(p.org.vp.scale / 1.15).toFixed(2)); updateOrgVp(); saveState(); };
+      document.getElementById('org-zfit').onclick = () => { p.org.vp = { x: 24, y: 24, scale: 1 }; updateOrgVp(); saveState(); };
+
+      function openOrgModal(parentId, editNode = null, posOverride = null) {
         openModal(editNode ? '組織・部隊を編集' : '組織・部隊を追加', `
           <div class="space-y-3 text-sm">
             <div class="grid grid-cols-2 gap-3">
@@ -2086,7 +2376,12 @@
             color: document.getElementById('on-col').value
           };
           if (editNode) Object.assign(editNode, data);
-          else p.org.nodes.push({ id: 'o_' + Date.now(), parentId, funding: '', memberIds: [], ...data });
+          else {
+            const par = parentId ? p.org.nodes.find(x => x.id === parentId) : null;
+            const nx = posOverride ? posOverride.x : (par ? par.x + (p.org.layoutDir === 'horizontal' ? CARD_W + 70 : 0) : 24 + p.org.nodes.filter(x => !x.parentId).length * (CARD_W + 42));
+            const ny = posOverride ? posOverride.y : (par ? par.y + (p.org.layoutDir === 'vertical' ? CARD_H + 64 : 0) : 24);
+            p.org.nodes.push({ id: 'o_' + Date.now(), parentId, funding: '', memberIds: [], x: nx, y: ny, ...data });
+          }
           saveState(); closeModal(); renderWorkspace();
         };
         if (editNode) {
@@ -2098,25 +2393,10 @@
       }
 
       document.getElementById('org-add-root').onclick = () => openOrgModal(null);
-      main.querySelectorAll('[data-add-sub]').forEach(b => b.onclick = () => openOrgModal(b.getAttribute('data-add-sub')));
-      main.querySelectorAll('[data-edit-org]').forEach(b => b.onclick = () => openOrgModal(null, p.org.nodes.find(x => x.id === b.getAttribute('data-edit-org'))));
+      document.getElementById('org-align-v').onclick = () => { layoutOrgTree('vertical'); saveState(); renderWorkspace(); };
+      document.getElementById('org-align-h').onclick = () => { layoutOrgTree('horizontal'); saveState(); renderWorkspace(); };
 
       main.querySelectorAll('[data-drag-char]').forEach(el => el.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', el.getAttribute('data-drag-char'))));
-      main.querySelectorAll('[data-drop-org]').forEach(box => {
-        box.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('ring-4', 'ring-emerald-400/40'); });
-        box.addEventListener('dragleave', () => box.classList.remove('ring-4', 'ring-emerald-400/40'));
-        box.addEventListener('drop', e => {
-          e.preventDefault(); box.classList.remove('ring-4', 'ring-emerald-400/40');
-          const cid = e.dataTransfer.getData('text/plain');
-          const node = p.org.nodes.find(x => x.id === box.getAttribute('data-drop-org'));
-          if (node && cid && !node.memberIds.includes(cid)) { node.memberIds.push(cid); saveState(); renderWorkspace(); showToast('メンバーを配属しました'); }
-        });
-      });
-      main.querySelectorAll('[data-rm-om]').forEach(b => b.onclick = () => {
-        const [nid, cid] = b.getAttribute('data-rm-om').split(':');
-        const node = p.org.nodes.find(x => x.id === nid);
-        if (node) { node.memberIds = node.memberIds.filter(x => x !== cid); saveState(); renderWorkspace(); }
-      });
 
       document.getElementById('org-add-hist').onclick = () => {
         openModal('勢力変遷メモを追加', `
@@ -2132,9 +2412,15 @@
         };
       };
       main.querySelectorAll('[data-del-hist]').forEach(b => b.onclick = () => { p.org.history.splice(Number(b.getAttribute('data-del-hist')), 1); saveState(); renderWorkspace(); });
+
+      updateOrgVp();
+      renderOrgNodes();
     } else {
+      main.querySelectorAll('[data-ros-sort]').forEach(b => b.onclick = () => { state.orgRosterSort = b.getAttribute('data-ros-sort'); renderWorkspace(); });
       main.querySelectorAll('.ros-in').forEach(el => el.addEventListener('input', () => {
-        const [idx, k] = el.getAttribute('data-r').split(':'); p.org.roster[Number(idx)][k] = el.value; saveState();
+        const [rid, k] = el.getAttribute('data-r').split(':');
+        const target = p.org.roster.find(x => x.id === rid);
+        if (target) { target[k] = el.value; saveState(); }
       }));
       document.getElementById('ros-add-btn').onclick = () => {
         p.org.roster.push({ id: 'r_' + Date.now(), name: '', orgNodeId: p.org.nodes[0]?.id || '', role: '', gender: '', trait: '', status: '生存', promotedCharId: null });
@@ -2147,7 +2433,8 @@
         saveState(); renderWorkspace(); showToast(`「${name}」を追加しました`);
       };
       main.querySelectorAll('[data-promote]').forEach(b => b.onclick = () => {
-        const r = p.org.roster[Number(b.getAttribute('data-promote'))];
+        const r = p.org.roster.find(x => x.id === b.getAttribute('data-promote'));
+        if (!r) return;
         const cid = 'c_' + Date.now();
         p.characters.push({
           id: cid, name: r.name || '昇格キャラ', color: '#0284c7', avatarUrl: '', template: 'novel', activeFormIdx: 0,
@@ -2156,7 +2443,11 @@
         r.promotedCharId = cid; state.selectedCharId = cid; saveState(); showToast(`「${r.name}」を履歴書へ昇格しました`); switchPage('workspace', 'char');
       });
       main.querySelectorAll('[data-go-char]').forEach(b => b.onclick = () => { state.selectedCharId = b.getAttribute('data-go-char'); switchPage('workspace', 'char'); });
-      main.querySelectorAll('[data-del-ros]').forEach(b => b.onclick = () => { p.org.roster.splice(Number(b.getAttribute('data-del-ros')), 1); saveState(); renderWorkspace(); });
+      main.querySelectorAll('[data-del-ros]').forEach(b => b.onclick = () => {
+        const rid = b.getAttribute('data-del-ros');
+        p.org.roster = p.org.roster.filter(x => x.id !== rid);
+        saveState(); renderWorkspace();
+      });
     }
   }
 
@@ -2164,15 +2455,20 @@
   // TOOL 5: マップメーカー (ATLAS ARCHITECT + Char Tokens + Label De-overlap + Re-edit Multi-Tile/Group)
   // =====================================================================
   function renderMapTool(main, p) {
-    if (!p.mapData) p.mapData = { mapMode: 'world', title: p.name, gridType: 'hex', snapToGrid: true, gridCols: 12, gridRows: 9, showCoords: true, showDistance: true, objects: [], routes: [], groups: [], charTokens: [] };
+    if (window._mpAbort) window._mpAbort.abort();
+    const mpAc = new AbortController();
+    window._mpAbort = mpAc;
+
+    if (!p.mapData) p.mapData = { mapMode: 'world', darkMode: false, title: p.name, gridType: 'hex', snapToGrid: true, gridCols: 12, gridRows: 9, showCoords: true, showDistance: true, objects: [], routes: [], groups: [], charTokens: [] };
     const m = p.mapData;
     if (!m.charTokens) m.charTokens = [];
+    const isDark = m.darkMode === true;
 
     const MODES = {
-      sf: { label: '🚀 SF・宙域/銀河', bg: '#050811', grid: 'rgba(56,189,248,0.2)', unit: 'LY', types: { star_main: { label: '恒星', color: '#38bdf8' }, planet: { label: '惑星', color: '#34d399' }, station: { label: 'ステーション', color: '#a78bfa' }, gate: { label: 'ゲート', color: '#22d3ee' }, nebula: { label: '星雲', color: '#c084fc' } } },
-      world: { label: '🌍 世界・大陸地図', bg: '#191612', grid: 'rgba(217,185,132,0.2)', unit: 'km', types: { capital: { label: '王都・首都', color: '#fbbf24' }, city: { label: '都市', color: '#f87171' }, port: { label: '港湾', color: '#38bdf8' }, mountain: { label: '山脈', color: '#a8a29e' }, forest: { label: '大森林', color: '#34d399' } } },
-      country: { label: '🏰 国・地方マップ', bg: '#111916', grid: 'rgba(110,231,183,0.18)', unit: 'km', types: { castle_town: { label: '城下町', color: '#fbbf24' }, village: { label: '村落', color: '#34d399' }, checkpoint: { label: '関所', color: '#f87171' }, mine: { label: '鉱山', color: '#94a3b8' } } },
-      city: { label: '🏙️ 街・施設マップ', bg: '#0b1320', grid: 'rgba(96,165,250,0.22)', unit: 'm', types: { plaza: { label: '広場', color: '#34d399' }, facility: { label: '施設・学園', color: '#38bdf8' }, commercial: { label: '商業区', color: '#fbbf24' }, hideout: { label: '拠点', color: '#f43f5e' } } }
+      sf: { label: '🚀 SF・宙域/銀河', bg: isDark ? '#050811' : '#f0f7ff', grid: isDark ? 'rgba(56,189,248,0.22)' : 'rgba(14,116,144,0.18)', unit: 'LY', types: { star_main: { label: '恒星', color: '#0284c7' }, planet: { label: '惑星', color: '#059669' }, station: { label: 'ステーション', color: '#7c3aed' }, gate: { label: 'ゲート', color: '#0891b2' }, nebula: { label: '星雲', color: '#9333ea' } } },
+      world: { label: '🌍 世界・大陸地図', bg: isDark ? '#191612' : '#faf6ee', grid: isDark ? 'rgba(217,185,132,0.2)' : 'rgba(146,112,62,0.22)', unit: 'km', types: { capital: { label: '王都・首都', color: '#d97706' }, city: { label: '都市', color: '#dc2626' }, port: { label: '港湾', color: '#0284c7' }, mountain: { label: '山脈', color: '#78716c' }, forest: { label: '大森林', color: '#059669' } } },
+      country: { label: '🏰 国・地方マップ', bg: isDark ? '#111916' : '#f2f9f5', grid: isDark ? 'rgba(110,231,183,0.18)' : 'rgba(16,185,129,0.20)', unit: 'km', types: { castle_town: { label: '城下町', color: '#d97706' }, village: { label: '村落', color: '#059669' }, checkpoint: { label: '関所', color: '#dc2626' }, mine: { label: '鉱山', color: '#64748b' } } },
+      city: { label: '🏙️ 街・施設マップ', bg: isDark ? '#0b1320' : '#f4f6fa', grid: isDark ? 'rgba(96,165,250,0.22)' : 'rgba(59,130,246,0.20)', unit: 'm', types: { plaza: { label: '広場', color: '#059669' }, facility: { label: '施設・学園', color: '#0284c7' }, commercial: { label: '商業区', color: '#d97706' }, hideout: { label: '拠点', color: '#e11d48' } } }
     };
     const cfg = MODES[m.mapMode] || MODES.world;
     const hexR = 42, sqS = 72;
@@ -2204,46 +2500,54 @@
     }
     m.objects.forEach(syncObjCoords);
 
-    let mu = {
-      tool: 'select', // 'select' | 'add' | 'route' | 'group' | 'token' | 'delete'
-      spawnType: Object.keys(cfg.types)[0],
-      placeMode: 'single', // 'single' | 'multi'
-      selTiles: [],
-      reselectObjId: null,
-      groupMethod: 'nodes', // 'nodes' | 'points'
-      draftGrpNodes: [],
-      draftGrpPts: [],
-      reselectGroupId: null,
-      routeFromId: null,
-      selCharId: p.characters[0]?.id || '',
-      selType: null, selId: null,
-      cam: { x: 40, y: 40, zoom: 1 },
-      dragObjId: null, dragTokenId: null, dragCam: false, moved: false,
-      ds: { x: 0, y: 0 }, dcam: { x: 0, y: 0 }
-    };
+    if (!state.mapUi || state.mapUi.projectId !== p.id) {
+      state.mapUi = {
+        projectId: p.id,
+        tool: 'select',
+        spawnType: Object.keys(cfg.types)[0],
+        placeMode: 'single',
+        selTiles: [],
+        reselectObjId: null,
+        groupMethod: 'nodes',
+        draftGrpNodes: [],
+        draftGrpPts: [],
+        reselectGroupId: null,
+        routeFromId: null,
+        selCharId: p.characters[0]?.id || '',
+        selType: null, selId: null,
+        cam: { x: 40, y: 40, zoom: 1 }
+      };
+    }
+    const mu = state.mapUi;
+    if (!cfg.types[mu.spawnType]) mu.spawnType = Object.keys(cfg.types)[0];
+    if (!mu.selCharId || !p.characters.some(c => c.id === mu.selCharId)) mu.selCharId = p.characters[0]?.id || '';
+    mu.dragObjId = null; mu.dragTokenId = null; mu.dragCam = false; mu.moved = false; mu.pointerDownOnCanvas = false;
+    mu.dragOffset = { x: 0, y: 0 }; mu.ds = { x: 0, y: 0 }; mu.dcam = { ...mu.cam };
 
     main.innerHTML = `
-      <div class="flex-1 flex flex-col h-full overflow-hidden bg-[#050811] text-slate-200">
+      <div class="flex-1 flex flex-col h-full overflow-hidden ${isDark ? 'bg-[#050811] text-slate-200' : 'bg-slate-50 text-slate-800'}">
         <!-- Map Header -->
-        <div class="h-12 px-3 bg-slate-900 border-b border-cyan-500/25 flex items-center justify-between gap-2 shrink-0">
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-xs sm:text-sm text-cyan-200">⑤ マップメーカー</span>
-            <select id="mp-mode" class="bg-slate-950 border border-cyan-500/35 text-cyan-300 text-xs rounded-lg px-2 py-1">
+        <div class="h-12 px-3 ${isDark ? 'bg-slate-900 border-cyan-500/25' : 'bg-white border-slate-200'} border-b flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-bold text-xs sm:text-sm truncate ${isDark ? 'text-cyan-200' : 'text-slate-900'}">⑤ マップメーカー</span>
+            <select id="mp-mode" class="text-xs rounded-lg px-2 py-1 border ${isDark ? 'bg-slate-950 border-cyan-500/35 text-cyan-300' : 'bg-slate-50 border-slate-200 text-slate-800'}">
               ${Object.entries(MODES).map(([k, v]) => `<option value="${k}" ${m.mapMode === k ? 'selected' : ''}>${v.label}</option>`).join('')}
             </select>
-            <div class="hidden sm:flex rounded-lg bg-slate-950 p-0.5 border border-slate-800 text-xs">
-              ${[['hex', 'ヘクス'], ['square', 'スクエア'], ['none', '自由']].map(([k, l]) => `<button data-mgrid="${k}" class="px-2 py-1 rounded ${m.gridType === k ? 'bg-cyan-500/25 text-cyan-200 font-bold' : 'text-slate-400'}">${l}</button>`).join('')}
+            <div class="hidden sm:flex rounded-lg p-0.5 border text-xs ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'}">
+              ${[['hex', 'ヘクス'], ['square', 'スクエア'], ['none', '自由']].map(([k, l]) => `<button data-mgrid="${k}" class="px-2 py-1 rounded ${m.gridType === k ? (isDark ? 'bg-cyan-500/25 text-cyan-200 font-bold' : 'bg-white text-indigo-700 font-bold shadow-xs') : (isDark ? 'text-slate-400' : 'text-slate-600')}">${l}</button>`).join('')}
             </div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button id="mp-snap" class="px-2 py-1 rounded-lg border text-xs ${m.snapToGrid ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'border-slate-700 text-slate-400'}">吸着:${m.snapToGrid ? 'ON' : 'OFF'}</button>
-            <button id="mp-png" class="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">PNG出力</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="mp-snap" class="px-2 py-1 rounded-lg border text-xs ${m.snapToGrid ? (isDark ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'bg-emerald-50 border-emerald-300 text-emerald-700 font-bold') : (isDark ? 'border-slate-700 text-slate-400' : 'border-slate-200 text-slate-500')}">吸着:${m.snapToGrid ? 'ON' : 'OFF'}</button>
+            <button id="mp-png" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">PNG出力</button>
+            <button id="mp-theme" class="p-1.5 rounded-lg border ${isDark ? 'border-slate-700 hover:bg-slate-800' : 'border-slate-200 hover:bg-slate-100'}" title="テーマ切替"><i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4"></i></button>
+            <button id="mp-insp-toggle" class="px-2 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1 ${state.mapInspOpen ? (isDark ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-200' : 'border-indigo-300 bg-indigo-50 text-indigo-700') : (isDark ? 'border-slate-700 text-slate-300' : 'border-slate-200 text-slate-600')}" title="編集パネルの表示/非表示"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">${state.mapInspOpen ? '編集を隠す' : '編集を表示'}</span></button>
           </div>
         </div>
 
         <div class="flex-1 flex overflow-hidden relative">
           <!-- Left Tool Bar -->
-          <div class="z-20 absolute top-3 left-3 flex flex-col gap-1 bg-slate-900/90 border border-cyan-500/30 p-1.5 rounded-2xl shadow-xl">
+          <div class="z-20 absolute top-3 left-3 flex flex-col gap-1 ${isDark ? 'bg-slate-900/90 border-cyan-500/30' : 'bg-white/95 border-slate-200'} border p-1.5 rounded-2xl shadow-xl">
             ${[
               ['select', '選択・移動'],
               ['add', '拠点配置'],
@@ -2251,35 +2555,39 @@
               ['group', 'グループ囲み'],
               ['token', 'キャラ駒配置'],
               ['delete', '削除']
-            ].map(([id, lbl]) => `<button data-mtool="${id}" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-left transition ${mu.tool === id ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-slate-300 hover:bg-slate-800'}">${lbl}</button>`).join('')}
+            ].map(([id, lbl]) => `<button data-mtool="${id}" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-left transition ${mu.tool === id ? (id === 'delete' ? 'bg-rose-600 text-white font-bold' : (isDark ? 'bg-cyan-500 text-slate-950 font-bold' : 'bg-indigo-600 text-white font-bold')) : (isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-700 hover:bg-slate-100')}">${lbl}</button>`).join('')}
           </div>
 
           <!-- Sub-palette -->
-          <div id="mp-sub" class="hidden z-20 absolute top-3 left-36 bg-slate-900/95 border border-cyan-500/35 p-3 rounded-2xl shadow-xl max-w-xs text-xs space-y-2"></div>
+          <div id="mp-sub" class="hidden z-20 absolute top-3 left-36 ${isDark ? 'bg-slate-900/95 border-cyan-500/35 text-slate-200' : 'bg-white/95 border-slate-200 text-slate-800'} border p-3 rounded-2xl shadow-xl w-64 max-h-[75vh] overflow-y-auto text-xs space-y-2"></div>
 
           <!-- Canvas -->
           <div class="flex-1 relative overflow-hidden" style="background:${cfg.bg}">
-            <canvas id="mp-canvas" class="w-full h-full block"></canvas>
-            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-slate-900/90 border border-cyan-500/25 rounded-xl p-1">
-              <button id="mp-zout" class="w-7 h-7 rounded hover:bg-slate-800 font-bold">−</button>
-              <span id="mp-ztxt" class="text-xs font-mono px-1.5">100%</span>
-              <button id="mp-zin" class="w-7 h-7 rounded hover:bg-slate-800 font-bold">＋</button>
+            <canvas id="mp-canvas" class="w-full h-full block" style="touch-action:none;"></canvas>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 ${isDark ? 'bg-slate-900/90 border-cyan-500/25 text-slate-200' : 'bg-white/95 border-slate-200 text-slate-700'} border rounded-xl p-1 shadow-md">
+              <button id="mp-zout" class="w-7 h-7 rounded ${isDark ? 'hover:bg-slate-800' : 'hover:bg-slate-100'} font-bold">−</button>
+              <span id="mp-ztxt" class="text-xs font-mono px-1.5">${Math.round(mu.cam.zoom * 100)}%</span>
+              <button id="mp-zin" class="w-7 h-7 rounded ${isDark ? 'hover:bg-slate-800' : 'hover:bg-slate-100'} font-bold">＋</button>
+              <button id="mp-zrst" class="px-1.5 h-7 rounded text-[11px] ${isDark ? 'hover:bg-slate-800' : 'hover:bg-slate-100'}">100%</button>
             </div>
           </div>
 
           <!-- Right Inspector -->
-          <aside id="mp-insp" class="w-72 bg-slate-900/95 border-l border-cyan-500/30 p-3.5 overflow-y-auto shrink-0 text-xs space-y-3"></aside>
+          <aside id="mp-insp" class="${state.mapInspOpen ? 'flex' : 'hidden'} flex-col w-72 ${isDark ? 'bg-slate-900/95 border-cyan-500/30 text-slate-200' : 'bg-white border-slate-200 text-slate-800'} border-l p-3.5 overflow-y-auto shrink-0 text-xs space-y-3"></aside>
         </div>
       </div>
     `;
 
     const cv = document.getElementById('mp-canvas');
     const ctx = cv.getContext('2d');
+    if (window.lucide) lucide.createIcons();
 
     function resizeMp() {
+      if (!cv.parentElement) return;
       const r = cv.parentElement.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) return;
       const dpr = window.devicePixelRatio || 1;
-      cv.width = r.width * dpr; cv.height = r.height * dpr;
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drawMp();
     }
@@ -2291,23 +2599,34 @@
     }
 
     // Label collision avoidance helper (文字被り防止)
-    function placeNonOverlappingLabel(placedBoxes, x, y, text, color, bg = 'rgba(5,8,17,0.85)') {
+    function placeNonOverlappingLabel(placedBoxes, x, y, text, color, bg) {
+      if (!text) return;
+      const pillBg = bg || (isDark ? 'rgba(5,8,17,0.88)' : 'rgba(255,255,255,0.92)');
       ctx.font = 'bold 11px sans-serif';
-      const w = ctx.measureText(text).width + 10, h = 16;
+      const w = ctx.measureText(text).width + 12, h = 18;
       let tryY = y;
       for (let attempt = 0; attempt < 6; attempt++) {
         const box = { x: x - w / 2, y: tryY - h / 2, w, h };
         const overlaps = placedBoxes.some(b => !(box.x + box.w < b.x || box.x > b.x + b.w || box.y + box.h < b.y || box.y > b.y + b.h));
         if (!overlaps) { placedBoxes.push(box); break; }
-        tryY += (attempt % 2 === 0 ? 18 : -18 * (attempt + 1));
+        tryY += (attempt % 2 === 0 ? 20 : -20 * (attempt + 1));
       }
-      ctx.fillStyle = bg;
-      ctx.beginPath(); ctx.roundRect(x - w / 2, tryY - h / 2, w, h, 4); ctx.fill();
+      ctx.fillStyle = pillBg;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x - w / 2, tryY - h / 2, w, h, 5);
+      else ctx.rect(x - w / 2, tryY - h / 2, w, h);
+      ctx.fill();
+      if (!isDark) {
+        ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
       ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(text, x, tryY);
     }
 
     function drawMp() {
+      if (!cv.parentElement) return;
       const r = cv.parentElement.getBoundingClientRect();
       ctx.save();
       ctx.fillStyle = cfg.bg; ctx.fillRect(0, 0, r.width, r.height);
@@ -2331,7 +2650,7 @@
         if (o.tiles && o.tiles.length > 1) {
           o.tiles.forEach(t => {
             const p0 = cell2w(t.col, t.row);
-            ctx.fillStyle = hexRgba(o.factionColor || '#38bdf8', 0.16);
+            ctx.fillStyle = hexRgba(o.factionColor || '#0284c7', isDark ? 0.16 : 0.18);
             if (m.gridType === 'hex') {
               ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i; i ? ctx.lineTo(p0.x + hexR * Math.cos(a), p0.y + hexR * Math.sin(a)) : ctx.moveTo(p0.x + hexR * Math.cos(a), p0.y + hexR * Math.sin(a)); }
               ctx.closePath(); ctx.fill();
@@ -2343,7 +2662,7 @@
       // Selected tiles preview
       mu.selTiles.forEach(t => {
         const p0 = cell2w(t.col, t.row);
-        ctx.fillStyle = 'rgba(251,191,36,0.28)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+        ctx.fillStyle = 'rgba(245,158,11,0.28)'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
         if (m.gridType === 'hex') {
           ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i; i ? ctx.lineTo(p0.x + hexR * Math.cos(a), p0.y + hexR * Math.sin(a)) : ctx.moveTo(p0.x + hexR * Math.cos(a), p0.y + hexR * Math.sin(a)); }
           ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -2366,10 +2685,10 @@
         if (pts.length >= 3) {
           ctx.save(); ctx.beginPath();
           pts.forEach((pt, i) => i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)); ctx.closePath();
-          ctx.fillStyle = hexRgba(g.color || '#38bdf8', g.opacity || 0.14); ctx.fill();
-          ctx.strokeStyle = (mu.selType === 'group' && mu.selId === g.id) ? '#ffffff' : (g.color || '#38bdf8');
+          ctx.fillStyle = hexRgba(g.color || '#0284c7', g.opacity || 0.14); ctx.fill();
+          ctx.strokeStyle = (mu.selType === 'group' && mu.selId === g.id) ? (isDark ? '#ffffff' : '#4f46e5') : (g.color || '#0284c7');
           ctx.setLineDash([6, 4]); ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
-          placeNonOverlappingLabel(placedLabels, pts[0].x + 40, pts[0].y - 10, g.name, g.color || '#38bdf8');
+          placeNonOverlappingLabel(placedLabels, pts[0].x + 40, pts[0].y - 10, g.name, isDark ? (g.color || '#38bdf8') : '#0f172a');
           ctx.restore();
         }
       });
@@ -2378,41 +2697,50 @@
       m.routes.forEach(rt => {
         const a = m.objects.find(o => o.id === rt.fromId), b = m.objects.find(o => o.id === rt.toId);
         if (!a || !b) return;
-        ctx.strokeStyle = (mu.selType === 'route' && mu.selId === rt.id) ? '#ffffff' : '#f59e0b';
-        ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        if (rt.distance) placeNonOverlappingLabel(placedLabels, (a.x + b.x) / 2, (a.y + b.y) / 2, rt.distance, '#fcd34d');
+        ctx.strokeStyle = (mu.selType === 'route' && mu.selId === rt.id) ? (isDark ? '#ffffff' : '#4f46e5') : '#d97706';
+        ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        if (rt.distance) placeNonOverlappingLabel(placedLabels, (a.x + b.x) / 2, (a.y + b.y) / 2, rt.distance, isDark ? '#fcd34d' : '#b45309');
       });
 
       // Objects
       m.objects.forEach(o => {
-        const meta = cfg.types[o.type] || { color: '#38bdf8' };
+        const meta = cfg.types[o.type] || { color: '#0284c7' };
         const col = o.factionColor || meta.color;
         const sel = mu.selType === 'object' && mu.selId === o.id;
         ctx.save();
-        if (sel || mu.draftGrpNodes.includes(o.id)) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(o.x, o.y, 18, 0, Math.PI * 2); ctx.stroke(); }
+        if (sel || mu.draftGrpNodes.includes(o.id) || mu.routeFromId === o.id) {
+          ctx.strokeStyle = isDark ? '#ffffff' : '#4f46e5'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(o.x, o.y, 17, 0, Math.PI * 2); ctx.stroke();
+        }
         ctx.fillStyle = col; ctx.beginPath(); ctx.arc(o.x, o.y, 9, 0, Math.PI * 2); ctx.fill();
-        placeNonOverlappingLabel(placedLabels, o.x, o.y + 20, o.name, sel ? '#67e8f9' : '#f1f5f9');
+        ctx.strokeStyle = isDark ? '#0f172a' : '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+        placeNonOverlappingLabel(placedLabels, o.x, o.y + 20, o.name, sel ? (isDark ? '#67e8f9' : '#4f46e5') : (isDark ? '#f1f5f9' : '#0f172a'));
         ctx.restore();
       });
 
       // Character Tokens (キャラ駒)
       m.charTokens.forEach(tk => {
         const ch = p.characters.find(c => c.id === tk.charId);
-        if (!ch) return;
+        const label = ch ? ch.name : '不明キャラ';
+        const col = ch?.color || '#4f46e5';
         const sel = mu.selType === 'token' && mu.selId === tk.id;
         ctx.save();
-        ctx.fillStyle = ch.color || '#4f46e5';
+        if (sel) {
+          ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(tk.x, tk.y, 17, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.fillStyle = col;
         ctx.beginPath(); ctx.arc(tk.x, tk.y, 13, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = sel ? '#fbbf24' : '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = sel ? '#fbbf24' : '#ffffff'; ctx.lineWidth = 2.2; ctx.stroke();
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText((ch.name || '?').slice(0, 1), tk.x, tk.y);
-        placeNonOverlappingLabel(placedLabels, tk.x, tk.y + 20, ch.name, '#fde68a', 'rgba(30,41,59,0.92)');
+        ctx.fillText((label || '?').slice(0, 1), tk.x, tk.y);
+        placeNonOverlappingLabel(placedLabels, tk.x, tk.y + 22, label, isDark ? '#fde68a' : '#312e81', isDark ? 'rgba(30,41,59,0.92)' : 'rgba(238,242,255,0.95)');
         ctx.restore();
       });
 
       // Draft Polygon preview
       if (mu.draftGrpPts.length > 0) {
-        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2; ctx.beginPath();
+        ctx.strokeStyle = '#0891b2'; ctx.lineWidth = 2; ctx.beginPath();
         mu.draftGrpPts.forEach((pt, i) => i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y));
         ctx.stroke();
       }
@@ -2422,22 +2750,32 @@
 
     function renderSubPalette() {
       const sub = document.getElementById('mp-sub');
-      if (mu.tool === 'select' || mu.tool === 'delete') { sub.classList.add('hidden'); return; }
+      if (mu.tool === 'select' || mu.tool === 'delete') {
+        if (mu.tool === 'delete') {
+          sub.classList.remove('hidden');
+          sub.innerHTML = `<div class="text-rose-600 font-bold">削除モード</div><div class="text-[11px] opacity-80">マップ上のキャラ駒・拠点・ルートをタップすると削除できます。</div>`;
+        } else {
+          sub.classList.add('hidden');
+        }
+        return;
+      }
       sub.classList.remove('hidden');
+      const btnOff = isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700';
+      const btnOn = isDark ? 'bg-cyan-500 text-slate-950 font-bold' : 'bg-indigo-600 text-white font-bold';
       if (mu.tool === 'add') {
         sub.innerHTML = `
           <div class="flex gap-1 mb-2">
-            <button id="mp-pm-s" class="flex-1 py-1 rounded ${mu.placeMode === 'single' ? 'bg-cyan-500 text-slate-950 font-bold' : 'bg-slate-800'}">単体配置</button>
-            <button id="mp-pm-m" class="flex-1 py-1 rounded ${mu.placeMode === 'multi' ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-800'}">複数タイル</button>
+            <button id="mp-pm-s" class="flex-1 py-1 rounded ${mu.placeMode === 'single' ? btnOn : btnOff}">単体配置</button>
+            <button id="mp-pm-m" class="flex-1 py-1 rounded ${mu.placeMode === 'multi' ? 'bg-amber-500 text-slate-950 font-bold' : btnOff}">複数タイル</button>
           </div>
           ${mu.placeMode === 'multi' ? `
-            <div class="p-2 rounded bg-amber-950/50 border border-amber-500/40 mb-2">
+            <div class="p-2 rounded ${isDark ? 'bg-amber-950/50 border-amber-500/40' : 'bg-amber-50 border-amber-300 text-amber-900'} border mb-2">
               <div>タイル選択中: ${mu.selTiles.length}件</div>
               <button id="mp-multi-ok" class="mt-1.5 w-full py-1 rounded bg-amber-500 text-slate-950 font-bold">${mu.reselectObjId ? '占有タイルを更新' : '選択タイルに配置'}</button>
             </div>
           ` : ''}
           <div class="grid grid-cols-2 gap-1">
-            ${Object.entries(cfg.types).map(([k, v]) => `<button data-mst="${k}" class="px-2 py-1 rounded border text-left ${mu.spawnType === k ? 'border-cyan-400 bg-cyan-500/20 font-bold' : 'border-slate-700'}">${v.label}</button>`).join('')}
+            ${Object.entries(cfg.types).map(([k, v]) => `<button data-mst="${k}" class="px-2 py-1 rounded border text-left ${mu.spawnType === k ? (isDark ? 'border-cyan-400 bg-cyan-500/20 font-bold' : 'border-indigo-500 bg-indigo-50 text-indigo-800 font-bold') : (isDark ? 'border-slate-700' : 'border-slate-200')}">${v.label}</button>`).join('')}
           </div>
         `;
         document.getElementById('mp-pm-s').onclick = () => { mu.placeMode = 'single'; mu.selTiles = []; mu.reselectObjId = null; renderSubPalette(); drawMp(); };
@@ -2455,17 +2793,17 @@
               const no = { id: 'mo_' + Date.now(), name: cfg.types[mu.spawnType].label + '（広域）', type: mu.spawnType, col: mu.selTiles[0].col, row: mu.selTiles[0].row, tiles: [...mu.selTiles], x: 0, y: 0, faction: '', factionColor: '', notes: '' };
               syncObjCoords(no); m.objects.push(no); mu.selType = 'object'; mu.selId = no.id;
             }
-            mu.selTiles = []; saveState(); renderSubPalette(); renderInsp(); drawMp();
+            mu.selTiles = []; saveState(); updateToolBtns(); renderSubPalette(); renderInsp(); drawMp();
           };
         }
       } else if (mu.tool === 'group') {
         sub.innerHTML = `
           <div class="flex gap-1 mb-2">
-            <button id="mp-gm-n" class="flex-1 py-1 rounded ${mu.groupMethod === 'nodes' ? 'bg-cyan-500 text-slate-950 font-bold' : 'bg-slate-800'}">拠点選択</button>
-            <button id="mp-gm-p" class="flex-1 py-1 rounded ${mu.groupMethod === 'points' ? 'bg-cyan-500 text-slate-950 font-bold' : 'bg-slate-800'}">多角形</button>
+            <button id="mp-gm-n" class="flex-1 py-1 rounded ${mu.groupMethod === 'nodes' ? btnOn : btnOff}">拠点選択</button>
+            <button id="mp-gm-p" class="flex-1 py-1 rounded ${mu.groupMethod === 'points' ? btnOn : btnOff}">多角形</button>
           </div>
           <div class="text-[11px] opacity-80 mb-2">${mu.groupMethod === 'nodes' ? `拠点タップで選択 (${mu.draftGrpNodes.length})` : `頂点タップ (${mu.draftGrpPts.length}点)`}</div>
-          <button id="mp-grp-ok" class="w-full py-1.5 rounded bg-cyan-500 text-slate-950 font-bold">${mu.reselectGroupId ? 'グループ囲みを更新' : 'グループ作成'}</button>
+          <button id="mp-grp-ok" class="w-full py-1.5 rounded ${btnOn}">${mu.reselectGroupId ? 'グループ囲みを更新' : 'グループ作成'}</button>
         `;
         document.getElementById('mp-gm-n').onclick = () => { mu.groupMethod = 'nodes'; mu.draftGrpPts = []; renderSubPalette(); drawMp(); };
         document.getElementById('mp-gm-p').onclick = () => { mu.groupMethod = 'points'; mu.draftGrpNodes = []; renderSubPalette(); drawMp(); };
@@ -2478,46 +2816,73 @@
             }
             mu.reselectGroupId = null; mu.tool = 'select'; showToast('グループ囲みを再設定しました');
           } else {
-            const ng = { id: 'mg_' + Date.now(), name: `グループ #${m.groups.length + 1}`, color: '#38bdf8', opacity: 0.15, notes: '' };
+            const ng = { id: 'mg_' + Date.now(), name: `グループ #${m.groups.length + 1}`, color: '#0284c7', opacity: 0.15, notes: '' };
             if (mu.groupMethod === 'nodes' && mu.draftGrpNodes.length >= 1) ng.nodeIds = [...mu.draftGrpNodes];
             else if (mu.groupMethod === 'points' && mu.draftGrpPts.length >= 3) ng.points = [...mu.draftGrpPts];
             else return;
             m.groups.push(ng); mu.selType = 'group'; mu.selId = ng.id;
           }
-          mu.draftGrpNodes = []; mu.draftGrpPts = []; saveState(); renderSubPalette(); renderInsp(); drawMp();
+          mu.draftGrpNodes = []; mu.draftGrpPts = []; saveState(); updateToolBtns(); renderSubPalette(); renderInsp(); drawMp();
         };
       } else if (mu.tool === 'token') {
         sub.innerHTML = `
-          <div class="font-bold text-amber-300 mb-1">配置するキャラを選択:</div>
+          <div class="font-bold ${isDark ? 'text-amber-300' : 'text-indigo-700'} mb-1">配置するキャラを選択:</div>
           ${p.characters.length === 0 ? '<div class="opacity-60">①キャラ履歴書でキャラを作成してください</div>' : `
-            <select id="mp-tk-sel" class="w-full bg-slate-950 border border-slate-700 rounded p-1.5 mb-1">
+            <select id="mp-tk-sel" class="w-full border rounded p-1.5 mb-1 ${isDark ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}">
               ${p.characters.map(c => `<option value="${c.id}" ${mu.selCharId === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
             </select>
-            <div class="text-[11px] opacity-75">マップ上をタップして駒を配置</div>
+            <div class="text-[11px] opacity-75 mb-2">マップ上をタップして駒を配置</div>
           `}
+          ${m.charTokens.length > 0 ? `
+            <div class="pt-2 border-t ${isDark ? 'border-slate-800' : 'border-slate-200'} space-y-1">
+              <div class="text-[10px] font-bold opacity-60">配置済みの駒 (${m.charTokens.length})</div>
+              ${m.charTokens.map(tk => {
+                const ch = p.characters.find(c => c.id === tk.charId);
+                return `<div class="flex items-center justify-between gap-1 px-1.5 py-1 rounded ${isDark ? 'bg-slate-800/70' : 'bg-slate-100'}">
+                  <button data-tk-pick="${tk.id}" class="truncate text-left flex-1 font-semibold">${esc(ch?.name || '不明')}</button>
+                  <button data-tk-del="${tk.id}" class="text-rose-500 font-bold px-1" title="駒を消す">×</button>
+                </div>`;
+              }).join('')}
+            </div>
+          ` : ''}
         `;
         if (document.getElementById('mp-tk-sel')) document.getElementById('mp-tk-sel').onchange = (e) => { mu.selCharId = e.target.value; };
+        sub.querySelectorAll('[data-tk-pick]').forEach(b => b.onclick = () => { mu.selType = 'token'; mu.selId = b.getAttribute('data-tk-pick'); renderInsp(); drawMp(); });
+        sub.querySelectorAll('[data-tk-del]').forEach(b => b.onclick = () => {
+          const tid = b.getAttribute('data-tk-del');
+          m.charTokens = m.charTokens.filter(x => x.id !== tid);
+          if (mu.selType === 'token' && mu.selId === tid) { mu.selType = null; mu.selId = null; }
+          saveState(); renderSubPalette(); renderInsp(); drawMp();
+        });
       } else if (mu.tool === 'route') {
-        sub.innerHTML = `<div class="text-amber-300">${mu.routeFromId ? '終点の拠点をタップ' : '始点の拠点をタップ'}</div>`;
+        sub.innerHTML = `<div class="${isDark ? 'text-amber-300' : 'text-amber-700'} font-semibold">${mu.routeFromId ? '終点の拠点をタップ' : '始点の拠点をタップ'}</div>`;
       }
     }
 
     function renderInsp() {
       const insp = document.getElementById('mp-insp');
+      const inCls = `w-full border rounded-lg p-1.5 ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`;
       if (!mu.selType || !mu.selId) {
-        insp.innerHTML = `<div class="opacity-60 text-center py-8">拠点・ルート・グループ・キャラ駒を選択すると編集や再設定ができます。</div>`;
+        insp.innerHTML = `
+          <div class="flex items-center justify-between border-b pb-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}">
+            <span class="font-bold">詳細・編集</span>
+            <button id="mp-insp-close" class="px-1.5 py-0.5 rounded hover:bg-slate-500/20 text-xs">×</button>
+          </div>
+          <div class="opacity-65 text-center py-6 leading-relaxed">拠点・ルート・グループ・キャラ駒を選択すると編集や削除ができます。<br><br>ホイールや2本指ピンチで拡大縮小できます。</div>
+        `;
+        document.getElementById('mp-insp-close').onclick = () => { state.mapInspOpen = false; renderWorkspace(); };
         return;
       }
       if (mu.selType === 'object') {
-        const o = m.objects.find(x => x.id === mu.selId); if (!o) return;
+        const o = m.objects.find(x => x.id === mu.selId); if (!o) { mu.selType = null; mu.selId = null; renderInsp(); return; }
         insp.innerHTML = `
-          <div class="font-bold text-cyan-300 border-b border-slate-800 pb-2">拠点編集</div>
-          <input id="mi-name" value="${esc(o.name)}" class="w-full bg-slate-950 border border-slate-700 rounded p-1.5" />
-          <input id="mi-fac" value="${esc(o.faction || '')}" placeholder="勢力" class="w-full bg-slate-950 border border-slate-700 rounded p-1.5" />
-          <div class="flex items-center justify-between"><span>色</span><input id="mi-col" type="color" value="${esc(o.factionColor || '#38bdf8')}" /></div>
-          <textarea id="mi-notes" rows="3" placeholder="メモ" class="w-full bg-slate-950 border border-slate-700 rounded p-1.5">${esc(o.notes || '')}</textarea>
-          ${m.gridType !== 'none' ? `<button id="mi-retile" class="w-full py-2 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold">占有タイルを再設定</button>` : ''}
-          <button id="mi-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-400 font-bold">削除</button>
+          <div class="flex items-center justify-between border-b pb-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}"><span class="font-bold ${isDark ? 'text-cyan-300' : 'text-indigo-700'}">拠点編集</span><button id="mp-insp-close" class="px-1.5 py-0.5 rounded hover:bg-slate-500/20">×</button></div>
+          <input id="mi-name" value="${esc(o.name)}" class="${inCls}" />
+          <input id="mi-fac" value="${esc(o.faction || '')}" placeholder="勢力" class="${inCls}" />
+          <div class="flex items-center justify-between"><span>色</span><input id="mi-col" type="color" value="${esc(o.factionColor || '#0284c7')}" /></div>
+          <textarea id="mi-notes" rows="3" placeholder="メモ" class="${inCls}">${esc(o.notes || '')}</textarea>
+          ${m.gridType !== 'none' ? `<button id="mi-retile" class="w-full py-2 rounded-lg bg-amber-500/20 border border-amber-500/40 ${isDark ? 'text-amber-300' : 'text-amber-800'} font-bold">占有タイルを再設定</button>` : ''}
+          <button id="mi-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-600 font-bold">削除</button>
         `;
         document.getElementById('mi-name').oninput = e => { o.name = e.target.value; saveState(); drawMp(); };
         document.getElementById('mi-fac').oninput = e => { o.faction = e.target.value; saveState(); };
@@ -2527,18 +2892,18 @@
           document.getElementById('mi-retile').onclick = () => {
             mu.tool = 'add'; mu.placeMode = 'multi'; mu.reselectObjId = o.id;
             mu.selTiles = o.tiles ? [...o.tiles] : [{ col: o.col || 0, row: o.row || 0 }];
-            renderSubPalette(); drawMp();
+            updateToolBtns(); renderSubPalette(); drawMp();
           };
         }
-        document.getElementById('mi-del').onclick = () => { m.objects = m.objects.filter(x => x.id !== o.id); mu.selType = null; mu.selId = null; saveState(); renderInsp(); drawMp(); };
+        document.getElementById('mi-del').onclick = () => { m.objects = m.objects.filter(x => x.id !== o.id); m.routes = m.routes.filter(r => r.fromId !== o.id && r.toId !== o.id); mu.selType = null; mu.selId = null; saveState(); renderInsp(); drawMp(); };
       } else if (mu.selType === 'group') {
-        const g = m.groups.find(x => x.id === mu.selId); if (!g) return;
+        const g = m.groups.find(x => x.id === mu.selId); if (!g) { mu.selType = null; mu.selId = null; renderInsp(); return; }
         insp.innerHTML = `
-          <div class="font-bold text-cyan-300 border-b border-slate-800 pb-2">グループ編集</div>
-          <input id="mg-name" value="${esc(g.name)}" class="w-full bg-slate-950 border border-slate-700 rounded p-1.5" />
-          <div class="flex items-center justify-between"><span>色</span><input id="mg-col" type="color" value="${esc(g.color || '#38bdf8')}" /></div>
-          <button id="mg-redef" class="w-full py-2 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-bold">囲み対象・頂点を再設定</button>
-          <button id="mg-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-400 font-bold">削除</button>
+          <div class="flex items-center justify-between border-b pb-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}"><span class="font-bold ${isDark ? 'text-cyan-300' : 'text-indigo-700'}">グループ編集</span><button id="mp-insp-close" class="px-1.5 py-0.5 rounded hover:bg-slate-500/20">×</button></div>
+          <input id="mg-name" value="${esc(g.name)}" class="${inCls}" />
+          <div class="flex items-center justify-between"><span>色</span><input id="mg-col" type="color" value="${esc(g.color || '#0284c7')}" /></div>
+          <button id="mg-redef" class="w-full py-2 rounded-lg bg-indigo-500/15 border border-indigo-500/35 ${isDark ? 'text-cyan-300' : 'text-indigo-700'} font-bold">囲み対象・頂点を再設定</button>
+          <button id="mg-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-600 font-bold">削除</button>
         `;
         document.getElementById('mg-name').oninput = e => { g.name = e.target.value; saveState(); drawMp(); };
         document.getElementById('mg-col').oninput = e => { g.color = e.target.value; saveState(); drawMp(); };
@@ -2547,30 +2912,33 @@
           mu.groupMethod = g.points ? 'points' : 'nodes';
           mu.draftGrpNodes = g.nodeIds ? [...g.nodeIds] : [];
           mu.draftGrpPts = g.points ? [...g.points] : [];
-          renderSubPalette(); drawMp();
+          updateToolBtns(); renderSubPalette(); drawMp();
         };
         document.getElementById('mg-del').onclick = () => { m.groups = m.groups.filter(x => x.id !== g.id); mu.selType = null; mu.selId = null; saveState(); renderInsp(); drawMp(); };
       } else if (mu.selType === 'token') {
-        const tk = m.charTokens.find(x => x.id === mu.selId); if (!tk) return;
+        const tk = m.charTokens.find(x => x.id === mu.selId); if (!tk) { mu.selType = null; mu.selId = null; renderInsp(); return; }
         const ch = p.characters.find(c => c.id === tk.charId);
         insp.innerHTML = `
-          <div class="font-bold text-amber-300 border-b border-slate-800 pb-2">キャラ駒：${esc(ch?.name || '')}</div>
-          <textarea id="mt-note" rows="3" placeholder="この地点での行動メモ" class="w-full bg-slate-950 border border-slate-700 rounded p-1.5">${esc(tk.note || '')}</textarea>
-          <button id="mt-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-400 font-bold">駒を削除</button>
+          <div class="flex items-center justify-between border-b pb-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}"><span class="font-bold ${isDark ? 'text-amber-300' : 'text-indigo-700'}">キャラ駒：${esc(ch?.name || '不明')}</span><button id="mp-insp-close" class="px-1.5 py-0.5 rounded hover:bg-slate-500/20">×</button></div>
+          <textarea id="mt-note" rows="3" placeholder="この地点での行動メモ" class="${inCls}">${esc(tk.note || '')}</textarea>
+          <button id="mt-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-600 font-bold">この駒を削除</button>
         `;
         document.getElementById('mt-note').oninput = e => { tk.note = e.target.value; saveState(); };
-        document.getElementById('mt-del').onclick = () => { m.charTokens = m.charTokens.filter(x => x.id !== tk.id); mu.selType = null; mu.selId = null; saveState(); renderInsp(); drawMp(); };
+        document.getElementById('mt-del').onclick = () => { m.charTokens = m.charTokens.filter(x => x.id !== tk.id); mu.selType = null; mu.selId = null; saveState(); renderSubPalette(); renderInsp(); drawMp(); showToast('駒を削除しました'); };
       } else if (mu.selType === 'route') {
-        const rt = m.routes.find(x => x.id === mu.selId); if (!rt) return;
+        const rt = m.routes.find(x => x.id === mu.selId); if (!rt) { mu.selType = null; mu.selId = null; renderInsp(); return; }
         insp.innerHTML = `
-          <div class="font-bold text-cyan-300 border-b border-slate-800 pb-2">ルート編集</div>
-          <input id="mr-name" value="${esc(rt.name || '')}" class="w-full bg-slate-950 border border-slate-700 rounded p-1.5" />
-          <input id="mr-dist" value="${esc(rt.distance || '')}" placeholder="距離" class="w-full bg-slate-950 border border-slate-700 rounded p-1.5" />
-          <button id="mr-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-400 font-bold">削除</button>
+          <div class="flex items-center justify-between border-b pb-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}"><span class="font-bold ${isDark ? 'text-cyan-300' : 'text-indigo-700'}">ルート編集</span><button id="mp-insp-close" class="px-1.5 py-0.5 rounded hover:bg-slate-500/20">×</button></div>
+          <input id="mr-name" value="${esc(rt.name || '')}" class="${inCls}" />
+          <input id="mr-dist" value="${esc(rt.distance || '')}" placeholder="距離" class="${inCls}" />
+          <button id="mr-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-600 font-bold">削除</button>
         `;
         document.getElementById('mr-name').oninput = e => { rt.name = e.target.value; saveState(); drawMp(); };
         document.getElementById('mr-dist').oninput = e => { rt.distance = e.target.value; saveState(); drawMp(); };
         document.getElementById('mr-del').onclick = () => { m.routes = m.routes.filter(x => x.id !== rt.id); mu.selType = null; mu.selId = null; saveState(); renderInsp(); drawMp(); };
+      }
+      if (document.getElementById('mp-insp-close')) {
+        document.getElementById('mp-insp-close').onclick = () => { state.mapInspOpen = false; renderWorkspace(); };
       }
     }
 
@@ -2578,44 +2946,128 @@
       const r = cv.getBoundingClientRect();
       return { x: (cx - r.left - mu.cam.x) / mu.cam.zoom, y: (cy - r.top - mu.cam.y) / mu.cam.zoom };
     }
-    function hitObj(wx, wy) { return m.objects.find(o => Math.hypot(wx - o.x, wy - o.y) <= 20); }
-    function hitTok(wx, wy) { return m.charTokens.find(t => Math.hypot(wx - t.x, wy - t.y) <= 18); }
+    function zoomMpAt(cx, cy, newZoom) {
+      const r = cv.getBoundingClientRect();
+      const z = Math.min(2.8, Math.max(0.25, newZoom));
+      const wx = (cx - r.left - mu.cam.x) / mu.cam.zoom;
+      const wy = (cy - r.top - mu.cam.y) / mu.cam.zoom;
+      mu.cam.zoom = z;
+      mu.cam.x = cx - r.left - wx * z;
+      mu.cam.y = cy - r.top - wy * z;
+      document.getElementById('mp-ztxt').textContent = `${Math.round(z * 100)}%`;
+      drawMp();
+    }
+    function hitObj(wx, wy) {
+      const rad = Math.max(15, 20 / mu.cam.zoom);
+      return [...m.objects].reverse().find(o => Math.hypot(wx - o.x, wy - o.y) <= rad);
+    }
+    function hitTok(wx, wy) {
+      const rad = Math.max(15, 18 / mu.cam.zoom);
+      return [...m.charTokens].reverse().find(t => Math.hypot(wx - t.x, wy - t.y) <= rad);
+    }
+    function hitRoute(wx, wy) {
+      const tol = Math.max(8, 10 / mu.cam.zoom);
+      return m.routes.find(rt => {
+        const a = m.objects.find(o => o.id === rt.fromId), b = m.objects.find(o => o.id === rt.toId);
+        if (!a || !b) return false;
+        const l2 = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
+        if (!l2) return false;
+        let t = ((wx - a.x) * (b.x - a.x) + (wy - a.y) * (b.y - a.y)) / l2;
+        t = Math.max(0, Math.min(1, t));
+        return Math.hypot(wx - (a.x + t * (b.x - a.x)), wy - (a.y + t * (b.y - a.y))) <= tol;
+      });
+    }
+    function pointInPoly(wx, wy, pts) {
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const xi = pts[i].x, yi = pts[i].y, xj = pts[j].x, yj = pts[j].y;
+        if (((yi > wy) !== (yj > wy)) && (wx < (xj - xi) * (wy - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+    function hitGroup(wx, wy) {
+      return [...m.groups].reverse().find(g => {
+        if (g.points && g.points.length >= 3) return pointInPoly(wx, wy, g.points);
+        if (g.nodeIds && g.nodeIds.length) {
+          const ms = g.nodeIds.map(id => m.objects.find(o => o.id === id)).filter(Boolean);
+          if (ms.length && wx >= Math.min(...ms.map(o => o.x)) - 48 && wx <= Math.max(...ms.map(o => o.x)) + 48 && wy >= Math.min(...ms.map(o => o.y)) - 48 && wy <= Math.max(...ms.map(o => o.y)) + 48) return true;
+        }
+        return false;
+      });
+    }
+
+    const activePtrs = new Map();
+    let mpPinchLast = null;
 
     cv.addEventListener('pointerdown', (e) => {
+      activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      mu.pointerDownOnCanvas = true;
+      if (activePtrs.size === 2) {
+        mu.dragCam = false; mu.dragTokenId = null; mu.dragObjId = null;
+        const pts = [...activePtrs.values()];
+        mpPinchLast = { dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), midX: (pts[0].x + pts[1].x) / 2, midY: (pts[0].y + pts[1].y) / 2 };
+        return;
+      }
       mu.moved = false; mu.ds = { x: e.clientX, y: e.clientY }; mu.dcam = { ...mu.cam };
       const wp = mpS2w(e.clientX, e.clientY);
       if (mu.tool === 'select') {
         const tk = hitTok(wp.x, wp.y);
-        if (tk) { mu.dragTokenId = tk.id; mu.selType = 'token'; mu.selId = tk.id; renderInsp(); drawMp(); return; }
+        if (tk) { mu.dragTokenId = tk.id; mu.dragOffset = { x: wp.x - tk.x, y: wp.y - tk.y }; mu.selType = 'token'; mu.selId = tk.id; renderInsp(); drawMp(); return; }
         const ob = hitObj(wp.x, wp.y);
-        if (ob) { mu.dragObjId = ob.id; mu.selType = 'object'; mu.selId = ob.id; renderInsp(); drawMp(); return; }
+        if (ob) { mu.dragObjId = ob.id; mu.dragOffset = { x: wp.x - ob.x, y: wp.y - ob.y }; mu.selType = 'object'; mu.selId = ob.id; renderInsp(); drawMp(); return; }
       }
       mu.dragCam = true;
     });
+
     window.addEventListener('pointermove', (e) => {
       if (state.activeTool !== 'map') return;
+      if (activePtrs.has(e.pointerId)) activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePtrs.size === 2 && mpPinchLast) {
+        const pts = [...activePtrs.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
+        if (mpPinchLast.dist > 5) {
+          mu.cam.x += (midX - mpPinchLast.midX);
+          mu.cam.y += (midY - mpPinchLast.midY);
+          zoomMpAt(midX, midY, mu.cam.zoom * (dist / mpPinchLast.dist));
+        }
+        mpPinchLast = { dist, midX, midY };
+        mu.moved = true;
+        return;
+      }
+      if (!mu.pointerDownOnCanvas) return;
       if (mu.dragTokenId) {
-        mu.moved = true; const tk = m.charTokens.find(x => x.id === mu.dragTokenId);
-        const wp = mpS2w(e.clientX, e.clientY); if (tk) { tk.x = wp.x; tk.y = wp.y; drawMp(); }
+        if (Math.hypot(e.clientX - mu.ds.x, e.clientY - mu.ds.y) > 2) mu.moved = true;
+        const tk = m.charTokens.find(x => x.id === mu.dragTokenId);
+        const wp = mpS2w(e.clientX, e.clientY);
+        if (tk) { tk.x = wp.x - mu.dragOffset.x; tk.y = wp.y - mu.dragOffset.y; drawMp(); }
       } else if (mu.dragObjId) {
-        mu.moved = true; const ob = m.objects.find(x => x.id === mu.dragObjId);
+        if (Math.hypot(e.clientX - mu.ds.x, e.clientY - mu.ds.y) > 2) mu.moved = true;
+        const ob = m.objects.find(x => x.id === mu.dragObjId);
         const wp = mpS2w(e.clientX, e.clientY);
         if (ob) {
+          const tx = wp.x - mu.dragOffset.x, ty = wp.y - mu.dragOffset.y;
           if (m.snapToGrid && m.gridType !== 'none' && (!ob.tiles || ob.tiles.length <= 1)) {
-            const c = w2cell(wp.x, wp.y); const pt = cell2w(c.col, c.row); ob.col = c.col; ob.row = c.row; ob.x = pt.x; ob.y = pt.y;
-          } else { ob.x = wp.x; ob.y = wp.y; }
+            const c = w2cell(tx, ty); const pt = cell2w(c.col, c.row); ob.col = c.col; ob.row = c.row; ob.x = pt.x; ob.y = pt.y;
+          } else { ob.x = tx; ob.y = ty; }
           drawMp();
         }
       } else if (mu.dragCam) {
         const dx = e.clientX - mu.ds.x, dy = e.clientY - mu.ds.y;
-        if (Math.hypot(dx, dy) > 4) mu.moved = true;
+        if (Math.hypot(dx, dy) > 6) mu.moved = true;
         mu.cam.x = mu.dcam.x + dx; mu.cam.y = mu.dcam.y + dy; drawMp();
       }
-    });
+    }, { signal: mpAc.signal });
+
     window.addEventListener('pointerup', (e) => {
+      activePtrs.delete(e.pointerId);
+      if (activePtrs.size < 2) mpPinchLast = null;
       if (state.activeTool !== 'map') return;
+      if (!mu.pointerDownOnCanvas) return;
+      mu.pointerDownOnCanvas = false;
+
       const wasMoved = mu.moved;
-      if (mu.dragTokenId || mu.dragObjId) { mu.dragTokenId = null; mu.dragObjId = null; saveState(); return; }
+      if (mu.dragTokenId || mu.dragObjId) { mu.dragTokenId = null; mu.dragObjId = null; if (wasMoved) saveState(); return; }
       mu.dragCam = false;
       if (wasMoved) return;
 
@@ -2625,14 +3077,10 @@
         if (tk) { mu.selType = 'token'; mu.selId = tk.id; }
         else if (ob) { mu.selType = 'object'; mu.selId = ob.id; }
         else {
-          const grp = m.groups.find(g => {
-            if (g.nodeIds && g.nodeIds.length) {
-              const ms = g.nodeIds.map(id => m.objects.find(o => o.id === id)).filter(Boolean);
-              if (ms.length && wp.x >= Math.min(...ms.map(o => o.x)) - 48 && wp.x <= Math.max(...ms.map(o => o.x)) + 48 && wp.y >= Math.min(...ms.map(o => o.y)) - 48 && wp.y <= Math.max(...ms.map(o => o.y)) + 48) return true;
-            }
-            return false;
-          });
-          if (grp) { mu.selType = 'group'; mu.selId = grp.id; }
+          const rt = hitRoute(wp.x, wp.y);
+          const grp = !rt ? hitGroup(wp.x, wp.y) : null;
+          if (rt) { mu.selType = 'route'; mu.selId = rt.id; }
+          else if (grp) { mu.selType = 'group'; mu.selId = grp.id; }
           else { mu.selType = null; mu.selId = null; }
         }
         renderInsp(); drawMp();
@@ -2648,11 +3096,12 @@
           const no = { id: 'mo_' + Date.now(), name: cfg.types[mu.spawnType].label, type: mu.spawnType, col: c.col, row: c.row, x: pt.x, y: pt.y, faction: '', factionColor: '', notes: '' };
           m.objects.push(no); mu.selType = 'object'; mu.selId = no.id; saveState(); renderInsp(); drawMp();
         }
-      } else if (mu.tool === 'token' && mu.selCharId) {
+      } else if (mu.tool === 'token') {
+        if (!mu.selCharId) { showToast('配置するキャラを選択してください', 'info'); return; }
         const nt = { id: 'ct_' + Date.now(), charId: mu.selCharId, x: wp.x, y: wp.y, note: '' };
-        m.charTokens.push(nt); mu.selType = 'token'; mu.selId = nt.id; saveState(); renderInsp(); drawMp();
+        m.charTokens.push(nt); mu.selType = 'token'; mu.selId = nt.id; saveState(); renderSubPalette(); renderInsp(); drawMp();
       } else if (mu.tool === 'route' && ob) {
-        if (!mu.routeFromId) { mu.routeFromId = ob.id; renderSubPalette(); }
+        if (!mu.routeFromId) { mu.routeFromId = ob.id; renderSubPalette(); drawMp(); }
         else if (mu.routeFromId !== ob.id) {
           const nr = { id: 'mr_' + Date.now(), fromId: mu.routeFromId, toId: ob.id, name: '新ルート', distance: '10 ' + cfg.unit };
           m.routes.push(nr); mu.routeFromId = null; mu.selType = 'route'; mu.selId = nr.id; saveState(); renderSubPalette(); renderInsp(); drawMp();
@@ -2666,24 +3115,58 @@
           mu.draftGrpPts.push(wp); renderSubPalette(); drawMp();
         }
       } else if (mu.tool === 'delete') {
-        if (tk) m.charTokens = m.charTokens.filter(x => x.id !== tk.id);
-        else if (ob) { m.objects = m.objects.filter(x => x.id !== ob.id); m.routes = m.routes.filter(r => r.fromId !== ob.id && r.toId !== ob.id); }
-        saveState(); drawMp();
+        const rt = (!tk && !ob) ? hitRoute(wp.x, wp.y) : null;
+        if (tk) { m.charTokens = m.charTokens.filter(x => x.id !== tk.id); showToast('駒を削除しました'); }
+        else if (ob) { m.objects = m.objects.filter(x => x.id !== ob.id); m.routes = m.routes.filter(r => r.fromId !== ob.id && r.toId !== ob.id); showToast('拠点を削除しました'); }
+        else if (rt) { m.routes = m.routes.filter(x => x.id !== rt.id); showToast('ルートを削除しました'); }
+        if (mu.selId && ((tk && mu.selId === tk.id) || (ob && mu.selId === ob.id) || (rt && mu.selId === rt.id))) { mu.selType = null; mu.selId = null; }
+        saveState(); renderSubPalette(); renderInsp(); drawMp();
       }
-    });
+    }, { signal: mpAc.signal });
+
+    window.addEventListener('pointercancel', (e) => { activePtrs.delete(e.pointerId); if (activePtrs.size < 2) mpPinchLast = null; }, { signal: mpAc.signal });
+
+    window.addEventListener('keydown', (e) => {
+      if (state.activeTool !== 'map') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if ((e.key === 'Delete' || e.key === 'Backspace') && mu.selId) {
+        if (mu.selType === 'token') m.charTokens = m.charTokens.filter(x => x.id !== mu.selId);
+        else if (mu.selType === 'object') { m.objects = m.objects.filter(x => x.id !== mu.selId); m.routes = m.routes.filter(r => r.fromId !== mu.selId && r.toId !== mu.selId); }
+        else if (mu.selType === 'route') m.routes = m.routes.filter(x => x.id !== mu.selId);
+        else if (mu.selType === 'group') m.groups = m.groups.filter(x => x.id !== mu.selId);
+        mu.selType = null; mu.selId = null; saveState(); renderSubPalette(); renderInsp(); drawMp(); showToast('選択要素を削除しました');
+      }
+    }, { signal: mpAc.signal });
+
+    cv.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0022));
+      zoomMpAt(e.clientX, e.clientY, mu.cam.zoom * factor);
+    }, { passive: false });
+
+    function updateToolBtns() {
+      main.querySelectorAll('[data-mtool]').forEach(x => {
+        const tid = x.getAttribute('data-mtool');
+        x.className = `px-2.5 py-1.5 rounded-xl text-xs font-medium text-left transition ${mu.tool === tid ? (tid === 'delete' ? 'bg-rose-600 text-white font-bold' : (isDark ? 'bg-cyan-500 text-slate-950 font-bold' : 'bg-indigo-600 text-white font-bold')) : (isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-700 hover:bg-slate-100')}`;
+      });
+    }
 
     main.querySelectorAll('[data-mtool]').forEach(b => b.onclick = () => {
       mu.tool = b.getAttribute('data-mtool');
-      main.querySelectorAll('[data-mtool]').forEach(x => x.className = `px-2.5 py-1.5 rounded-xl text-xs font-medium text-left transition ${mu.tool === x.getAttribute('data-mtool') ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-slate-300 hover:bg-slate-800'}`);
+      updateToolBtns();
       renderSubPalette();
     });
     document.getElementById('mp-mode').onchange = (e) => { m.mapMode = e.target.value; saveState(); renderWorkspace(); };
     main.querySelectorAll('[data-mgrid]').forEach(b => b.onclick = () => { m.gridType = b.getAttribute('data-mgrid'); saveState(); renderWorkspace(); });
     document.getElementById('mp-snap').onclick = () => { m.snapToGrid = !m.snapToGrid; saveState(); renderWorkspace(); };
-    document.getElementById('mp-zin').onclick = () => { mu.cam.zoom = Math.min(2.5, +(mu.cam.zoom + 0.15).toFixed(2)); document.getElementById('mp-ztxt').textContent = `${Math.round(mu.cam.zoom * 100)}%`; drawMp(); };
-    document.getElementById('mp-zout').onclick = () => { mu.cam.zoom = Math.max(0.35, +(mu.cam.zoom - 0.15).toFixed(2)); document.getElementById('mp-ztxt').textContent = `${Math.round(mu.cam.zoom * 100)}%`; drawMp(); };
+    document.getElementById('mp-theme').onclick = () => { m.darkMode = !isDark; saveState(); renderWorkspace(); };
+    document.getElementById('mp-insp-toggle').onclick = () => { state.mapInspOpen = !state.mapInspOpen; renderWorkspace(); };
+    document.getElementById('mp-zin').onclick = () => { const r = cv.getBoundingClientRect(); zoomMpAt(r.left + r.width / 2, r.top + r.height / 2, mu.cam.zoom * 1.15); };
+    document.getElementById('mp-zout').onclick = () => { const r = cv.getBoundingClientRect(); zoomMpAt(r.left + r.width / 2, r.top + r.height / 2, mu.cam.zoom / 1.15); };
+    document.getElementById('mp-zrst').onclick = () => { mu.cam = { x: 40, y: 40, zoom: 1 }; document.getElementById('mp-ztxt').textContent = '100%'; drawMp(); };
     document.getElementById('mp-png').onclick = () => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `${p.name}_マップ.png`; a.click(); showToast('マップPNGを出力しました'); };
 
+    renderSubPalette();
     renderInsp();
     setTimeout(resizeMp, 20);
   }
