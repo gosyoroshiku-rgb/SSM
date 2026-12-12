@@ -39,6 +39,40 @@
       font-weight: 500;
     }
     .glossary-term:hover { background-color: #fde68a; }
+    .userdict-term {
+      background-color: #fef08a;
+      border-bottom: 2px solid #eab308;
+      padding: 0 3px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #713f12;
+    }
+    .userdict-term:hover { background-color: #fde047; }
+    /* Global Dark Mode overrides */
+    body.dark-mode { background-color: #020617; color: #f1f5f9; }
+    body.dark-mode header,
+    body.dark-mode footer,
+    body.dark-mode #workspace-sidebar,
+    body.dark-mode #modal-box { background-color: #0f172a !important; border-color: #1e293b !important; color: #f1f5f9 !important; }
+    body.dark-mode #modal-footer { background-color: #020617 !important; border-color: #1e293b !important; }
+    body.dark-mode #workspace-main,
+    body.dark-mode main { background-color: #020617 !important; color: #f1f5f9; }
+    body.dark-mode .bg-white { background-color: #0f172a !important; border-color: #1e293b !important; }
+    body.dark-mode .bg-slate-50 { background-color: #1e293b !important; border-color: #334155 !important; }
+    body.dark-mode .bg-slate-100 { background-color: #1e293b !important; }
+    body.dark-mode .text-slate-900,
+    body.dark-mode .text-slate-800,
+    body.dark-mode .text-slate-700 { color: #f1f5f9 !important; }
+    body.dark-mode .text-slate-600,
+    body.dark-mode .text-slate-500 { color: #94a3b8 !important; }
+    body.dark-mode .border-slate-200,
+    body.dark-mode .border-slate-100 { border-color: #334155 !important; }
+    body.dark-mode input,
+    body.dark-mode textarea,
+    body.dark-mode select { background-color: #020617 !important; color: #f1f5f9 !important; border-color: #334155 !important; }
+    body.dark-mode .canvas-grid-light { background-image: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px); }
+    body.dark-mode .glossary-term { color: #1e293b; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -62,56 +96,66 @@
 
   <!-- Top Global Navigation -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-[1600px] mx-auto px-4 h-14 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <button id="mobile-sidebar-btn" class="lg:hidden hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" title="ツール一覧">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button id="mobile-sidebar-btn" class="lg:hidden hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 shrink-0" title="ツール一覧">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
-        <button id="nav-home-btn" class="flex items-center gap-2.5 text-left group shrink-0">
+        <button id="nav-home-btn" class="flex items-center gap-2 text-left group shrink-0">
           <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
             S
           </div>
-          <div class="leading-tight">
+          <div class="leading-tight whitespace-nowrap">
             <span class="font-bold text-slate-900 tracking-tight text-sm sm:text-base">SSM</span>
-            <span class="hidden sm:inline text-xs text-slate-500 ml-1 font-medium">―ススム（創作支援メーカー）</span>
+            <span class="hidden lg:inline text-xs text-slate-500 ml-1 font-medium">―ススム（創作支援メーカー）</span>
           </div>
         </button>
 
-        <nav class="hidden md:flex items-center gap-1 ml-4 bg-slate-100 p-1 rounded-xl">
-          <button data-page="portal" class="page-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">ポータル</button>
-          <button data-page="workspace" class="page-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">統合ワークスペース</button>
-          <button data-page="guide" class="page-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">使い方＆テンプレート</button>
+        <nav class="hidden md:flex items-center gap-1 ml-2 bg-slate-100 p-1 rounded-xl shrink-0">
+          <button data-page="portal" class="page-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">ポータル</button>
+          <button data-page="workspace" class="page-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">ワークスペース</button>
+          <button data-page="guide" class="page-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">ガイド・配布</button>
+          <button data-page="privacy" class="page-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">プライバシーポリシー</button>
+          <button data-page="contact" class="page-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">お問い合わせ</button>
         </nav>
       </div>
 
-      <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
-          <i data-lucide="folder-open" class="w-4 h-4 text-indigo-600 shrink-0"></i>
-          <select id="project-select" class="bg-transparent text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none max-w-[130px] sm:max-w-[200px] truncate"></select>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1">
+          <i data-lucide="folder-open" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>
+          <select id="project-select" class="bg-transparent text-xs font-semibold text-slate-700 focus:outline-none max-w-[95px] sm:max-w-[160px] truncate"></select>
           <button id="new-project-btn" class="p-1 text-slate-500 hover:text-indigo-600 rounded" title="新規プロジェクト作成">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
           </button>
-          <button id="rename-project-btn" class="p-1 text-slate-500 hover:text-indigo-600 rounded hidden sm:inline-flex" title="プロジェクト名変更">
+          <button id="rename-project-btn" class="p-1 text-slate-500 hover:text-indigo-600 rounded" title="プロジェクト名変更">
             <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="delete-project-btn" class="p-1 text-slate-500 hover:text-rose-600 rounded" title="プロジェクト削除">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
           </button>
         </div>
 
-        <button id="export-json-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition shadow-xs" title="JSON保存">
+        <button id="export-json-btn" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition shadow-xs whitespace-nowrap" title="選択中プロジェクトを単独保存">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">JSON保存</span>
+          <span class="hidden sm:inline">単独保存</span>
         </button>
-        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer" title="JSON読込">
+        <label class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer whitespace-nowrap" title="JSON読込">
           <i data-lucide="upload" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">読込</span>
           <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
         </label>
+        <button id="global-theme-btn" class="p-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition shrink-0" title="ホワイト/ダークモード切替">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
       </div>
     </div>
 
-    <div class="md:hidden flex border-t border-slate-100 bg-slate-50 px-2 py-1 gap-1">
-      <button data-page="portal" class="page-tab flex-1 py-1.5 rounded-lg text-xs font-semibold transition text-center">ポータル</button>
-      <button data-page="workspace" class="page-tab flex-1 py-1.5 rounded-lg text-xs font-semibold transition text-center">ワークスペース</button>
-      <button data-page="guide" class="page-tab flex-1 py-1.5 rounded-lg text-xs font-semibold transition text-center">ガイド＆配布</button>
+    <div class="md:hidden flex items-center border-t border-slate-100 bg-slate-50 px-2 py-1 gap-1 overflow-x-auto scrollbar-thin">
+      <button data-page="portal" class="page-tab shrink-0 flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition text-center whitespace-nowrap">ポータル</button>
+      <button data-page="workspace" class="page-tab shrink-0 flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition text-center whitespace-nowrap">ワークスペース</button>
+      <button data-page="guide" class="page-tab shrink-0 flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition text-center whitespace-nowrap">ガイド・配布</button>
+      <button data-page="privacy" class="page-tab shrink-0 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition text-center whitespace-nowrap">プライバシーポリシー</button>
+      <button data-page="contact" class="page-tab shrink-0 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition text-center whitespace-nowrap">お問い合わせ</button>
     </div>
   </header>
 
@@ -142,7 +186,7 @@
               </button>
               <button id="go-guide-btn" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-indigo-700 hover:bg-indigo-50 font-semibold text-sm transition">
                 <i data-lucide="book-open" class="w-4 h-4"></i>
-                使い方＆テンプレート
+                ガイド・配布
               </button>
             </div>
           </div>
@@ -153,7 +197,7 @@
                 <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
                 ログイン不要・完全無料
               </div>
-              <p class="text-xs text-slate-500 leading-relaxed">ブラウザを開くだけですぐに使い始められ、自動保存＋JSONファイル出力に対応。</p>
+              <p class="text-xs text-slate-500 leading-relaxed">ブラウザを開くだけですぐに使い始められ、自動保存＋JSONファイル単独保存に対応。</p>
             </div>
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
               <div class="flex items-center gap-2 font-bold text-slate-800 text-sm mb-1">
@@ -174,11 +218,25 @@
       </div>
     </section>
 
+    <!-- Portal Project Management Section -->
+    <section class="max-w-6xl mx-auto px-4 pt-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">保存中のプロジェクト管理</h2>
+            <p class="text-xs text-slate-500">プロジェクトの名前の変更、JSONファイルとしての単独保存、削除ができます。</p>
+          </div>
+          <button id="portal-new-proj-btn" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ 新規プロジェクト</button>
+        </div>
+        <div id="portal-project-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
     <section class="max-w-6xl mx-auto px-4 py-10">
       <div class="flex items-center justify-between mb-6">
         <div>
           <h2 class="text-xl font-bold text-slate-900">全ツール一覧</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">使いたいツールをクリックすると、統合ワークスペースが直接開きます</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">使いたいツールをクリックすると、ワークスペースが直接開きます</p>
         </div>
       </div>
       <div id="portal-tool-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
@@ -250,6 +308,105 @@
       <div id="template-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
     </div>
   </main>
+
+  <!-- ==================== PAGE 4: PRIVACY POLICY ==================== -->
+  <main id="page-privacy" class="flex-1 hidden max-w-4xl mx-auto w-full px-4 py-8 sm:py-10">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6 text-sm text-slate-700 leading-relaxed">
+      <h1 class="text-2xl font-extrabold text-slate-900 border-b border-slate-200 pb-3">プライバシーポリシー・免責事項</h1>
+      <p>SSM－ススム（以下、「当サイト」といいます）は、ユーザーの個人情報の保護および適切な取り扱いに努めます。</p>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">1. 個人情報の利用目的</h2>
+        <p>当サイトでは、お問い合わせの際にお名前やメールアドレス等の個人情報をご入力いただく場合がございます。取得した個人情報は、お問い合わせに対する回答や必要な情報を電子メールなどでご連絡する場合に利用するものであり、これらの目的以外では利用いたしません。</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">2. 広告の配信について</h2>
+        <p>当サイトは、第三者配信の広告サービス（利用するASP名：A8.net）を利用しており、ユーザーの興味に応じた商品やサービスの広告を表示するため、クッキー（Cookie）を使用しております。<br />
+        クッキーを使用することで当サイトはお客様のコンピュータを識別できるようになりますが、お客様個人を特定できるものではありません。<br />
+        クッキーを無効にする方法やGoogleアドセンスに関する詳細は「Google ポリシーと規約」をご覧ください。</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">3. アクセス解析ツールについて</h2>
+        <p>当サイトでは、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。このGoogleアナリティクスはトラフィックデータの収集のためにクッキー（Cookie）を使用しています。トラフィックデータは匿名で収集されており、個人を特定するものではありません。</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">4. 外部送信規律に関する表記（電気通信事業法に基づく表記）</h2>
+        <p>当サイトでは、アクセス解析およびアフィリエイト広告の効果測定のため、以下のとおりユーザーに関する情報を外部事業者に送信しています。</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>送信される情報の内容</strong><br />閲覧したページのURL、リファラ（参照元URL）、IPアドレス、ブラウザやOSの種類、Cookie等の識別子、広告のクリック日時など</li>
+          <li><strong>主な送信先事業者および利用目的</strong>
+            <ul class="list-disc pl-5 mt-1 space-y-1">
+              <li><strong>Google LLC（Googleアナリティクス / Googleアドセンス）</strong><br />利用目的：アクセス状況の分析、サイト改善、および広告の配信・効果測定のため</li>
+              <li><strong>株式会社ファンコミュニケーションズ（A8.net）等の提携ASP事業者</strong><br />利用目的：アフィリエイト広告の配信および成果測定（不正防止含む）のため</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">5. 著作権について</h2>
+        <p>当サイトで掲載している文章や画像、プログラム等の著作物につきましては、無断転載・無断使用を禁止します。<br />
+        なお、ユーザーが当サイトの機能を用いて作成したデータ等の権利は、作成したユーザー本人に帰属します。</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">6. 免責事項</h2>
+        <p>当サイトからリンクやバナーなどによって他のサイトに移動された場合、移動先サイトで提供される情報、サービス等について一切の責任を負いません。<br />
+        当サイトのコンテンツ・情報について、できる限り正確な情報を提供するよう努めておりますが、正確性や安全性を保証するものではありません。当サイトに掲載された内容によって生じた損害等の一切の責任を負いかねますのでご了承ください。<br />
+        また、当サイトの機能や仕様は、予告なく変更・停止・終了することがあります。</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">7. お問い合わせ先</h2>
+        <p>本ポリシーに関するお問い合わせは、以下の窓口までお願いいたします。</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>運営者名：スタンルイ</li>
+          <li>連絡先：<a href="https://x.com/Rouis612" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-semibold">https://x.com/Rouis612</a></li>
+        </ul>
+        <p class="text-xs text-slate-500 pt-2">制定日：2026年12月13日</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 5: CONTACT ==================== -->
+  <main id="page-contact" class="flex-1 hidden max-w-3xl mx-auto w-full px-4 py-8 sm:py-10">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
+      <h1 class="text-2xl font-extrabold text-slate-900 border-b border-slate-200 pb-3">お問い合わせ</h1>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        SSM－ススム（創作支援サイト）に関するご意見・ご要望・不具合のご報告などは、下記の運営者公式アカウントまでご連絡ください。
+      </p>
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-lg">S</div>
+          <div>
+            <div class="text-xs text-slate-500 font-semibold">運営者</div>
+            <div class="font-bold text-base text-slate-900">スタンルイ</div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-slate-600">
+            X（旧Twitter）: <span class="font-mono font-semibold">https://x.com/Rouis612</span>
+          </div>
+          <a href="https://x.com/Rouis612" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+            お問い合わせページを開く →
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="global-footer" class="bg-white border-t border-slate-200 py-5 px-4 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="font-semibold">© 2026 SSM－ススム（創作支援サイト）</div>
+      <div class="flex items-center gap-4">
+        <button data-page="privacy" class="footer-page-link hover:text-indigo-600 font-medium whitespace-nowrap">プライバシーポリシー</button>
+        <button data-page="contact" class="footer-page-link hover:text-indigo-600 font-medium whitespace-nowrap">お問い合わせ</button>
+      </div>
+    </div>
+  </footer>
 
   <script>
   // =====================================================================
@@ -575,8 +732,10 @@
     selectedDeepId: 'dr1',
     orgTab: 'tree', // 'tree' | 'roster'
     orgRosterSort: 'added', // 'added' | 'name' | 'org'
-    mapInspOpen: true,
+    mapInspOpen: false,
     mapUi: null,
+    plotHighlightDict: false,
+    darkMode: false,
     vocabTab: 'dict', // 'dict' | 'my'
     vocabCatFilter: 'すべて',
     vocabQuery: ''
@@ -595,6 +754,7 @@
         if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
           state.projects = parsed.projects;
           state.activeProjectId = parsed.activeProjectId || parsed.projects[0].id;
+          if (typeof parsed.darkMode === 'boolean') state.darkMode = parsed.darkMode;
           if (migrated) {
             state.projects.forEach(pr => {
               if (pr.relData) pr.relData.darkMode = false;
@@ -610,9 +770,34 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         activeProjectId: state.activeProjectId,
+        darkMode: state.darkMode,
         projects: state.projects
       }));
     } catch (e) {}
+  }
+
+  function applyGlobalTheme() {
+    document.body.classList.toggle('dark-mode', !!state.darkMode);
+    const btn = document.getElementById('global-theme-btn');
+    if (btn) {
+      btn.innerHTML = `<i data-lucide="${state.darkMode ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
+      btn.title = state.darkMode ? 'ホワイトモードに切替' : 'ダークモードに切替';
+    }
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function promptCreateCharIfEmpty(msg = '履歴書キャラがまだ作成されていません。キャラ履歴書メーカーに移動して作成しますか？') {
+    openModal('履歴書キャラが未作成です', `
+      <div class="space-y-4 text-sm">
+        <p class="text-slate-600 leading-relaxed">${esc(msg)}</p>
+        <div class="flex gap-2 justify-end">
+          <button id="pcc-cancel" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">このまま閉じる</button>
+          <button id="pcc-go" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">キャラ履歴書作成へ移る</button>
+        </div>
+      </div>
+    `);
+    document.getElementById('pcc-cancel').onclick = closeModal;
+    document.getElementById('pcc-go').onclick = () => { closeModal(); switchPage('workspace', 'char'); };
   }
 
   function getProject() {
@@ -695,13 +880,17 @@
     document.getElementById('page-portal').classList.toggle('hidden', page !== 'portal');
     document.getElementById('page-workspace').classList.toggle('hidden', page !== 'workspace');
     document.getElementById('page-guide').classList.toggle('hidden', page !== 'guide');
+    document.getElementById('page-privacy').classList.toggle('hidden', page !== 'privacy');
+    document.getElementById('page-contact').classList.toggle('hidden', page !== 'contact');
+    document.getElementById('global-footer').classList.toggle('hidden', page === 'workspace');
     document.getElementById('mobile-sidebar-btn').classList.toggle('hidden', page !== 'workspace');
 
     document.querySelectorAll('.page-tab').forEach(btn => {
       const active = btn.getAttribute('data-page') === page;
+      const isMob = !!btn.closest('.md\\:hidden');
       btn.className = active
-        ? 'page-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-xs transition'
-        : 'page-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        ? `page-tab ${isMob ? 'shrink-0 py-1.5 px-2 text-[11px]' : 'px-2.5 py-1.5 text-xs'} rounded-lg font-bold bg-white text-indigo-600 shadow-xs transition whitespace-nowrap`
+        : `page-tab ${isMob ? 'shrink-0 py-1.5 px-2 text-[11px]' : 'px-2.5 py-1.5 text-xs'} rounded-lg font-semibold text-slate-600 hover:text-slate-900 transition whitespace-nowrap`;
     });
 
     if (page === 'portal') renderPortal();
@@ -715,7 +904,82 @@
     sel.innerHTML = state.projects.map(p => `<option value="${esc(p.id)}" ${p.id === state.activeProjectId ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
   }
 
+  function deleteProjectById(pid) {
+    const target = state.projects.find(x => x.id === pid);
+    if (!target) return;
+    if (state.projects.length <= 1) {
+      showToast('最後のプロジェクトは削除できません（新規作成後に削除できます）', 'info');
+      return;
+    }
+    openModal('プロジェクトを削除', `
+      <div class="space-y-4 text-sm">
+        <p class="text-slate-600">「<strong>${esc(target.name)}</strong>」を削除しますか？この操作は元に戻せません。</p>
+        <div class="flex gap-2 justify-end">
+          <button id="delp-cancel" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">キャンセル</button>
+          <button id="delp-ok" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">削除する</button>
+        </div>
+      </div>
+    `);
+    document.getElementById('delp-cancel').onclick = closeModal;
+    document.getElementById('delp-ok').onclick = () => {
+      state.projects = state.projects.filter(x => x.id !== pid);
+      if (state.activeProjectId === pid) state.activeProjectId = state.projects[0].id;
+      saveState(); renderProjectSelect(); closeModal();
+      if (state.page === 'portal') renderPortal();
+      if (state.page === 'workspace') renderWorkspace();
+      showToast(`「${target.name}」を削除しました`);
+    };
+  }
+
+  function renameProjectById(pid) {
+    const target = state.projects.find(x => x.id === pid);
+    if (!target) return;
+    openModal('プロジェクト名変更', `
+      <div class="space-y-3">
+        <input id="ren-proj-name" type="text" value="${esc(target.name)}" class="w-full border rounded-xl p-2.5 text-sm" />
+        <button id="confirm-ren-proj" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">変更を保存</button>
+      </div>
+    `);
+    document.getElementById('confirm-ren-proj').onclick = () => {
+      target.name = document.getElementById('ren-proj-name').value.trim() || target.name;
+      saveState(); renderProjectSelect(); closeModal();
+      if (state.page === 'portal') renderPortal();
+      showToast('プロジェクト名を変更しました');
+    };
+  }
+
   function renderPortal() {
+    const plist = document.getElementById('portal-project-list');
+    if (plist) {
+      plist.innerHTML = state.projects.map(pr => {
+        const active = pr.id === state.activeProjectId;
+        return `
+          <div class="p-3.5 rounded-xl border ${active ? 'border-indigo-500 bg-indigo-50/30 ring-2 ring-indigo-500/20' : 'border-slate-200 bg-slate-50'} flex flex-col justify-between gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-slate-900 truncate">${esc(pr.name)}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">キャラ ${(pr.characters || []).length}人 ・ 組織 ${(pr.org?.nodes || []).length}</div>
+              </div>
+              ${active ? '<span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold shrink-0">選択中</span>' : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/70">
+              <button data-p-open="${pr.id}" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">開く</button>
+              <button data-p-ren="${pr.id}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-semibold">名前変更</button>
+              <button data-p-save="${pr.id}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-semibold">単独保存</button>
+              <button data-p-del="${pr.id}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-semibold ml-auto">削除</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      plist.querySelectorAll('[data-p-open]').forEach(b => b.onclick = () => { state.activeProjectId = b.getAttribute('data-p-open'); saveState(); renderProjectSelect(); switchPage('workspace', 'char'); });
+      plist.querySelectorAll('[data-p-ren]').forEach(b => b.onclick = () => renameProjectById(b.getAttribute('data-p-ren')));
+      plist.querySelectorAll('[data-p-save]').forEach(b => b.onclick = () => {
+        const pr = state.projects.find(x => x.id === b.getAttribute('data-p-save'));
+        if (pr) { downloadJson(pr, `${pr.name}.json`); showToast(`「${pr.name}」を単独保存しました`); }
+      });
+      plist.querySelectorAll('[data-p-del]').forEach(b => b.onclick = () => deleteProjectById(b.getAttribute('data-p-del')));
+    }
+
     const grid = document.getElementById('portal-tool-cards');
     const colorMap = {
       indigo: 'bg-indigo-50 text-indigo-600 border-indigo-100',
@@ -1232,7 +1496,7 @@
 
     if (!p.relData) p.relData = { title: p.name, darkMode: false, showGrid: true, viewport: { x: 40, y: 40, scale: 1 }, nodes: [], edges: [], groups: [] };
     const rState = p.relData;
-    const isDark = rState.darkMode === true;
+    const isDark = state.darkMode === true;
 
     const EDGE_COLOR_PRESETS = [
       { name: '敵対・恋愛 (赤)', hex: '#ef4444' },
@@ -1248,7 +1512,7 @@
     let ui = {
       selectedType: null, selectedId: null,
       connectMode: false, connectSourceId: null,
-      leftOpen: false, rightOpen: window.innerWidth >= 900,
+      leftOpen: false, rightOpen: false,
       draggingNodeId: null, draggingGroupId: null, resizingGroupId: null,
       isDraggingCanvas: false, drawingEdgeFromId: null,
       pointerDownOnCanvas: false,
@@ -1273,8 +1537,7 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="lg-png-btn" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">PNG保存</button>
-            <button id="lg-theme-btn" class="p-1.5 rounded-lg border ${isDark ? 'border-slate-700' : 'border-slate-200'}" title="テーマ切替"><i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4"></i></button>
-            <button id="lg-right-btn" class="p-1.5 rounded-lg border ${isDark ? 'border-slate-700' : 'border-slate-200'}" title="編集パネル"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i></button>
+                        <button id="lg-right-btn" class="p-1.5 rounded-lg border ${isDark ? 'border-slate-700' : 'border-slate-200'}" title="編集パネル"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i></button>
           </div>
         </div>
 
@@ -1518,9 +1781,15 @@
       const panel = document.getElementById('lg-right-panel');
       const inCls = `w-full px-2.5 py-1.5 rounded-lg border text-xs ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`;
       if (!ui.selectedType || !ui.selectedId) {
-        panel.innerHTML = `<div class="text-xs opacity-60 text-center py-8">要素をタップすると編集できます。<br><br>「+ 履歴書キャラ追加」で①で作成したキャラを呼び出せます。<br><br>ホイールや2本指ピンチで拡大縮小できます。</div>`;
+        ui.rightOpen = false;
+        panel.classList.add('hidden');
+        panel.classList.remove('flex');
+        panel.innerHTML = '';
         return;
       }
+      ui.rightOpen = true;
+      panel.classList.remove('hidden');
+      panel.classList.add('flex');
       if (ui.selectedType === 'node') {
         const n = rState.nodes.find(x => x.id === ui.selectedId); if (!n) return;
         panel.innerHTML = `
@@ -1574,10 +1843,12 @@
               <button data-lgesty="solid" class="py-1 rounded text-[11px] ${e.style === 'solid' ? 'bg-indigo-600 text-white' : 'bg-slate-500/20'}">実線</button>
               <button data-lgesty="dashed" class="py-1 rounded text-[11px] ${e.style === 'dashed' ? 'bg-indigo-600 text-white' : 'bg-slate-500/20'}">破線</button>
             </div>
+            <div><label class="text-[10px] opacity-70">メモ</label><textarea id="lge-memo" rows="3" placeholder="関係性の補足や経緯..." class="${inCls}">${esc(e.memo || '')}</textarea></div>
             <button id="lge-del" class="w-full py-2 rounded-lg bg-rose-600/20 text-rose-500 text-xs font-bold">削除</button>
           </div>
         `;
         document.getElementById('lge-lbl').oninput = (ev) => { e.label = ev.target.value; saveState(); renderLgEdges(); };
+        document.getElementById('lge-memo').oninput = (ev) => { e.memo = ev.target.value; saveState(); };
         panel.querySelectorAll('[data-lgecol]').forEach(b => b.onclick = () => { e.color = b.getAttribute('data-lgecol'); saveState(); renderLgAll(); });
         panel.querySelectorAll('[data-lgedir]').forEach(b => b.onclick = () => { e.direction = b.getAttribute('data-lgedir'); saveState(); renderLgAll(); });
         panel.querySelectorAll('[data-lgesty]').forEach(b => b.onclick = () => { e.style = b.getAttribute('data-lgesty'); saveState(); renderLgAll(); });
@@ -1717,8 +1988,7 @@
     // Toolbar actions
     document.getElementById('lg-left-btn').onclick = () => { ui.leftOpen = !ui.leftOpen; document.getElementById('lg-left-panel').classList.toggle('hidden', !ui.leftOpen); };
     document.getElementById('lg-right-btn').onclick = () => { ui.rightOpen = !ui.rightOpen; document.getElementById('lg-right-panel').classList.toggle('hidden', !ui.rightOpen); document.getElementById('lg-right-panel').classList.toggle('flex', ui.rightOpen); };
-    document.getElementById('lg-theme-btn').onclick = () => { rState.darkMode = !isDark; saveState(); renderWorkspace(); };
-    document.getElementById('lg-zin').onclick = () => { const r = canvasEl.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, rState.viewport.scale * 1.15); saveState(); };
+        document.getElementById('lg-zin').onclick = () => { const r = canvasEl.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, rState.viewport.scale * 1.15); saveState(); };
     document.getElementById('lg-zout').onclick = () => { const r = canvasEl.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, rState.viewport.scale / 1.15); saveState(); };
     document.getElementById('lg-fit').onclick = () => { rState.viewport = { x: 40, y: 40, scale: 0.9 }; updateVp(); saveState(); };
     document.getElementById('lg-add-person').onclick = () => {
@@ -1744,7 +2014,7 @@
 
     // Import character from ① キャラ履歴書メーカー
     document.getElementById('lg-import-char').onclick = () => {
-      if (p.characters.length === 0) { showToast('キャラ履歴書にキャラクターがまだいません', 'info'); return; }
+      if (p.characters.length === 0) { promptCreateCharIfEmpty('相関図に追加できる履歴書キャラがまだいません。キャラ履歴書作成へ移りますか？'); return; }
       openModal('キャラ履歴書から相関図へ追加', `
         <div class="space-y-2">
           ${p.characters.map(c => `
@@ -1941,7 +2211,8 @@
       document.getElementById('dr-title').addEventListener('input', (e) => { dr.title = e.target.value; saveState(); });
       document.getElementById('dr-add-char-btn').addEventListener('click', () => {
         const avail = p.characters.filter(c => !(dr.charIds || []).includes(c.id));
-        if (avail.length === 0) { showToast('追加できるキャラがありません', 'info'); return; }
+        if (p.characters.length === 0) { promptCreateCharIfEmpty('ペアに追加できる履歴書キャラがまだいません。キャラ履歴書作成へ移りますか？'); return; }
+        if (avail.length === 0) { showToast('すべてのキャラが既に追加されています', 'info'); return; }
         openModal('ペアにキャラを追加', `
           <div class="space-y-2">${avail.map(c => `<button data-pick-drc="${c.id}" class="w-full p-2.5 rounded-xl border hover:border-indigo-500 text-left font-bold text-sm">${esc(c.name)}</button>`).join('')}</div>
         `);
@@ -1977,8 +2248,9 @@
     const orgAc = new AbortController();
     window._orgAbort = orgAc;
 
-    if (!p.org) p.org = { nodes: [], history: [], roster: [], layoutDir: 'vertical', vp: { x: 24, y: 24, scale: 1 } };
+    if (!p.org) p.org = { nodes: [], links: [], history: [], roster: [], layoutDir: 'vertical', vp: { x: 24, y: 24, scale: 1 } };
     if (!p.org.roster) p.org.roster = [];
+    if (!p.org.links) p.org.links = [];
     if (!p.org.layoutDir) p.org.layoutDir = 'vertical';
     if (!p.org.vp) p.org.vp = { x: 24, y: 24, scale: 1 };
 
@@ -2051,7 +2323,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-bold text-slate-900">④ 組織図＆構成員メーカー</h2>
-            <p class="text-xs text-slate-500">組織カードの自由ドラッグ移動・横並び配置・縦/横ツリー整列と、構成員一覧の並べ替えに対応</p>
+            <p class="text-xs text-slate-500">組織・個人の自由配置、矢印接続、縦横ツリー整列、勢力変遷メモ編集、構成員一覧の並べ替えに対応</p>
           </div>
           <div class="flex bg-white p-1 rounded-xl border border-slate-200">
             <button data-otab="tree" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${state.orgTab === 'tree' ? 'bg-emerald-600 text-white' : 'text-slate-600'}">組織ツリー図</button>
@@ -2062,27 +2334,42 @@
         ${state.orgTab === 'tree' ? `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-3 bg-white p-4 rounded-2xl border border-slate-200 h-fit space-y-3">
-              <button id="org-add-root" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ 組織を追加</button>
+              <button id="org-add-root" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ 組織・個人を追加</button>
               <div class="grid grid-cols-2 gap-1.5">
                 <button id="org-align-v" class="py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold ${p.org.layoutDir === 'vertical' ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'text-slate-600'}">縦ツリー整列</button>
                 <button id="org-align-h" class="py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold ${p.org.layoutDir === 'horizontal' ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'text-slate-600'}">横ツリー整列</button>
               </div>
-              <h3 class="font-bold text-xs text-slate-700 pt-2 border-t">配属可能なキャラ（ドラッグ可）</h3>
-              <div class="space-y-1.5">
-                ${p.characters.map(c => `
-                  <div draggable="true" data-drag-char="${c.id}" class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 bg-slate-50 cursor-grab hover:border-emerald-400">
-                    ${renderCharAvatar(c, 'w-7 h-7 text-xs')}
-                    <span class="text-xs font-bold text-slate-800 truncate">${esc(c.name)}</span>
-                  </div>
-                `).join('')}
+              <div class="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-100 leading-relaxed">
+                カードの右端にある青い丸を別のカードへドラッグすると、矢印を伸ばして繋げることができます。
               </div>
+              <h3 class="font-bold text-xs text-slate-700 pt-2 border-t">配属可能なキャラ（ドラッグ可）</h3>
+              ${p.characters.length === 0 ? `
+                <button id="org-empty-char-btn" class="w-full py-2 px-3 rounded-xl border border-dashed border-indigo-300 text-indigo-600 text-xs font-bold hover:bg-indigo-50">+ 履歴書キャラを作成</button>
+              ` : `
+                <div class="space-y-1.5">
+                  ${p.characters.map(c => `
+                    <div draggable="true" data-drag-char="${c.id}" class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 bg-slate-50 cursor-grab hover:border-emerald-400">
+                      ${renderCharAvatar(c, 'w-7 h-7 text-xs')}
+                      <span class="text-xs font-bold text-slate-800 truncate">${esc(c.name)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
             </div>
 
             <div class="lg:col-span-9 space-y-4">
-              <div id="org-canvas" class="relative bg-white rounded-2xl border border-slate-200 overflow-hidden h-[540px] canvas-grid-light cursor-grab active:cursor-grabbing no-select" style="touch-action:none;">
-                ${p.org.nodes.length === 0 ? `<div class="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">「+ 組織を追加」から階層図を作成できます。カードは自由にドラッグ移動できます。</div>` : ''}
+              <div id="org-canvas" class="relative bg-white rounded-2xl border border-slate-200 overflow-hidden h-[560px] canvas-grid-light cursor-grab active:cursor-grabbing no-select" style="touch-action:none;">
+                ${p.org.nodes.length === 0 ? `<div class="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">「+ 組織・個人を追加」から階層図を作成できます。</div>` : ''}
                 <div id="org-world" class="absolute top-0 left-0 origin-top-left pointer-events-none" style="width:4000px;height:4000px;">
-                  <svg id="org-edges-svg" class="absolute inset-0 w-full h-full overflow-visible pointer-events-none"></svg>
+                  <svg id="org-edges-svg" class="absolute inset-0 w-full h-full overflow-visible pointer-events-none">
+                    <defs>
+                      <marker id="org-arrow-par" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#64748b"/></marker>
+                      <marker id="org-arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#4f46e5"/></marker>
+                    </defs>
+                    <g id="org-edges-g" class="pointer-events-auto"></g>
+                    <path id="org-temp-edge" d="" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-dasharray="6,4" class="hidden" />
+                  </svg>
+                  <div id="org-link-labels" class="absolute inset-0 pointer-events-none"></div>
                   <div id="org-nodes-layer" class="absolute inset-0 pointer-events-none"></div>
                 </div>
                 <div class="absolute bottom-3 right-3 z-20 flex items-center gap-1 bg-white/95 border border-slate-200 p-1 rounded-xl shadow-md">
@@ -2100,11 +2387,12 @@
                 </div>
                 <div class="space-y-2">
                   ${p.org.history.map((h, i) => `
-                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                    <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
                       <span class="px-2 py-0.5 rounded bg-slate-200 font-bold text-slate-700 shrink-0">${esc(h.phase)}</span>
                       <span class="px-2 py-0.5 rounded bg-amber-100 font-bold text-amber-800 shrink-0">${esc(h.type)}</span>
-                      <p class="text-slate-700 flex-1">${esc(h.note)}</p>
-                      <button data-del-hist="${i}" class="text-slate-400 hover:text-rose-500">×</button>
+                      <p class="text-slate-700 flex-1 whitespace-pre-wrap">${esc(h.note)}</p>
+                      <button data-edit-hist="${i}" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold shrink-0">編集</button>
+                      <button data-del-hist="${i}" class="text-slate-400 hover:text-rose-500 px-1 font-bold">×</button>
                     </div>
                   `).join('')}
                 </div>
@@ -2181,12 +2469,28 @@
     if (state.orgTab === 'tree') {
       const orgCanvas = document.getElementById('org-canvas');
       const orgWorld = document.getElementById('org-world');
-      const orgEdgesSvg = document.getElementById('org-edges-svg');
+      const orgEdgesG = document.getElementById('org-edges-g');
+      const orgLinkLabels = document.getElementById('org-link-labels');
       const orgNodesLayer = document.getElementById('org-nodes-layer');
+
+      if (document.getElementById('org-empty-char-btn')) {
+        document.getElementById('org-empty-char-btn').onclick = () => promptCreateCharIfEmpty('組織図に配属できる履歴書キャラがまだいません。キャラ履歴書作成へ移りますか？');
+      }
 
       function updateOrgVp() {
         orgWorld.style.transform = `translate(${p.org.vp.x}px, ${p.org.vp.y}px) scale(${p.org.vp.scale})`;
         document.getElementById('org-ztxt').textContent = `${Math.round(p.org.vp.scale * 100)}%`;
+      }
+
+      function zoomOrgAt(cx, cy, newScale) {
+        const r = orgCanvas.getBoundingClientRect();
+        const ns = Math.min(2.2, Math.max(0.25, newScale));
+        const wx = (cx - r.left - p.org.vp.x) / p.org.vp.scale;
+        const wy = (cy - r.top - p.org.vp.y) / p.org.vp.scale;
+        p.org.vp.scale = ns;
+        p.org.vp.x = cx - r.left - wx * ns;
+        p.org.vp.y = cy - r.top - wy * ns;
+        updateOrgVp();
       }
 
       function orgS2w(cx, cy) {
@@ -2194,8 +2498,18 @@
         return { x: (cx - r.left - p.org.vp.x) / p.org.vp.scale, y: (cy - r.top - p.org.vp.y) / p.org.vp.scale };
       }
 
+      function getBoxEdgePt(cx, cy, w, h, tx, ty) {
+        const dx = tx - cx, dy = ty - cy;
+        if (!dx && !dy) return { x: cx, y: cy };
+        const s = Math.min(dx ? (w / 2) / Math.abs(dx) : Infinity, dy ? (h / 2) / Math.abs(dy) : Infinity);
+        return { x: cx + dx * s, y: cy + dy * s };
+      }
+
       function renderOrgEdges() {
-        let svg = '';
+        orgEdgesG.innerHTML = '';
+        orgLinkLabels.innerHTML = '';
+
+        // 1. Hierarchy parentId lines with arrows
         p.org.nodes.forEach(node => {
           if (!node.parentId) return;
           const par = p.org.nodes.find(x => x.id === node.parentId);
@@ -2212,33 +2526,93 @@
           let d = '';
           if (Math.abs(ccx - pcx) > Math.abs(ccy - pcy) && p.org.layoutDir === 'horizontal') {
             const x1 = ccx >= pcx ? par.x + pw : par.x;
-            const x2 = ccx >= pcx ? node.x : node.x + cw;
+            const x2 = ccx >= pcx ? node.x - 4 : node.x + cw + 4;
             const mx = (x1 + x2) / 2;
             d = `M ${x1} ${pcy} L ${mx} ${pcy} L ${mx} ${ccy} L ${x2} ${ccy}`;
           } else {
             const y1 = ccy >= pcy ? par.y + ph : par.y;
-            const y2 = ccy >= pcy ? node.y : node.y + ch;
+            const y2 = ccy >= pcy ? node.y - 4 : node.y + ch + 4;
             const my = (y1 + y2) / 2;
             d = `M ${pcx} ${y1} L ${pcx} ${my} L ${ccx} ${my} L ${ccx} ${y2}`;
           }
-          svg += `<path d="${d}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />`;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', '#64748b');
+          path.setAttribute('stroke-width', '2');
+          path.setAttribute('marker-end', 'url(#org-arrow-par)');
+          orgEdgesG.appendChild(path);
         });
-        orgEdgesSvg.innerHTML = svg;
+
+        // 2. Custom drawn arrows (p.org.links)
+        p.org.links.forEach(lk => {
+          const s = p.org.nodes.find(x => x.id === lk.fromId);
+          const t = p.org.nodes.find(x => x.id === lk.toId);
+          if (!s || !t) return;
+          const sEl = document.getElementById(`org-card-${s.id}`);
+          const tEl = document.getElementById(`org-card-${t.id}`);
+          const sw = sEl ? sEl.offsetWidth : CARD_W, sh = sEl ? sEl.offsetHeight : CARD_H;
+          const tw = tEl ? tEl.offsetWidth : CARD_W, th = tEl ? tEl.offsetHeight : CARD_H;
+          const scx = s.x + sw / 2, scy = s.y + sh / 2;
+          const tcx = t.x + tw / 2, tcy = t.y + th / 2;
+          const p1 = getBoxEdgePt(scx, scy, sw + 4, sh + 4, tcx, tcy);
+          const p2 = getBoxEdgePt(tcx, tcy, tw + 10, th + 10, scx, scy);
+          const d = `M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`;
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', '#4f46e5');
+          path.setAttribute('stroke-width', '2.4');
+          path.setAttribute('marker-end', 'url(#org-arrow-link)');
+          orgEdgesG.appendChild(path);
+
+          const hit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          hit.setAttribute('d', d);
+          hit.setAttribute('fill', 'none');
+          hit.setAttribute('stroke', 'transparent');
+          hit.setAttribute('stroke-width', '18');
+          hit.style.cursor = 'pointer';
+          hit.addEventListener('pointerdown', (e) => { e.stopPropagation(); openOrgLinkModal(lk); });
+          orgEdgesG.appendChild(hit);
+
+          const lx = (p1.x + p2.x) / 2, ly = (p1.y + p2.y) / 2;
+          const lbl = document.createElement('button');
+          lbl.style.cssText = `left:${lx}px;top:${ly}px;`;
+          lbl.className = 'absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto px-2 py-0.5 rounded-full bg-white border border-indigo-400 text-[10px] font-bold text-indigo-700 shadow-xs whitespace-nowrap hover:bg-indigo-50';
+          lbl.textContent = lk.label || '連携';
+          lbl.addEventListener('pointerdown', (e) => { e.stopPropagation(); openOrgLinkModal(lk); });
+          orgLinkLabels.appendChild(lbl);
+        });
       }
 
-      let dragNodeId = null, dragOff = { x: 0, y: 0 }, panCanvas = false, panStart = { x: 0, y: 0 }, vpStart = { x: 0, y: 0 };
+      function openOrgLinkModal(lk) {
+        openModal('矢印を編集', `
+          <div class="space-y-3 text-sm">
+            <input id="olk-lbl" type="text" value="${esc(lk.label || '')}" placeholder="矢印ラベル（例：指揮・協力・監視）" class="w-full border rounded-xl p-2" />
+            <div class="flex gap-2">
+              <button id="olk-save" class="flex-1 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">保存</button>
+              <button id="olk-del" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">矢印を削除</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('olk-save').onclick = () => { lk.label = document.getElementById('olk-lbl').value; saveState(); closeModal(); renderOrgEdges(); };
+        document.getElementById('olk-del').onclick = () => { p.org.links = p.org.links.filter(x => x.id !== lk.id); saveState(); closeModal(); renderOrgEdges(); };
+      }
+
+      let dragNodeId = null, drawingLinkFromId = null, dragOff = { x: 0, y: 0 }, panCanvas = false, panStart = { x: 0, y: 0 }, vpStart = { x: 0, y: 0 };
 
       function renderOrgNodes() {
         orgNodesLayer.innerHTML = p.org.nodes.map(node => {
           const members = (node.memberIds || []).map(cid => p.characters.find(c => c.id === cid)).filter(Boolean);
           const rosterMembers = p.org.roster.filter(r => r.orgNodeId === node.id);
           return `
-            <div id="org-card-${node.id}" data-drop-org="${node.id}" style="left:${node.x}px;top:${node.y}px;width:${CARD_W}px;border-color:${esc(node.color || '#10b981')};touch-action:none;" class="org-card-box absolute pointer-events-auto bg-white rounded-2xl border-2 shadow-sm hover:shadow-md transition-shadow overflow-hidden text-left cursor-grab active:cursor-grabbing">
-              <div class="px-3 py-2 flex items-center justify-between text-white text-xs font-bold" style="background:${esc(node.color || '#10b981')}">
+            <div id="org-card-${node.id}" data-drop-org="${node.id}" style="left:${node.x}px;top:${node.y}px;width:${CARD_W}px;border-color:${esc(node.color || '#10b981')};touch-action:none;" class="org-card-box group absolute pointer-events-auto bg-white rounded-2xl border-2 shadow-sm hover:shadow-md transition-shadow text-left cursor-grab active:cursor-grabbing">
+              <div class="px-3 py-2 flex items-center justify-between text-white text-xs font-bold rounded-t-[13px]" style="background:${esc(node.color || '#10b981')}">
                 <span class="truncate mr-1">${esc(node.kind || '組織')}・${esc(node.rank || '')}</span>
                 <div class="flex items-center gap-1 shrink-0">
-                  <button data-add-sub="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]" title="配下の部隊/組織を追加">+配下</button>
-                  <button data-add-side="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]" title="横に組織を追加">+横</button>
+                  <button data-add-sub="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]" title="下部に組織を追加">＋下部組織</button>
+                  <button data-add-side="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]" title="横に組織を追加">＋横</button>
                   <button data-edit-org="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]">編集</button>
                 </div>
               </div>
@@ -2246,6 +2620,7 @@
                 <div class="font-bold text-sm text-slate-900 truncate">${esc(node.title)}</div>
                 <div class="text-[11px] text-slate-500 leading-snug line-clamp-2">${esc(node.purpose || '目的未設定')}</div>
                 <div class="text-[10px] text-slate-400 truncate">拠点: ${esc(node.base || '-')} / 規模: ${esc(node.scale || '-')}</div>
+                ${node.memo ? `<div class="text-[10px] text-slate-600 bg-slate-50 px-2 py-1 rounded border border-slate-100 line-clamp-2">${esc(node.memo)}</div>` : ''}
                 <div class="pt-1.5 border-t border-slate-100">
                   <div class="text-[10px] font-bold text-slate-400 mb-1">所属 (${members.length + rosterMembers.length})</div>
                   <div class="flex flex-wrap gap-1">
@@ -2253,6 +2628,9 @@
                     ${rosterMembers.map(r => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 text-[11px]">${esc(r.name)}</span>`).join('')}
                   </div>
                 </div>
+              </div>
+              <div class="org-conn-handle opacity-70 group-hover:opacity-100 transition absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-indigo-600 border-2 border-white shadow cursor-crosshair flex items-center justify-center" title="ドラッグして矢印を繋ぐ">
+                <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
               </div>
             </div>
           `;
@@ -2263,6 +2641,10 @@
           card.addEventListener('pointerdown', (e) => {
             if (e.target.closest('button')) return;
             e.stopPropagation();
+            if (e.target.closest('.org-conn-handle')) {
+              drawingLinkFromId = nid;
+              return;
+            }
             const node = p.org.nodes.find(x => x.id === nid);
             if (!node) return;
             dragNodeId = nid;
@@ -2299,15 +2681,45 @@
         renderOrgEdges();
       }
 
+      const orgPtrs = new Map();
+      let orgPinch = null;
+
       orgCanvas.addEventListener('pointerdown', (e) => {
         if (e.target.closest('button') || e.target.closest('.org-card-box')) return;
+        orgPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (orgPtrs.size === 2) {
+          panCanvas = false;
+          const pts = [...orgPtrs.values()];
+          orgPinch = { dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), midX: (pts[0].x + pts[1].x) / 2, midY: (pts[0].y + pts[1].y) / 2 };
+          return;
+        }
         panCanvas = true;
         panStart = { x: e.clientX, y: e.clientY };
         vpStart = { ...p.org.vp };
       });
       window.addEventListener('pointermove', (e) => {
         if (state.activeTool !== 'org' || state.orgTab !== 'tree') return;
-        if (dragNodeId) {
+        if (orgPtrs.has(e.pointerId)) orgPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (orgPtrs.size === 2 && orgPinch) {
+          const pts = [...orgPtrs.values()];
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
+          if (orgPinch.dist > 5) {
+            p.org.vp.x += (midX - orgPinch.midX);
+            p.org.vp.y += (midY - orgPinch.midY);
+            zoomOrgAt(midX, midY, p.org.vp.scale * (dist / orgPinch.dist));
+          }
+          orgPinch = { dist, midX, midY };
+          return;
+        }
+        if (drawingLinkFromId) {
+          const s = p.org.nodes.find(x => x.id === drawingLinkFromId);
+          if (!s) return;
+          const wp = orgS2w(e.clientX, e.clientY);
+          const tl = document.getElementById('org-temp-edge');
+          tl.classList.remove('hidden');
+          tl.setAttribute('d', `M ${s.x + CARD_W / 2} ${s.y + CARD_H / 2} L ${wp.x} ${wp.y}`);
+        } else if (dragNodeId) {
           const node = p.org.nodes.find(x => x.id === dragNodeId);
           if (!node) return;
           const wp = orgS2w(e.clientX, e.clientY);
@@ -2322,8 +2734,22 @@
           updateOrgVp();
         }
       }, { signal: orgAc.signal });
-      window.addEventListener('pointerup', () => {
+      window.addEventListener('pointerup', (e) => {
+        orgPtrs.delete(e.pointerId);
+        if (orgPtrs.size < 2) orgPinch = null;
         if (state.activeTool !== 'org' || state.orgTab !== 'tree') return;
+        if (drawingLinkFromId) {
+          document.getElementById('org-temp-edge').classList.add('hidden');
+          const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest('.org-card-box');
+          if (hit) {
+            const tid = hit.id.replace('org-card-', '');
+            if (tid && tid !== drawingLinkFromId) {
+              p.org.links.push({ id: 'ol_' + Date.now(), fromId: drawingLinkFromId, toId: tid, label: '連携' });
+              saveState(); renderOrgEdges(); showToast('矢印を接続しました');
+            }
+          }
+          drawingLinkFromId = null;
+        }
         if (dragNodeId) {
           const card = document.getElementById(`org-card-${dragNodeId}`);
           if (card) card.classList.remove('z-30', 'shadow-xl');
@@ -2331,29 +2757,29 @@
         }
         if (panCanvas) { panCanvas = false; saveState(); }
       }, { signal: orgAc.signal });
+      window.addEventListener('pointercancel', (e) => { orgPtrs.delete(e.pointerId); if (orgPtrs.size < 2) orgPinch = null; }, { signal: orgAc.signal });
+
+      let orgWheelTimer = null;
       orgCanvas.addEventListener('wheel', (e) => {
         e.preventDefault();
-        const r = orgCanvas.getBoundingClientRect();
         const factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.002));
-        const ns = Math.min(2.0, Math.max(0.3, p.org.vp.scale * factor));
-        const wx = (e.clientX - r.left - p.org.vp.x) / p.org.vp.scale;
-        const wy = (e.clientY - r.top - p.org.vp.y) / p.org.vp.scale;
-        p.org.vp.scale = ns;
-        p.org.vp.x = e.clientX - r.left - wx * ns;
-        p.org.vp.y = e.clientY - r.top - wy * ns;
-        updateOrgVp();
+        zoomOrgAt(e.clientX, e.clientY, p.org.vp.scale * factor);
+        clearTimeout(orgWheelTimer);
+        orgWheelTimer = setTimeout(saveState, 250);
       }, { passive: false });
 
-      document.getElementById('org-zin').onclick = () => { p.org.vp.scale = Math.min(2.0, +(p.org.vp.scale * 1.15).toFixed(2)); updateOrgVp(); saveState(); };
-      document.getElementById('org-zout').onclick = () => { p.org.vp.scale = Math.max(0.3, +(p.org.vp.scale / 1.15).toFixed(2)); updateOrgVp(); saveState(); };
+      document.getElementById('org-zin').onclick = () => { const r = orgCanvas.getBoundingClientRect(); zoomOrgAt(r.left + r.width / 2, r.top + r.height / 2, p.org.vp.scale * 1.15); saveState(); };
+      document.getElementById('org-zout').onclick = () => { const r = orgCanvas.getBoundingClientRect(); zoomOrgAt(r.left + r.width / 2, r.top + r.height / 2, p.org.vp.scale / 1.15); saveState(); };
       document.getElementById('org-zfit').onclick = () => { p.org.vp = { x: 24, y: 24, scale: 1 }; updateOrgVp(); saveState(); };
 
       function openOrgModal(parentId, editNode = null, posOverride = null) {
-        openModal(editNode ? '組織・部隊を編集' : '組織・部隊を追加', `
+        openModal(editNode ? '組織・個人を編集' : '組織・個人を追加', `
           <div class="space-y-3 text-sm">
             <div class="grid grid-cols-2 gap-3">
-              <select id="on-kind" class="border rounded-xl p-2"><option ${editNode?.kind === '組織' ? 'selected' : ''}>組織</option><option ${editNode?.kind === '部隊' ? 'selected' : ''}>部隊</option><option ${editNode?.kind === '支部' ? 'selected' : ''}>支部</option><option ${editNode?.kind === '分隊' ? 'selected' : ''}>分隊</option></select>
-              <input id="on-rank" type="text" value="${esc(editNode?.rank || '実働部隊')}" placeholder="階層区分" class="border rounded-xl p-2" />
+              <select id="on-kind" class="border rounded-xl p-2">
+                ${['組織', '部隊', '支部', '分隊', '個人'].map(k => `<option ${editNode?.kind === k ? 'selected' : ''}>${k}</option>`).join('')}
+              </select>
+              <input id="on-rank" type="text" value="${esc(editNode?.rank || '実働部隊')}" placeholder="階層区分・肩書" class="border rounded-xl p-2" />
             </div>
             <input id="on-title" type="text" value="${esc(editNode?.title || '')}" placeholder="名称" class="w-full border rounded-xl p-2" />
             <input id="on-purpose" type="text" value="${esc(editNode?.purpose || '')}" placeholder="目的・役割" class="w-full border rounded-xl p-2" />
@@ -2361,6 +2787,10 @@
               <input id="on-base" type="text" value="${esc(editNode?.base || '')}" placeholder="拠点" class="border rounded-xl p-2" />
               <input id="on-scale" type="text" value="${esc(editNode?.scale || '')}" placeholder="規模" class="border rounded-xl p-2" />
               <input id="on-col" type="color" value="${esc(editNode?.color || '#10b981')}" class="w-full h-9 rounded-xl border" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">自由メモ</label>
+              <textarea id="on-memo" rows="3" placeholder="特徴・裏設定・メモなど..." class="w-full border rounded-xl p-2 text-xs">${esc(editNode?.memo || '')}</textarea>
             </div>
             <div class="flex gap-2">
               <button id="on-save" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">保存</button>
@@ -2373,7 +2803,7 @@
             kind: document.getElementById('on-kind').value, rank: document.getElementById('on-rank').value,
             title: document.getElementById('on-title').value || '新組織', purpose: document.getElementById('on-purpose').value,
             base: document.getElementById('on-base').value, scale: document.getElementById('on-scale').value,
-            color: document.getElementById('on-col').value
+            color: document.getElementById('on-col').value, memo: document.getElementById('on-memo').value
           };
           if (editNode) Object.assign(editNode, data);
           else {
@@ -2386,7 +2816,10 @@
         };
         if (editNode) {
           document.getElementById('on-del').onclick = () => {
-            p.org.nodes = p.org.nodes.filter(x => x.id !== editNode.id && x.parentId !== editNode.id);
+            const fallbackParent = editNode.parentId || null;
+            p.org.nodes.forEach(x => { if (x.parentId === editNode.id) x.parentId = fallbackParent; });
+            p.org.nodes = p.org.nodes.filter(x => x.id !== editNode.id);
+            p.org.links = p.org.links.filter(l => l.fromId !== editNode.id && l.toId !== editNode.id);
             saveState(); closeModal(); renderWorkspace();
           };
         }
@@ -2398,19 +2831,30 @@
 
       main.querySelectorAll('[data-drag-char]').forEach(el => el.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', el.getAttribute('data-drag-char'))));
 
-      document.getElementById('org-add-hist').onclick = () => {
-        openModal('勢力変遷メモを追加', `
+      function openHistModal(editIdx = null) {
+        const cur = editIdx !== null ? p.org.history[editIdx] : null;
+        openModal(cur ? '勢力変遷メモを編集' : '勢力変遷メモを追加', `
           <div class="space-y-3 text-sm">
-            <div class="grid grid-cols-2 gap-3"><input id="oh-phase" type="text" placeholder="時期" class="border rounded-xl p-2" /><select id="oh-type" class="border rounded-xl p-2"><option>分裂</option><option>吸収合併</option><option>壊滅</option><option>新設</option></select></div>
-            <textarea id="oh-note" rows="3" placeholder="経緯" class="w-full border rounded-xl p-2"></textarea>
-            <button id="oh-save" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">記録</button>
+            <div class="grid grid-cols-2 gap-3">
+              <input id="oh-phase" type="text" value="${esc(cur?.phase || '')}" placeholder="時期" class="border rounded-xl p-2" />
+              <select id="oh-type" class="border rounded-xl p-2">
+                ${['分裂', '吸収合併', '壊滅', '新設'].map(t => `<option ${cur?.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <textarea id="oh-note" rows="3" placeholder="経緯" class="w-full border rounded-xl p-2">${esc(cur?.note || '')}</textarea>
+            <button id="oh-save" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">保存</button>
           </div>
         `);
         document.getElementById('oh-save').onclick = () => {
-          p.org.history.push({ id: 'oh_' + Date.now(), phase: document.getElementById('oh-phase').value || '時期未定', type: document.getElementById('oh-type').value, note: document.getElementById('oh-note').value });
+          const item = { id: cur?.id || ('oh_' + Date.now()), phase: document.getElementById('oh-phase').value || '時期未定', type: document.getElementById('oh-type').value, note: document.getElementById('oh-note').value };
+          if (cur) p.org.history[editIdx] = item;
+          else p.org.history.push(item);
           saveState(); closeModal(); renderWorkspace();
         };
-      };
+      }
+
+      document.getElementById('org-add-hist').onclick = () => openHistModal(null);
+      main.querySelectorAll('[data-edit-hist]').forEach(b => b.onclick = () => openHistModal(Number(b.getAttribute('data-edit-hist'))));
       main.querySelectorAll('[data-del-hist]').forEach(b => b.onclick = () => { p.org.history.splice(Number(b.getAttribute('data-del-hist')), 1); saveState(); renderWorkspace(); });
 
       updateOrgVp();
@@ -2462,7 +2906,7 @@
     if (!p.mapData) p.mapData = { mapMode: 'world', darkMode: false, title: p.name, gridType: 'hex', snapToGrid: true, gridCols: 12, gridRows: 9, showCoords: true, showDistance: true, objects: [], routes: [], groups: [], charTokens: [] };
     const m = p.mapData;
     if (!m.charTokens) m.charTokens = [];
-    const isDark = m.darkMode === true;
+    const isDark = state.darkMode === true;
 
     const MODES = {
       sf: { label: '🚀 SF・宙域/銀河', bg: isDark ? '#050811' : '#f0f7ff', grid: isDark ? 'rgba(56,189,248,0.22)' : 'rgba(14,116,144,0.18)', unit: 'LY', types: { star_main: { label: '恒星', color: '#0284c7' }, planet: { label: '惑星', color: '#059669' }, station: { label: 'ステーション', color: '#7c3aed' }, gate: { label: 'ゲート', color: '#0891b2' }, nebula: { label: '星雲', color: '#9333ea' } } },
@@ -2540,7 +2984,6 @@
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="mp-snap" class="px-2 py-1 rounded-lg border text-xs ${m.snapToGrid ? (isDark ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'bg-emerald-50 border-emerald-300 text-emerald-700 font-bold') : (isDark ? 'border-slate-700 text-slate-400' : 'border-slate-200 text-slate-500')}">吸着:${m.snapToGrid ? 'ON' : 'OFF'}</button>
             <button id="mp-png" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">PNG出力</button>
-            <button id="mp-theme" class="p-1.5 rounded-lg border ${isDark ? 'border-slate-700 hover:bg-slate-800' : 'border-slate-200 hover:bg-slate-100'}" title="テーマ切替"><i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4"></i></button>
             <button id="mp-insp-toggle" class="px-2 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1 ${state.mapInspOpen ? (isDark ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-200' : 'border-indigo-300 bg-indigo-50 text-indigo-700') : (isDark ? 'border-slate-700 text-slate-300' : 'border-slate-200 text-slate-600')}" title="編集パネルの表示/非表示"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">${state.mapInspOpen ? '編集を隠す' : '編集を表示'}</span></button>
           </div>
         </div>
@@ -2827,7 +3270,7 @@
       } else if (mu.tool === 'token') {
         sub.innerHTML = `
           <div class="font-bold ${isDark ? 'text-amber-300' : 'text-indigo-700'} mb-1">配置するキャラを選択:</div>
-          ${p.characters.length === 0 ? '<div class="opacity-60">①キャラ履歴書でキャラを作成してください</div>' : `
+          ${p.characters.length === 0 ? '<div class="space-y-2"><div class="opacity-75">履歴書キャラがまだいません。</div><button id="mp-go-char" class="w-full py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">履歴書キャラ作成へ移る</button></div>' : `
             <select id="mp-tk-sel" class="w-full border rounded p-1.5 mb-1 ${isDark ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}">
               ${p.characters.map(c => `<option value="${c.id}" ${mu.selCharId === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
             </select>
@@ -2846,6 +3289,7 @@
             </div>
           ` : ''}
         `;
+        if (document.getElementById('mp-go-char')) document.getElementById('mp-go-char').onclick = () => switchPage('workspace', 'char');
         if (document.getElementById('mp-tk-sel')) document.getElementById('mp-tk-sel').onchange = (e) => { mu.selCharId = e.target.value; };
         sub.querySelectorAll('[data-tk-pick]').forEach(b => b.onclick = () => { mu.selType = 'token'; mu.selId = b.getAttribute('data-tk-pick'); renderInsp(); drawMp(); });
         sub.querySelectorAll('[data-tk-del]').forEach(b => b.onclick = () => {
@@ -2859,20 +3303,29 @@
       }
     }
 
+    function syncInspVisibility(show) {
+      const insp = document.getElementById('mp-insp');
+      const tog = document.getElementById('mp-insp-toggle');
+      const wasHidden = insp.classList.contains('hidden');
+      state.mapInspOpen = show;
+      insp.classList.toggle('hidden', !show);
+      insp.classList.toggle('flex', show);
+      if (tog) {
+        const sp = tog.querySelector('span');
+        if (sp) sp.textContent = show ? '編集を隠す' : '編集を表示';
+      }
+      if (wasHidden !== !show) setTimeout(resizeMp, 10);
+    }
+
     function renderInsp() {
       const insp = document.getElementById('mp-insp');
       const inCls = `w-full border rounded-lg p-1.5 ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`;
       if (!mu.selType || !mu.selId) {
-        insp.innerHTML = `
-          <div class="flex items-center justify-between border-b pb-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}">
-            <span class="font-bold">詳細・編集</span>
-            <button id="mp-insp-close" class="px-1.5 py-0.5 rounded hover:bg-slate-500/20 text-xs">×</button>
-          </div>
-          <div class="opacity-65 text-center py-6 leading-relaxed">拠点・ルート・グループ・キャラ駒を選択すると編集や削除ができます。<br><br>ホイールや2本指ピンチで拡大縮小できます。</div>
-        `;
-        document.getElementById('mp-insp-close').onclick = () => { state.mapInspOpen = false; renderWorkspace(); };
+        insp.innerHTML = '';
+        syncInspVisibility(false);
         return;
       }
+      syncInspVisibility(true);
       if (mu.selType === 'object') {
         const o = m.objects.find(x => x.id === mu.selId); if (!o) { mu.selType = null; mu.selId = null; renderInsp(); return; }
         insp.innerHTML = `
@@ -2931,10 +3384,12 @@
           <div class="flex items-center justify-between border-b pb-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}"><span class="font-bold ${isDark ? 'text-cyan-300' : 'text-indigo-700'}">ルート編集</span><button id="mp-insp-close" class="px-1.5 py-0.5 rounded hover:bg-slate-500/20">×</button></div>
           <input id="mr-name" value="${esc(rt.name || '')}" class="${inCls}" />
           <input id="mr-dist" value="${esc(rt.distance || '')}" placeholder="距離" class="${inCls}" />
+          <textarea id="mr-memo" rows="3" placeholder="ルートのメモ（所要時間・危険度・検問など）" class="${inCls}">${esc(rt.memo || '')}</textarea>
           <button id="mr-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-600 font-bold">削除</button>
         `;
         document.getElementById('mr-name').oninput = e => { rt.name = e.target.value; saveState(); drawMp(); };
         document.getElementById('mr-dist').oninput = e => { rt.distance = e.target.value; saveState(); drawMp(); };
+        document.getElementById('mr-memo').oninput = e => { rt.memo = e.target.value; saveState(); };
         document.getElementById('mr-del').onclick = () => { m.routes = m.routes.filter(x => x.id !== rt.id); mu.selType = null; mu.selId = null; saveState(); renderInsp(); drawMp(); };
       }
       if (document.getElementById('mp-insp-close')) {
@@ -3097,6 +3552,7 @@
           m.objects.push(no); mu.selType = 'object'; mu.selId = no.id; saveState(); renderInsp(); drawMp();
         }
       } else if (mu.tool === 'token') {
+        if (p.characters.length === 0) { promptCreateCharIfEmpty('マップに配置できる履歴書キャラがまだいません。キャラ履歴書作成へ移りますか？'); return; }
         if (!mu.selCharId) { showToast('配置するキャラを選択してください', 'info'); return; }
         const nt = { id: 'ct_' + Date.now(), charId: mu.selCharId, x: wp.x, y: wp.y, note: '' };
         m.charTokens.push(nt); mu.selType = 'token'; mu.selId = nt.id; saveState(); renderSubPalette(); renderInsp(); drawMp();
@@ -3159,8 +3615,7 @@
     document.getElementById('mp-mode').onchange = (e) => { m.mapMode = e.target.value; saveState(); renderWorkspace(); };
     main.querySelectorAll('[data-mgrid]').forEach(b => b.onclick = () => { m.gridType = b.getAttribute('data-mgrid'); saveState(); renderWorkspace(); });
     document.getElementById('mp-snap').onclick = () => { m.snapToGrid = !m.snapToGrid; saveState(); renderWorkspace(); };
-    document.getElementById('mp-theme').onclick = () => { m.darkMode = !isDark; saveState(); renderWorkspace(); };
-    document.getElementById('mp-insp-toggle').onclick = () => { state.mapInspOpen = !state.mapInspOpen; renderWorkspace(); };
+        document.getElementById('mp-insp-toggle').onclick = () => { state.mapInspOpen = !state.mapInspOpen; renderWorkspace(); };
     document.getElementById('mp-zin').onclick = () => { const r = cv.getBoundingClientRect(); zoomMpAt(r.left + r.width / 2, r.top + r.height / 2, mu.cam.zoom * 1.15); };
     document.getElementById('mp-zout').onclick = () => { const r = cv.getBoundingClientRect(); zoomMpAt(r.left + r.width / 2, r.top + r.height / 2, mu.cam.zoom / 1.15); };
     document.getElementById('mp-zrst').onclick = () => { mu.cam = { x: 40, y: 40, zoom: 1 }; document.getElementById('mp-ztxt').textContent = '100%'; drawMp(); };
@@ -3178,22 +3633,111 @@
     const pl = p.plot;
     if (!pl.overalls) pl.overalls = [{ id: 'ov1', title: 'メインプロット', ki: '', sho: '', ten: '', ketsu: '' }];
     if (pl.activeOverallIdx === undefined || pl.activeOverallIdx >= pl.overalls.length) pl.activeOverallIdx = 0;
-    if (!pl.parts) pl.parts = [{ id: 'pt1', title: '第1部', chapters: [{ id: 'ch1', title: '第1章', episodes: pl.episodes || [] }] }];
+    if (!pl.parts) pl.parts = [{ id: 'pt1', title: '第1部', timeWhen: '', stage: '', synopsis: '', chapters: [{ id: 'ch1', title: '第1章', timeWhen: '', stage: '', synopsis: '', episodes: pl.episodes || [] }] }];
+    if (!pl.standaloneChapters) pl.standaloneChapters = [];
+    if (!pl.standaloneEpisodes) pl.standaloneEpisodes = [];
 
     const ov = pl.overalls[pl.activeOverallIdx];
     const uncollected = (pl.foreshadowings || []).filter(f => f.status === '未回収');
-    const modeLabel = { novel: '小説モード（文字数目安・視点キャラ）', manga: 'マンガモード（ページ数・見開き引き）', game: 'ゲームモード（分岐ルート・クリア条件）' };
+
+    function renderUserDictHighlight(text) {
+      if (!text) return '<span class="text-slate-400">（未入力）</span>';
+      let safe = esc(text);
+      const terms = [...(p.userDict || [])].filter(u => u.word && u.word.trim().length > 0).sort((a, b) => b.word.length - a.word.length);
+      if (terms.length === 0) return safe.replace(/\n/g, '<br>');
+      const pattern = new RegExp('(' + terms.map(t => t.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g');
+      safe = safe.replace(pattern, (match) => {
+        const termObj = terms.find(t => t.word === match);
+        return termObj ? `<span class="userdict-term" data-ud-pop="${esc(termObj.id)}" title="${esc(termObj.desc || 'ユーザー辞書')}">${match}</span>` : match;
+      });
+      return safe.replace(/\n/g, '<br>');
+    }
+
+    function getEpForeshadowings(ep) {
+      const keys = [ep.num, ep.title].map(x => (x || '').trim()).filter(Boolean);
+      const setups = [], payoffs = [];
+      (pl.foreshadowings || []).forEach(f => {
+        const su = (f.setupEp || '').trim();
+        const po = (f.payoffEp || '').trim();
+        if (su && keys.some(k => su === k || su.includes(k))) setups.push(f);
+        if (po && keys.some(k => po === k || po.includes(k))) payoffs.push(f);
+      });
+      return { setups, payoffs };
+    }
+
+    // Collect all episode labels for foreshadowing datalist
+    const allEpLabels = [];
+    pl.parts.forEach(pt => pt.chapters.forEach(ch => ch.episodes.forEach(ep => { if (ep.num || ep.title) allEpLabels.push(`${ep.num || ''}${ep.title ? ' ' + ep.title : ''}`.trim()); })));
+    pl.standaloneChapters.forEach(ch => ch.episodes.forEach(ep => { if (ep.num || ep.title) allEpLabels.push(`${ep.num || ''}${ep.title ? ' ' + ep.title : ''}`.trim()); }));
+    pl.standaloneEpisodes.forEach(ep => { if (ep.num || ep.title) allEpLabels.push(`${ep.num || ''}${ep.title ? ' ' + ep.title : ''}`.trim()); });
+
+    function renderEpCard(ep, scopeAttr) {
+      const { setups, payoffs } = getEpForeshadowings(ep);
+      return `
+        <div draggable="true" data-drag-ep="${scopeAttr}" class="ep-card p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 transition">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="cursor-grab text-slate-400 hover:text-slate-600 select-none font-bold text-sm" title="ドラッグで移動">⠿</span>
+            <input data-ep="${scopeAttr}:num" value="${esc(ep.num || '')}" placeholder="話数（例：第1話）" class="ep-in w-24 px-2.5 py-1.5 rounded-lg border bg-white text-xs font-bold" />
+            <input data-ep="${scopeAttr}:title" value="${esc(ep.title || '')}" placeholder="タイトル" class="ep-in flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg border bg-white text-xs font-bold" />
+            <input data-ep="${scopeAttr}:timeWhen" value="${esc(ep.timeWhen || '')}" placeholder="時期（例：1024年春）" class="ep-in w-44 px-2.5 py-1.5 rounded-lg border bg-amber-50/50 text-xs font-semibold text-amber-900" />
+            <input data-ep="${scopeAttr}:stage" value="${esc(ep.stage || '')}" placeholder="場所" class="ep-in w-36 px-2.5 py-1.5 rounded-lg border bg-white text-xs" />
+          </div>
+          ${(setups.length > 0 || payoffs.length > 0) ? `
+            <div class="flex flex-wrap gap-1.5">
+              ${setups.map(f => `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold">🚩 伏線設置：${esc(f.title)}</span>`).join('')}
+              ${payoffs.map(f => `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-bold">✅ 伏線回収：${esc(f.title)}</span>`).join('')}
+            </div>
+          ` : ''}
+          <div>
+            <label class="block text-[10px] font-bold text-slate-500 mb-1">あらすじ</label>
+            <textarea data-ep="${scopeAttr}:synopsis" rows="2" placeholder="あらすじ..." class="ep-in w-full border rounded-lg p-2 bg-white text-xs">${esc(ep.synopsis || '')}</textarea>
+            ${state.plotHighlightDict ? `<div class="mt-1 p-2 rounded-lg bg-amber-50/60 border border-amber-200 text-xs leading-relaxed">${renderUserDictHighlight(ep.synopsis)}</div>` : ''}
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-500 mb-1">本文</label>
+            <textarea data-ep="${scopeAttr}:body" rows="3" placeholder="本文..." class="ep-in w-full border rounded-lg p-2 bg-white text-xs leading-relaxed">${esc(ep.body || '')}</textarea>
+            ${state.plotHighlightDict ? `<div class="mt-1 p-2 rounded-lg bg-amber-50/60 border border-amber-200 text-xs leading-relaxed">${renderUserDictHighlight(ep.body)}</div>` : ''}
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-500 mb-1">自由メモ</label>
+            <textarea data-ep="${scopeAttr}:freeMemo" rows="2" placeholder="自由メモ..." class="ep-in w-full border rounded-lg p-2 bg-white text-xs">${esc(ep.freeMemo || '')}</textarea>
+          </div>
+          <div class="flex justify-end pt-1">
+            <button data-del-ep="${scopeAttr}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">× この話を削除</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChapterCard(ch, chScope) {
+      return `
+        <div draggable="true" data-drag-ch="${chScope}" class="ch-card p-3.5 rounded-xl bg-white border border-slate-200 space-y-2.5 transition">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="cursor-grab text-slate-400 hover:text-slate-600 select-none font-bold text-sm" title="ドラッグで章を移動">⠿</span>
+            <input data-ch="${chScope}:title" value="${esc(ch.title || '')}" placeholder="章タイトル" class="chp-in font-bold text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 flex-1 min-w-[160px]" />
+            <input data-ch="${chScope}:timeWhen" value="${esc(ch.timeWhen || '')}" placeholder="時期" class="chp-in w-36 bg-amber-50/40 border border-slate-200 rounded-lg px-2.5 py-1 text-xs" />
+            <input data-ch="${chScope}:stage" value="${esc(ch.stage || '')}" placeholder="場所" class="chp-in w-32 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs" />
+            <button data-add-ep="${chScope}" class="px-2.5 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-bold">+ 話を追加</button>
+            <button data-del-ch="${chScope}" class="text-slate-400 hover:text-rose-600 px-1 font-bold">×</button>
+          </div>
+          <textarea data-ch="${chScope}:synopsis" rows="2" placeholder="章のあらすじ..." class="chp-in w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs">${esc(ch.synopsis || '')}</textarea>
+          <div class="space-y-2 min-h-[20px]" data-ep-dropzone="${chScope}">
+            ${(ch.episodes || []).map((ep, eIdx) => renderEpCard(ep, `${chScope}:${eIdx}`)).join('')}
+          </div>
+        </div>
+      `;
+    }
 
     main.innerHTML = `
       <div class="max-w-6xl mx-auto space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-bold text-slate-900">⑥ プロット・各部各章各話リストメーカー</h2>
-            <p class="text-xs text-slate-500">複数の全体プロット管理、部・章・話の階層管理、出来事の時期欄、伏線バトンアラート</p>
+            <p class="text-xs text-slate-500">全体プロット、部・章・話（単独章/単独話対応・ドラッグ移動可）、ユーザー辞書蛍光切替、伏線バトン</p>
           </div>
-          <select id="plot-mode-sel" class="text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 font-bold text-violet-700">
-            ${Object.entries(modeLabel).map(([k, v]) => `<option value="${k}" ${pl.mode === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-          </select>
+          <button id="plot-hl-btn" class="px-3.5 py-2 rounded-xl border text-xs font-bold transition ${state.plotHighlightDict ? 'bg-amber-400 border-amber-500 text-amber-950 shadow-xs' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+            ユーザー辞書ハイライト: ${state.plotHighlightDict ? 'ON' : 'OFF'}
+          </button>
         </div>
 
         ${uncollected.length > 0 ? `
@@ -3228,55 +3772,50 @@
           </div>
         </div>
 
-        <!-- Parts -> Chapters -> Episodes -->
+        <!-- Parts -> Chapters -> Episodes (+ Standalone Chapters / Episodes) -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-sm text-slate-800">各部・各章・各話リスト</h3>
-            <button id="part-add-btn" class="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">+ 部を追加</button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-sm text-slate-800">各部・各章・各話リスト <span class="text-[11px] font-normal text-slate-400">（⠿ をドラッグして並べ替え・移動できます）</span></h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="part-add-btn" class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">+ 部を追加</button>
+              <button id="sch-add-btn" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ 章だけ追加</button>
+              <button id="sep-add-btn" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">+ 話だけ追加</button>
+            </div>
           </div>
 
-          <div class="space-y-4">
+          <div class="space-y-4" id="parts-dropzone">
             ${pl.parts.map((pt, pIdx) => `
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <input data-pt="${pIdx}" value="${esc(pt.title)}" class="pt-in font-extrabold text-base text-violet-900 bg-white border border-slate-200 rounded-xl px-3 py-1.5 flex-1" />
+              <div draggable="true" data-drag-pt="${pIdx}" class="pt-card p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 transition">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="cursor-grab text-slate-400 hover:text-slate-600 select-none font-bold text-base" title="ドラッグで部を移動">⠿</span>
+                  <input data-pt="${pIdx}:title" value="${esc(pt.title || '')}" placeholder="部タイトル" class="pt-in font-extrabold text-base text-violet-900 bg-white border border-slate-200 rounded-xl px-3 py-1.5 flex-1 min-w-[180px]" />
+                  <input data-pt="${pIdx}:timeWhen" value="${esc(pt.timeWhen || '')}" placeholder="時期" class="pt-in w-36 bg-amber-50/40 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs" />
+                  <input data-pt="${pIdx}:stage" value="${esc(pt.stage || '')}" placeholder="場所" class="pt-in w-32 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs" />
                   <button data-add-ch="${pIdx}" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">+ 章を追加</button>
                   <button data-del-pt="${pIdx}" class="text-slate-400 hover:text-rose-600 px-1.5 font-bold">×</button>
                 </div>
+                <textarea data-pt="${pIdx}:synopsis" rows="2" placeholder="部のあらすじ..." class="pt-in w-full bg-white border border-slate-200 rounded-xl p-2 text-xs">${esc(pt.synopsis || '')}</textarea>
 
-                <div class="space-y-3 pl-2 sm:pl-4 border-l-2 border-violet-200">
-                  ${pt.chapters.map((ch, cIdx) => `
-                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2.5">
-                      <div class="flex items-center justify-between gap-2">
-                        <input data-ch="${pIdx}:${cIdx}" value="${esc(ch.title)}" class="chp-in font-bold text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 flex-1" />
-                        <button data-add-ep="${pIdx}:${cIdx}" class="px-2.5 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-bold">+ 話を追加</button>
-                        <button data-del-ch="${pIdx}:${cIdx}" class="text-slate-400 hover:text-rose-600 px-1 font-bold">×</button>
-                      </div>
-
-                      <div class="space-y-2">
-                        ${ch.episodes.map((ep, eIdx) => `
-                          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
-                            <div class="flex flex-wrap items-center gap-2">
-                              <input data-ep="${pIdx}:${cIdx}:${eIdx}:num" value="${esc(ep.num)}" class="ep-in w-20 px-2 py-1 rounded border bg-white text-xs font-bold" />
-                              <input data-ep="${pIdx}:${cIdx}:${eIdx}:timeWhen" value="${esc(ep.timeWhen || '')}" placeholder="いつの出来事か（例：1024年春）" class="ep-in w-48 px-2 py-1 rounded border bg-amber-50/50 text-xs font-semibold text-amber-900" />
-                              <input data-ep="${pIdx}:${cIdx}:${eIdx}:title" value="${esc(ep.title)}" placeholder="タイトル" class="ep-in flex-1 min-w-[140px] px-2 py-1 rounded border bg-white text-xs font-bold" />
-                              <input data-ep="${pIdx}:${cIdx}:${eIdx}:stage" value="${esc(ep.stage)}" placeholder="舞台" class="ep-in w-32 px-2 py-1 rounded border bg-white text-xs" />
-                              <input data-ep="${pIdx}:${cIdx}:${eIdx}:modeMeta" value="${esc(ep.modeMeta)}" placeholder="媒体メモ" class="ep-in w-40 px-2 py-1 rounded border bg-white text-xs text-violet-700" />
-                              <button data-del-ep="${pIdx}:${cIdx}:${eIdx}" class="text-slate-400 hover:text-rose-600 px-1">×</button>
-                            </div>
-                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
-                              <textarea data-ep="${pIdx}:${cIdx}:${eIdx}:synopsis" rows="2" placeholder="あらすじ" class="ep-in w-full border rounded-lg p-2 bg-white text-xs">${esc(ep.synopsis)}</textarea>
-                              <div class="p-2 rounded-lg bg-amber-50/40 border border-amber-200/60 text-xs">${renderGlossaryLinkedText(ep.synopsis)}</div>
-                            </div>
-                          </div>
-                        `).join('')}
-                      </div>
-                    </div>
-                  `).join('')}
+                <div class="space-y-3 pl-2 sm:pl-4 border-l-2 border-violet-200 min-h-[24px]" data-ch-dropzone="p:${pIdx}">
+                  ${(pt.chapters || []).map((ch, cIdx) => renderChapterCard(ch, `p:${pIdx}:${cIdx}`)).join('')}
                 </div>
               </div>
             `).join('')}
           </div>
+
+          ${pl.standaloneChapters.length > 0 ? `
+            <div class="space-y-3 pt-2 border-t border-slate-100" data-ch-dropzone="sc">
+              <div class="text-xs font-bold text-indigo-700">単独の章（部なし）</div>
+              ${pl.standaloneChapters.map((ch, cIdx) => renderChapterCard(ch, `sc:${cIdx}`)).join('')}
+            </div>
+          ` : ''}
+
+          ${pl.standaloneEpisodes.length > 0 ? `
+            <div class="space-y-2.5 pt-2 border-t border-slate-100" data-ep-dropzone="se">
+              <div class="text-xs font-bold text-sky-700">単独の話（部・章なし）</div>
+              ${pl.standaloneEpisodes.map((ep, eIdx) => renderEpCard(ep, `se:${eIdx}`)).join('')}
+            </div>
+          ` : ''}
         </div>
 
         <!-- Foreshadowing Baton -->
@@ -3285,18 +3824,31 @@
             <h3 class="font-bold text-sm text-slate-800">伏線バトン管理</h3>
             <button id="fs-add-btn" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">+ 伏線を登録</button>
           </div>
-          <div class="space-y-2">
+          <datalist id="ep-labels-dl">${allEpLabels.map(l => `<option value="${esc(l)}"></option>`).join('')}</datalist>
+          <div class="space-y-3">
             ${(pl.foreshadowings || []).map((f, idx) => `
-              <div class="flex flex-wrap items-center gap-2 p-3 rounded-xl border ${f.status === '未回収' ? 'bg-amber-50/40 border-amber-200' : 'bg-slate-50 border-slate-200'} text-xs">
-                <input data-fs="${idx}:title" value="${esc(f.title)}" class="fs-in flex-1 min-w-[160px] px-2 py-1 rounded border bg-white font-bold" />
-                <input data-fs="${idx}:setupEp" value="${esc(f.setupEp)}" placeholder="設置話" class="fs-in w-32 px-2 py-1 rounded border bg-white" />
-                <span>→</span>
-                <input data-fs="${idx}:payoffEp" value="${esc(f.payoffEp)}" placeholder="回収話" class="fs-in w-32 px-2 py-1 rounded border bg-white" />
-                <select data-fs="${idx}:status" class="fs-in px-2 py-1 rounded border bg-white font-bold ${f.status === '未回収' ? 'text-amber-700' : 'text-emerald-700'}">
-                  <option ${f.status === '未回収' ? 'selected' : ''}>未回収</option>
-                  <option ${f.status === '回収済' ? 'selected' : ''}>回収済</option>
-                </select>
-                <button data-fs-del="${idx}" class="text-slate-400 hover:text-rose-600 px-1">×</button>
+              <div class="p-3.5 rounded-xl border ${f.status === '未回収' ? 'bg-amber-50/40 border-amber-200' : 'bg-slate-50 border-slate-200'} text-xs space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <input data-fs="${idx}:title" value="${esc(f.title)}" placeholder="伏線タイトル" class="fs-in flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg border bg-white font-bold" />
+                  <input data-fs="${idx}:setupEp" list="ep-labels-dl" value="${esc(f.setupEp)}" placeholder="設置話（例：第1話）" class="fs-in w-36 px-2.5 py-1.5 rounded-lg border bg-white" />
+                  <span>→</span>
+                  <input data-fs="${idx}:payoffEp" list="ep-labels-dl" value="${esc(f.payoffEp)}" placeholder="回収話（例：第5話）" class="fs-in w-36 px-2.5 py-1.5 rounded-lg border bg-white" />
+                  <select data-fs="${idx}:status" class="fs-in px-2.5 py-1.5 rounded-lg border bg-white font-bold ${f.status === '未回収' ? 'text-amber-700' : 'text-emerald-700'}">
+                    <option ${f.status === '未回収' ? 'selected' : ''}>未回収</option>
+                    <option ${f.status === '回収済' ? 'selected' : ''}>回収済</option>
+                  </select>
+                  <button data-fs-del="${idx}" class="text-slate-400 hover:text-rose-600 px-1.5 font-bold">×</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1">どのような伏線か</label>
+                    <textarea data-fs="${idx}:note" rows="2" placeholder="伏線の内容・描写..." class="fs-in w-full px-2.5 py-1.5 rounded-lg border bg-white text-xs">${esc(f.note || '')}</textarea>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1">どのように回収したか</label>
+                    <textarea data-fs="${idx}:payoffDetail" rows="2" placeholder="回収時の展開・種明かし..." class="fs-in w-full px-2.5 py-1.5 rounded-lg border bg-white text-xs">${esc(f.payoffDetail || '')}</textarea>
+                  </div>
+                </div>
               </div>
             `).join('')}
           </div>
@@ -3304,7 +3856,24 @@
       </div>
     `;
 
-    document.getElementById('plot-mode-sel').onchange = (e) => { pl.mode = e.target.value; saveState(); renderWorkspace(); };
+    // UserDict popup handler
+    main.querySelectorAll('[data-ud-pop]').forEach(el => {
+      el.onclick = () => {
+        const u = (p.userDict || []).find(x => x.id === el.getAttribute('data-ud-pop'));
+        if (!u) return;
+        openModal(`ユーザー辞書：${u.word}`, `
+          <div class="space-y-2 text-sm">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 text-xs font-bold">${esc(u.cat || '表現')}</span>
+              ${u.reading ? `<span class="text-xs text-slate-500">読み：${esc(u.reading)}</span>` : ''}
+            </div>
+            <p class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-slate-700">${esc(u.desc || 'メモなし')}</p>
+          </div>
+        `);
+      };
+    });
+
+    document.getElementById('plot-hl-btn').onclick = () => { state.plotHighlightDict = !state.plotHighlightDict; renderWorkspace(); };
     main.querySelectorAll('[data-ov-idx]').forEach(b => b.onclick = () => { pl.activeOverallIdx = Number(b.getAttribute('data-ov-idx')); renderWorkspace(); });
     main.querySelectorAll('[data-del-ov]').forEach(b => b.onclick = () => { pl.overalls.splice(Number(b.getAttribute('data-del-ov')), 1); pl.activeOverallIdx = 0; saveState(); renderWorkspace(); });
     document.getElementById('ov-add-btn').onclick = () => {
@@ -3314,40 +3883,187 @@
     document.getElementById('ov-title-in').oninput = (e) => { ov.title = e.target.value; saveState(); };
     main.querySelectorAll('.plot-ov').forEach(el => el.oninput = () => { ov[el.getAttribute('data-ov')] = el.value; saveState(); });
 
+    // Add Part / Standalone Chapter / Standalone Episode
     document.getElementById('part-add-btn').onclick = () => {
-      pl.parts.push({ id: 'pt_' + Date.now(), title: `第${pl.parts.length + 1}部`, chapters: [{ id: 'ch_' + Date.now(), title: '第1章', episodes: [] }] });
+      pl.parts.push({ id: 'pt_' + Date.now(), title: `第${pl.parts.length + 1}部`, timeWhen: '', stage: '', synopsis: '', chapters: [] });
       saveState(); renderWorkspace();
     };
-    main.querySelectorAll('.pt-in').forEach(el => el.oninput = () => { pl.parts[Number(el.getAttribute('data-pt'))].title = el.value; saveState(); });
+    document.getElementById('sch-add-btn').onclick = () => {
+      pl.standaloneChapters.push({ id: 'ch_' + Date.now(), title: `章 ${pl.standaloneChapters.length + 1}`, timeWhen: '', stage: '', synopsis: '', episodes: [] });
+      saveState(); renderWorkspace();
+    };
+    document.getElementById('sep-add-btn').onclick = () => {
+      pl.standaloneEpisodes.push({ id: 'ep_' + Date.now(), num: `第${pl.standaloneEpisodes.length + 1}話`, title: '新規エピソード', timeWhen: '', stage: '', synopsis: '', body: '', freeMemo: '' });
+      saveState(); renderWorkspace();
+    };
+
+    // Part inputs & delete
+    main.querySelectorAll('.pt-in').forEach(el => el.oninput = () => {
+      const [pi, k] = el.getAttribute('data-pt').split(':');
+      pl.parts[Number(pi)][k] = el.value; saveState();
+    });
     main.querySelectorAll('[data-del-pt]').forEach(b => b.onclick = () => { pl.parts.splice(Number(b.getAttribute('data-del-pt')), 1); saveState(); renderWorkspace(); });
     main.querySelectorAll('[data-add-ch]').forEach(b => b.onclick = () => {
       const pt = pl.parts[Number(b.getAttribute('data-add-ch'))];
-      pt.chapters.push({ id: 'ch_' + Date.now(), title: `第${pt.chapters.length + 1}章`, episodes: [] });
+      pt.chapters.push({ id: 'ch_' + Date.now(), title: `第${pt.chapters.length + 1}章`, timeWhen: '', stage: '', synopsis: '', episodes: [] });
       saveState(); renderWorkspace();
-    });
-    main.querySelectorAll('.chp-in').forEach(el => el.oninput = () => {
-      const [pi, ci] = el.getAttribute('data-ch').split(':').map(Number); pl.parts[pi].chapters[ci].title = el.value; saveState();
-    });
-    main.querySelectorAll('[data-del-ch]').forEach(b => b.onclick = () => {
-      const [pi, ci] = b.getAttribute('data-del-ch').split(':').map(Number); pl.parts[pi].chapters.splice(ci, 1); saveState(); renderWorkspace();
-    });
-    main.querySelectorAll('[data-add-ep]').forEach(b => b.onclick = () => {
-      const [pi, ci] = b.getAttribute('data-add-ep').split(':').map(Number);
-      const ch = pl.parts[pi].chapters[ci];
-      ch.episodes.push({ id: 'ep_' + Date.now(), num: `第${ch.episodes.length + 1}話`, timeWhen: '', title: '新規エピソード', synopsis: '', stage: '', modeMeta: '' });
-      saveState(); renderWorkspace();
-    });
-    main.querySelectorAll('.ep-in').forEach(el => el.oninput = () => {
-      const [pi, ci, ei, k] = el.getAttribute('data-ep').split(':');
-      pl.parts[Number(pi)].chapters[Number(ci)].episodes[Number(ei)][k] = el.value; saveState();
-    });
-    main.querySelectorAll('[data-del-ep]').forEach(b => b.onclick = () => {
-      const [pi, ci, ei] = b.getAttribute('data-del-ep').split(':').map(Number);
-      pl.parts[pi].chapters[ci].episodes.splice(ei, 1); saveState(); renderWorkspace();
     });
 
-    document.getElementById('fs-add-btn').onclick = () => { pl.foreshadowings.push({ id: 'f_' + Date.now(), title: '新しい伏線', setupEp: '第1話', payoffEp: '', status: '未回収', note: '' }); saveState(); renderWorkspace(); };
-    main.querySelectorAll('.fs-in').forEach(el => el.oninput = () => { const [i, k] = el.getAttribute('data-fs').split(':'); pl.foreshadowings[Number(i)][k] = el.value; saveState(); if (k === 'status') renderWorkspace(); });
+    function resolveChapter(scope) {
+      const parts = scope.split(':');
+      if (parts[0] === 'p') return pl.parts[Number(parts[1])]?.chapters[Number(parts[2])];
+      if (parts[0] === 'sc') return pl.standaloneChapters[Number(parts[1])];
+      return null;
+    }
+    function resolveEpisodeArray(epListScope) {
+      if (epListScope === 'se') return pl.standaloneEpisodes;
+      const ch = resolveChapter(epListScope);
+      return ch ? ch.episodes : null;
+    }
+
+    main.querySelectorAll('.chp-in').forEach(el => el.oninput = () => {
+      const segs = el.getAttribute('data-ch').split(':');
+      const k = segs.pop();
+      const ch = resolveChapter(segs.join(':'));
+      if (ch) { ch[k] = el.value; saveState(); }
+    });
+    main.querySelectorAll('[data-del-ch]').forEach(b => b.onclick = () => {
+      const segs = b.getAttribute('data-del-ch').split(':');
+      if (segs[0] === 'p') pl.parts[Number(segs[1])].chapters.splice(Number(segs[2]), 1);
+      else if (segs[0] === 'sc') pl.standaloneChapters.splice(Number(segs[1]), 1);
+      saveState(); renderWorkspace();
+    });
+    main.querySelectorAll('[data-add-ep]').forEach(b => b.onclick = () => {
+      const ch = resolveChapter(b.getAttribute('data-add-ep'));
+      if (ch) {
+        ch.episodes.push({ id: 'ep_' + Date.now(), num: `第${ch.episodes.length + 1}話`, title: '新規エピソード', timeWhen: '', stage: '', synopsis: '', body: '', freeMemo: '' });
+        saveState(); renderWorkspace();
+      }
+    });
+
+    main.querySelectorAll('.ep-in').forEach(el => el.oninput = () => {
+      const segs = el.getAttribute('data-ep').split(':');
+      const k = segs.pop();
+      const ei = Number(segs.pop());
+      const arr = resolveEpisodeArray(segs.join(':'));
+      if (arr && arr[ei]) { arr[ei][k] = el.value; saveState(); }
+    });
+    main.querySelectorAll('[data-del-ep]').forEach(b => b.onclick = () => {
+      const segs = b.getAttribute('data-del-ep').split(':');
+      const ei = Number(segs.pop());
+      const arr = resolveEpisodeArray(segs.join(':'));
+      if (arr) { arr.splice(ei, 1); saveState(); renderWorkspace(); }
+    });
+
+    // Drag & Drop reordering for Parts, Chapters, and Episodes
+    let dragPayload = null;
+    main.querySelectorAll('[data-drag-pt]').forEach(el => {
+      el.addEventListener('dragstart', (e) => {
+        if (e.target !== el) return;
+        dragPayload = { type: 'pt', idx: Number(el.getAttribute('data-drag-pt')) };
+        e.dataTransfer.effectAllowed = 'move';
+        el.classList.add('opacity-50');
+      });
+      el.addEventListener('dragend', () => { el.classList.remove('opacity-50'); dragPayload = null; });
+      el.addEventListener('dragover', (e) => { if (dragPayload?.type === 'pt') e.preventDefault(); });
+      el.addEventListener('drop', (e) => {
+        if (dragPayload?.type !== 'pt') return;
+        e.preventDefault(); e.stopPropagation();
+        const toIdx = Number(el.getAttribute('data-drag-pt'));
+        if (dragPayload.idx === toIdx) return;
+        const [moved] = pl.parts.splice(dragPayload.idx, 1);
+        pl.parts.splice(toIdx, 0, moved);
+        dragPayload = null; saveState(); renderWorkspace();
+      });
+    });
+
+    main.querySelectorAll('[data-drag-ch]').forEach(el => {
+      el.addEventListener('dragstart', (e) => {
+        if (e.target !== el) return;
+        e.stopPropagation();
+        dragPayload = { type: 'ch', scope: el.getAttribute('data-drag-ch') };
+        e.dataTransfer.effectAllowed = 'move';
+        el.classList.add('opacity-50');
+      });
+      el.addEventListener('dragend', () => { el.classList.remove('opacity-50'); dragPayload = null; });
+      el.addEventListener('dragover', (e) => { if (dragPayload?.type === 'ch') { e.preventDefault(); e.stopPropagation(); } });
+      el.addEventListener('drop', (e) => {
+        if (dragPayload?.type !== 'ch') return;
+        e.preventDefault(); e.stopPropagation();
+        const toScope = el.getAttribute('data-drag-ch');
+        if (dragPayload.scope === toScope) return;
+        const fSeg = dragPayload.scope.split(':'), tSeg = toScope.split(':');
+        const fArr = fSeg[0] === 'p' ? pl.parts[Number(fSeg[1])].chapters : pl.standaloneChapters;
+        const tArr = tSeg[0] === 'p' ? pl.parts[Number(tSeg[1])].chapters : pl.standaloneChapters;
+        const fIdx = Number(fSeg[fSeg.length - 1]), tIdx = Number(tSeg[tSeg.length - 1]);
+        const [moved] = fArr.splice(fIdx, 1);
+        tArr.splice(tIdx, 0, moved);
+        dragPayload = null; saveState(); renderWorkspace();
+      });
+    });
+
+    main.querySelectorAll('[data-ch-dropzone]').forEach(dz => {
+      dz.addEventListener('dragover', (e) => { if (dragPayload?.type === 'ch') { e.preventDefault(); e.stopPropagation(); } });
+      dz.addEventListener('drop', (e) => {
+        if (dragPayload?.type !== 'ch' || e.target.closest('[data-drag-ch]')) return;
+        e.preventDefault(); e.stopPropagation();
+        const fSeg = dragPayload.scope.split(':');
+        const fArr = fSeg[0] === 'p' ? pl.parts[Number(fSeg[1])].chapters : pl.standaloneChapters;
+        const tDz = dz.getAttribute('data-ch-dropzone').split(':');
+        const tArr = tDz[0] === 'p' ? pl.parts[Number(tDz[1])].chapters : pl.standaloneChapters;
+        const [moved] = fArr.splice(Number(fSeg[fSeg.length - 1]), 1);
+        tArr.push(moved);
+        dragPayload = null; saveState(); renderWorkspace();
+      });
+    });
+
+    main.querySelectorAll('[data-drag-ep]').forEach(el => {
+      el.addEventListener('dragstart', (e) => {
+        if (e.target !== el) return;
+        e.stopPropagation();
+        dragPayload = { type: 'ep', scope: el.getAttribute('data-drag-ep') };
+        e.dataTransfer.effectAllowed = 'move';
+        el.classList.add('opacity-50');
+      });
+      el.addEventListener('dragend', () => { el.classList.remove('opacity-50'); dragPayload = null; });
+      el.addEventListener('dragover', (e) => { if (dragPayload?.type === 'ep') { e.preventDefault(); e.stopPropagation(); } });
+      el.addEventListener('drop', (e) => {
+        if (dragPayload?.type !== 'ep') return;
+        e.preventDefault(); e.stopPropagation();
+        const toScope = el.getAttribute('data-drag-ep');
+        if (dragPayload.scope === toScope) return;
+        const fSeg = dragPayload.scope.split(':'), fIdx = Number(fSeg.pop());
+        const tSeg = toScope.split(':'), tIdx = Number(tSeg.pop());
+        const fArr = resolveEpisodeArray(fSeg.join(':'));
+        const tArr = resolveEpisodeArray(tSeg.join(':'));
+        if (!fArr || !tArr) return;
+        const [moved] = fArr.splice(fIdx, 1);
+        tArr.splice(tIdx, 0, moved);
+        dragPayload = null; saveState(); renderWorkspace();
+      });
+    });
+
+    main.querySelectorAll('[data-ep-dropzone]').forEach(dz => {
+      dz.addEventListener('dragover', (e) => { if (dragPayload?.type === 'ep') { e.preventDefault(); e.stopPropagation(); } });
+      dz.addEventListener('drop', (e) => {
+        if (dragPayload?.type !== 'ep' || e.target.closest('[data-drag-ep]')) return;
+        e.preventDefault(); e.stopPropagation();
+        const fSeg = dragPayload.scope.split(':'), fIdx = Number(fSeg.pop());
+        const fArr = resolveEpisodeArray(fSeg.join(':'));
+        const tArr = resolveEpisodeArray(dz.getAttribute('data-ep-dropzone'));
+        if (!fArr || !tArr) return;
+        const [moved] = fArr.splice(fIdx, 1);
+        tArr.push(moved);
+        dragPayload = null; saveState(); renderWorkspace();
+      });
+    });
+
+    document.getElementById('fs-add-btn').onclick = () => { pl.foreshadowings.push({ id: 'f_' + Date.now(), title: '新しい伏線', setupEp: '第1話', payoffEp: '', status: '未回収', note: '', payoffDetail: '' }); saveState(); renderWorkspace(); };
+    main.querySelectorAll('.fs-in').forEach(el => el.oninput = () => {
+      const [i, k] = el.getAttribute('data-fs').split(':');
+      pl.foreshadowings[Number(i)][k] = el.value; saveState();
+      if (k === 'status' || k === 'setupEp' || k === 'payoffEp' || k === 'title') renderWorkspace();
+    });
     main.querySelectorAll('[data-fs-del]').forEach(b => b.onclick = () => { pl.foreshadowings.splice(Number(b.getAttribute('data-fs-del')), 1); saveState(); renderWorkspace(); });
   }
 
@@ -3457,9 +4173,15 @@
   // =====================================================================
   // 6. GLOBAL EVENT BINDINGS & INIT
   // =====================================================================
-  document.querySelectorAll('.page-tab').forEach(btn => btn.addEventListener('click', () => switchPage(btn.getAttribute('data-page'))));
+  document.querySelectorAll('.page-tab, .footer-page-link').forEach(btn => btn.addEventListener('click', () => switchPage(btn.getAttribute('data-page'))));
   document.getElementById('nav-home-btn').addEventListener('click', () => switchPage('portal'));
   document.getElementById('go-guide-btn').addEventListener('click', () => switchPage('guide'));
+  document.getElementById('global-theme-btn').addEventListener('click', () => {
+    state.darkMode = !state.darkMode;
+    saveState();
+    applyGlobalTheme();
+    if (state.page === 'workspace' && (state.activeTool === 'rel' || state.activeTool === 'map')) renderWorkspace();
+  });
 
   document.getElementById('try-sample-btn').addEventListener('click', () => {
     let sample = state.projects.find(p => p.id === 'proj_sample_1');
@@ -3493,18 +4215,9 @@
     };
   });
 
-  document.getElementById('rename-project-btn').addEventListener('click', () => {
-    const p = getProject();
-    openModal('プロジェクト名変更', `
-      <div class="space-y-3">
-        <input id="ren-proj-name" type="text" value="${esc(p.name)}" class="w-full border rounded-xl p-2.5 text-sm" />
-        <button id="confirm-ren-proj" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">変更を保存</button>
-      </div>
-    `);
-    document.getElementById('confirm-ren-proj').onclick = () => {
-      p.name = document.getElementById('ren-proj-name').value || p.name; saveState(); renderProjectSelect(); closeModal(); showToast('プロジェクト名を変更しました');
-    };
-  });
+  document.getElementById('rename-project-btn').addEventListener('click', () => renameProjectById(state.activeProjectId));
+  document.getElementById('delete-project-btn').addEventListener('click', () => deleteProjectById(state.activeProjectId));
+  document.getElementById('portal-new-proj-btn').addEventListener('click', () => document.getElementById('new-project-btn').click());
 
   document.getElementById('export-json-btn').addEventListener('click', () => {
     const p = getProject(); downloadJson(p, `${p.name}.json`); showToast('プロジェクトをJSON保存しました');
@@ -3525,6 +4238,7 @@
   });
 
   loadState();
+  applyGlobalTheme();
   renderProjectSelect();
   switchPage('portal');
   </script>
