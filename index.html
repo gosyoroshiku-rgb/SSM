@@ -9,7 +9,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DotGothic16&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Orbitron:wght@600;700&family=Reggae+One&family=Shippori+Mincho:wght@500;700&family=Yomogi&family=Zen+Maru+Gothic:wght@500;700&display=swap');
     body {
       font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f8fafc;
@@ -75,11 +75,126 @@
     body.dark-mode select { background-color: #020617 !important; color: #f1f5f9 !important; border-color: #334155 !important; }
     body.dark-mode .canvas-grid-light { background-image: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px); }
     body.dark-mode .glossary-term { color: #1e293b; }
+    /* 11 Profile Designs (Distinct Fonts, Patterns & Effects) */
+    .prof-design-normal {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .prof-design-notepad {
+      font-family: 'JetBrains Mono', 'Yomogi', 'Noto Sans JP', monospace;
+      background-color: #fffdf5;
+      background-image:
+        linear-gradient(90deg, transparent 34px, rgba(244, 63, 94, 0.25) 34px, rgba(244, 63, 94, 0.25) 36px, transparent 36px),
+        repeating-linear-gradient(0deg, transparent 0 27px, rgba(148, 163, 184, 0.28) 27px 28px);
+      border: 2px solid #d97706;
+      border-left: 10px solid #f59e0b;
+      box-shadow: 4px 6px 0 rgba(217, 119, 6, 0.18);
+    }
+    .prof-design-sns {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.08) 0%, #ffffff 120px);
+      border: 1px solid #bae6fd;
+      border-top: 14px solid #0ea5e9;
+      border-radius: 26px !important;
+      box-shadow: 0 12px 30px rgba(14, 165, 233, 0.14);
+    }
+    .prof-design-tcg {
+      font-family: 'Cinzel', 'Shippori Mincho', serif;
+      background:
+        repeating-linear-gradient(125deg, rgba(251, 191, 36, 0.12) 0 12px, rgba(255, 255, 255, 0.0) 12px 24px),
+        linear-gradient(135deg, #fffbeb 0%, #fef3c7 48%, #fde68a 100%);
+      border: 5px double #b45309;
+      box-shadow: inset 0 0 0 3px #f59e0b, 0 10px 26px rgba(180, 83, 9, 0.25);
+    }
+    .prof-design-fancy {
+      font-family: 'Zen Maru Gothic', 'Yomogi', sans-serif;
+      background-color: #fff5f9;
+      background-image:
+        radial-gradient(rgba(236, 72, 153, 0.16) 2px, transparent 2px),
+        linear-gradient(180deg, #fdf2f8 0%, #ffffff 55%, #f5f3ff 100%);
+      background-size: 20px 20px, 100% 100%;
+      border: 3px dashed #ec4899;
+      border-radius: 30px !important;
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.16);
+    }
+    .prof-design-school {
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(90deg, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, #dbeafe 0 14px, transparent 14px);
+      background-size: 22px 22px, 22px 22px, 100% 100%;
+      border: 2px solid #2563eb;
+      border-top: 10px solid #1d4ed8;
+      box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.2);
+    }
+    .prof-design-mystery {
+      font-family: 'Shippori Mincho', serif;
+      background-color: #f6f1e7;
+      background-image:
+        radial-gradient(ellipse at center, transparent 55%, rgba(68, 64, 60, 0.14) 100%),
+        repeating-linear-gradient(45deg, rgba(120, 113, 108, 0.04) 0 4px, transparent 4px 8px);
+      border: 2px solid #44403c;
+      border-top: 12px solid #7f1d1d;
+      box-shadow: inset 0 0 36px rgba(68, 64, 60, 0.12), 0 8px 20px rgba(28, 25, 23, 0.18);
+    }
+    .prof-design-horror {
+      font-family: 'Shippori Mincho', serif;
+      background-color: #121215 !important;
+      background-image:
+        radial-gradient(circle at 88% 12%, rgba(185, 28, 28, 0.34), transparent 34%),
+        radial-gradient(circle at 12% 88%, rgba(127, 29, 29, 0.28), transparent 40%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px) !important;
+      color: #f4f4f5 !important;
+      border: 2px solid #991b1b;
+      box-shadow: 0 0 28px rgba(185, 28, 28, 0.45), inset 0 0 44px rgba(0, 0, 0, 0.85);
+    }
+    .prof-design-horror input, .prof-design-horror textarea, .prof-design-horror select { background: #09090b !important; color: #fecaca !important; border-color: #7f1d1d !important; font-family: 'Shippori Mincho', serif; }
+    .prof-design-horror .text-slate-900, .prof-design-horror .text-slate-800, .prof-design-horror .text-slate-700, .prof-design-horror .text-slate-500 { color: #fca5a5 !important; text-shadow: 0 0 6px rgba(220, 38, 38, 0.35); }
+    .prof-design-horror .bg-slate-50, .prof-design-horror .bg-white { background: #1f1f24 !important; border-color: #7f1d1d !important; }
+    .prof-design-battle {
+      font-family: 'Reggae One', 'Noto Sans JP', sans-serif;
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.14) 1.5px, transparent 1.5px),
+        linear-gradient(135deg, transparent 78%, rgba(239, 68, 68, 0.12) 78%);
+      background-size: 12px 12px, 100% 100%;
+      border: 4px solid #0f172a;
+      box-shadow: 8px 8px 0 #ef4444;
+    }
+    .prof-design-fantasy {
+      font-family: 'Cinzel', 'Shippori Mincho', serif;
+      background-color: #fefce8;
+      background-image:
+        linear-gradient(45deg, rgba(202, 138, 4, 0.08) 25%, transparent 25%, transparent 75%, rgba(202, 138, 4, 0.08) 75%),
+        linear-gradient(-45deg, rgba(202, 138, 4, 0.08) 25%, transparent 25%, transparent 75%, rgba(202, 138, 4, 0.08) 75%);
+      background-size: 28px 28px;
+      border: 4px double #ca8a04;
+      box-shadow: inset 0 0 28px rgba(234, 179, 8, 0.22), 0 8px 24px rgba(161, 98, 7, 0.18);
+    }
+    .prof-design-sf {
+      font-family: 'Orbitron', 'DotGothic16', 'Noto Sans JP', monospace;
+      background-color: #020617 !important;
+      background-image:
+        linear-gradient(90deg, rgba(6, 182, 212, 0.11) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(6, 182, 212, 0.11) 1px, transparent 1px),
+        repeating-linear-gradient(0deg, rgba(34, 211, 238, 0.05) 0 1px, transparent 1px 4px) !important;
+      background-size: 28px 28px, 28px 28px, 100% 4px !important;
+      color: #e0f2fe !important;
+      border: 2px solid #06b6d4;
+      box-shadow: 0 0 24px rgba(6, 182, 212, 0.35), inset 0 0 28px rgba(6, 182, 212, 0.14);
+    }
+    .prof-design-sf input, .prof-design-sf textarea, .prof-design-sf select { background: #0f172a !important; color: #67e8f9 !important; border-color: #0891b2 !important; font-family: 'DotGothic16', 'Noto Sans JP', monospace; }
+    .prof-design-sf .text-slate-900, .prof-design-sf .text-slate-800, .prof-design-sf .text-slate-700, .prof-design-sf .text-slate-500 { color: #a5f3fc !important; text-shadow: 0 0 8px rgba(34, 211, 238, 0.35); }
+    .prof-design-sf .bg-slate-50, .prof-design-sf .bg-white { background: #0f172a !important; border-color: #0891b2 !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-<!-- ここから最上部の広告エリア -->
+  <!-- ここから最上部の広告エリア -->
 <div style="width: 100%; background-color: #f9f9f9; border-bottom: 1px solid #eaeaea; padding: 8px 10px; box-sizing: border-box;">
   <div style="max-width: 728px; width: 100%; margin: 0 auto; text-align: center;">
     
@@ -101,6 +216,7 @@
   </div>
 </div>
 <!-- ここまで最上部の広告エリア -->
+
   
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -169,6 +285,10 @@
           <span class="hidden sm:inline">読込</span>
           <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
         </label>
+        <button id="global-consistency-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-bold transition whitespace-nowrap shrink-0" title="執筆サポート：全体の矛盾チェック">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span class="hidden sm:inline">矛盾チェック</span>
+        </button>
         <button id="global-theme-btn" class="p-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition shrink-0" title="ホワイト/ダークモード切替">
           <i data-lucide="moon" class="w-4 h-4"></i>
         </button>
@@ -438,13 +558,15 @@
   // 1. TOOL DEFINITIONS
   // =====================================================================
   const TOOLS = [
-    { id: 'char', num: '①', name: 'キャラ履歴書メーカー', en: 'Character Sheet', icon: 'user-round', color: 'indigo', desc: '基本情報・スリーサイズ・外見・共通特技/能力/装備・人間関係・フォーム管理＆PNG出力。' },
-    { id: 'rel', num: '②', name: '相関図メーカー', en: 'LoreGraph Chart', icon: 'network', color: 'rose', desc: '高機能キャンバス。履歴書キャラの呼び出し、グループ枠、矢印編集、クリーンPNG出力。' },
-    { id: 'deep', num: '③', name: '詳細関係図メーカー', en: 'Deep Relation & Lore', icon: 'heart-handshake', color: 'amber', desc: '履歴書キャラ連携のペア管理、お互いの印象、秘密、呼び方変化、タイムライン＆自由メモ。' },
-    { id: 'org', num: '④', name: '組織図＆構成員メーカー', en: 'Org Chart & Roster', icon: 'building-2', color: 'emerald', desc: '階層ツリー図で組織と配下支部・部隊を可視化。構成員一覧・ランダム生成・昇格機能統合。' },
-    { id: 'map', num: '⑤', name: 'マップメーカー', en: 'ATLAS ARCHITECT', icon: 'map', color: 'teal', desc: 'SF/世界/国/街の4モード、ヘクス/スクエア、複数タイル・グループ再設定、キャラ駒配置対応。' },
-    { id: 'plot', num: '⑥', name: 'プロット・各部各章各話', en: 'Plot & Outliner', icon: 'list-ordered', color: 'violet', desc: '複数全体プロット、部・章・話の階層管理、出来事の時期欄、伏線バトン管理。' },
-    { id: 'vocab', num: '⑦', name: 'ユーザー辞書', en: 'User Dictionary & Glossary', icon: 'book-a', color: 'orange', desc: '自作の表現・描写を集めるユーザー辞書と、他ツールで連動するマイ用語集。' }
+    { id: 'char', num: '①', name: 'キャラプロフィールメーカー', en: 'Character Profile', icon: 'user-round', color: 'indigo', desc: '11種のデザイン切替、基本情報・外見・共通能力・人間関係・透かし入りPNG出力。' },
+    { id: 'rel', num: '②', name: '相関図メーカー', en: 'LoreGraph Chart', icon: 'network', color: 'rose', desc: '高機能キャンバス。キャラ呼び出し、グループ枠、矢印編集・メモ、クリーンPNG出力。' },
+    { id: 'deep', num: '③', name: '詳細関係図メーカー', en: 'Deep Relation & Lore', icon: 'heart-handshake', color: 'amber', desc: 'キャラ連携のペア管理、お互いの印象、秘密、呼び方変化、タイムライン＆PNG出力。' },
+    { id: 'org', num: '④', name: '組織図＆構成員メーカー', en: 'Org Chart & Roster', icon: 'building-2', color: 'emerald', desc: '自由配置・矢印接続できる階層ツリー図＆PNG出力、構成員一覧の並べ替え・昇格機能。' },
+    { id: 'map', num: '⑤', name: 'マップメーカー', en: 'ATLAS ARCHITECT', icon: 'map', color: 'teal', desc: 'SF/世界/国/街の4モード、砂漠・火山・海等の地形や自由ノード、キャラ駒配置対応。' },
+    { id: 'plot', num: '⑥', name: 'プロット・各話メーカー', en: 'Plot & Outliner', icon: 'list-ordered', color: 'violet', desc: '全体プロット、部・章・話（ドラッグ移動可）、ユーザー辞書蛍光切替、伏線バトン管理。' },
+    { id: 'vocab', num: '⑦', name: 'ユーザー辞書', en: 'User Dictionary & Glossary', icon: 'book-a', color: 'orange', desc: '自作の表現・描写を集めるユーザー辞書と、他ツールで連動するマイ用語集。' },
+    { id: 'magic', num: '⑧', name: '魔法・能力系統図メーカー', en: 'Magic & Skill Tree', icon: 'sparkles', color: 'purple', desc: '魔法・異能・スキルの系統樹、派生・相性矢印、発動条件や使用者キャラ連携＆PNG出力。' },
+    { id: 'timeline', num: '⑨', name: '架空年表・歴史イベントメーカー', en: 'World Timeline', icon: 'calendar-clock', color: 'cyan', desc: '世界の歴史年表を作成。キャラ・組織・マップ・プロット各話の時期と連携＆PNG出力。' }
   ];
 
   const RANDOM_NAMES = {
@@ -689,6 +811,21 @@
         { id: 'gl1', word: '星屑の紋章', reading: 'ほしくずのもんしょう', cat: '魔法・能力', desc: '選ばれし者の手の甲に浮かぶ蒼い紋章。星辰魔法を発動する鍵。' },
         { id: 'gl2', word: '蒼穹騎士団', reading: 'そうきゅうきしだん', cat: '組織', desc: '王都ルミナスを守護する精鋭騎士団。' },
         { id: 'gl3', word: '紅蓮の夜', reading: 'ぐれんのよる', cat: '歴史用語', desc: '3年前に王都西塔が炎上し多数の騎士が犠牲になった未解決事件。' }
+      ],
+      magicSystem: {
+        vp: { x: 30, y: 30, scale: 1 },
+        nodes: [
+          { id: 'mg_n1', parentId: null, name: '星辰魔法（基礎）', category: '系統', rank: '初級', cost: '魔力10', condition: '星屑の紋章を所持', color: '#4f46e5', x: 40, y: 40, userCharIds: ['c1', 'c2'], desc: '星々の魔力を借りて風や光を操る古代魔術体系。' },
+          { id: 'mg_n2', parentId: 'mg_n1', name: '星詠みの剣閃', category: '派生技', rank: '中級', cost: '魔力25', condition: '金属製武器への付与', color: '#0284c7', x: 40, y: 230, userCharIds: ['c1'], desc: '風と星の光を刃に纏わせる高速斬撃。' },
+          { id: 'mg_n3', parentId: 'mg_n1', name: '天秤の障壁', category: '防御魔法', rank: '上級', cost: '魔力40', condition: '詠唱3秒', color: '#9333ea', x: 330, y: 230, userCharIds: ['c2'], desc: 'あらゆる攻撃の威力を半減する星辰結界。' }
+        ],
+        links: [
+          { id: 'mg_l1', fromId: 'mg_n2', toId: 'mg_n3', label: '連携合体技' }
+        ]
+      },
+      timelineEvents: [
+        { id: 'tl1', year: '星暦1021年 冬', sortOrder: 1021, category: '事件', title: '紅蓮の夜事件', summary: '王都西塔が炎上。副団長ヴァイスが離反し「黒曜の翼」を結成する。', charIds: ['c3'], orgIds: ['o1'], placeName: '王都ルミナス' },
+        { id: 'tl2', year: '星暦1024年 春', sortOrder: 1024, category: 'キャラ動向', title: 'アルトの王都招集', summary: '星屑の紋章が発現したアルトがリリアの飛空艇で王都へ向かう。', charIds: ['c1', 'c4'], orgIds: ['o2'], placeName: '始まりの村・エルム' }
       ]
     };
   }
@@ -704,6 +841,8 @@
     s.plot = { mode: 'novel', activeOverallIdx: 0, overalls: [{ id: 'ov1', title: 'メインプロット', ki: '', sho: '', ten: '', ketsu: '' }], parts: [{ id: 'pt1', title: '第1部', chapters: [{ id: 'ch1', title: '第1章', episodes: [] }] }], foreshadowings: [] };
     s.userDict = [];
     s.glossary = [];
+    s.magicSystem = { vp: { x: 30, y: 30, scale: 1 }, nodes: [], links: [] };
+    s.timelineEvents = [];
     return s;
   }
 
@@ -1013,7 +1152,9 @@
       emerald: 'bg-emerald-50 text-emerald-600 border-emerald-100',
       teal: 'bg-teal-50 text-teal-600 border-teal-100',
       violet: 'bg-violet-50 text-violet-600 border-violet-100',
-      orange: 'bg-orange-50 text-orange-600 border-orange-100'
+      orange: 'bg-orange-50 text-orange-600 border-orange-100',
+      purple: 'bg-purple-50 text-purple-600 border-purple-100',
+      cyan: 'bg-cyan-50 text-cyan-600 border-cyan-100'
     };
     grid.innerHTML = TOOLS.map(t => `
       <button data-open-tool="${t.id}" class="text-left bg-white p-5 rounded-2xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition group flex flex-col justify-between">
@@ -1117,6 +1258,8 @@
     else if (state.activeTool === 'map') renderMapTool(main, p);
     else if (state.activeTool === 'plot') renderPlotTool(main, p);
     else if (state.activeTool === 'vocab') renderVocabTool(main, p);
+    else if (state.activeTool === 'magic') renderMagicTool(main, p);
+    else if (state.activeTool === 'timeline') renderTimelineTool(main, p);
 
     if (window.lucide) lucide.createIcons();
   }
@@ -1140,6 +1283,19 @@
     fantasy: { label: 'ファンタジー・ゲーム用（能力値・スキル詳細）', fields: ['能力値・属性', 'スキル詳細'] },
     mystery: { label: '現代ミステリー用（アリバイ・動機/秘密）', fields: ['アリバイ', '動機・秘密'] }
   };
+  const CHAR_DESIGNS = {
+    normal:    { label: 'ノーマル（従来通り）', cls: 'prof-design-normal', bg: '#0f172a', card: '#1e293b', text: '#ffffff', sub: '#94a3b8', accent: null, font: "'Noto Sans JP', sans-serif", pattern: 'none' },
+    notepad:   { label: 'メモ帳風', cls: 'prof-design-notepad', bg: '#fef3c7', card: '#fffdf5', text: '#451a03', sub: '#92400e', accent: '#d97706', font: "'JetBrains Mono', 'Yomogi', monospace", pattern: 'ruled' },
+    sns:       { label: 'SNS風', cls: 'prof-design-sns', bg: '#e0f2fe', card: '#ffffff', text: '#0f172a', sub: '#0369a1', accent: '#0ea5e9', font: "'Inter', 'Noto Sans JP', sans-serif", pattern: 'sns' },
+    tcg:       { label: 'トレーディングカード風', cls: 'prof-design-tcg', bg: '#78350f', card: '#fffbeb', text: '#451a03', sub: '#92400e', accent: '#d97706', font: "'Cinzel', 'Shippori Mincho', serif", pattern: 'foil' },
+    fancy:     { label: 'ファンシー', cls: 'prof-design-fancy', bg: '#fce7f3', card: '#fff5f9', text: '#831843', sub: '#be185d', accent: '#ec4899', font: "'Zen Maru Gothic', 'Yomogi', sans-serif", pattern: 'dots' },
+    school:    { label: '学園風', cls: 'prof-design-school', bg: '#dbeafe', card: '#ffffff', text: '#1e3a8a', sub: '#2563eb', accent: '#1d4ed8', font: "'Zen Maru Gothic', 'Noto Sans JP', sans-serif", pattern: 'grid' },
+    mystery:   { label: 'ミステリー風', cls: 'prof-design-mystery', bg: '#292524', card: '#f5f0e6', text: '#1c1917', sub: '#7f1d1d', accent: '#991b1b', font: "'Shippori Mincho', serif", pattern: 'vignette' },
+    horror:    { label: 'ホラー風', cls: 'prof-design-horror', bg: '#09090b', card: '#18181b', text: '#fecaca', sub: '#f87171', accent: '#991b1b', font: "'Shippori Mincho', serif", pattern: 'horror' },
+    battle:    { label: 'バトル漫画風', cls: 'prof-design-battle', bg: '#0f172a', card: '#ffffff', text: '#0f172a', sub: '#dc2626', accent: '#ef4444', font: "'Reggae One', 'Noto Sans JP', sans-serif", pattern: 'halftone' },
+    fantasy:   { label: 'ファンタジー風', cls: 'prof-design-fantasy', bg: '#422006', card: '#fefce8', text: '#422006', sub: '#a16207', accent: '#ca8a04', font: "'Cinzel', 'Shippori Mincho', serif", pattern: 'diamond' },
+    sf:        { label: 'SF風', cls: 'prof-design-sf', bg: '#020617', card: '#0f172a', text: '#e0f2fe', sub: '#22d3ee', accent: '#06b6d4', font: "'Orbitron', 'DotGothic16', monospace", pattern: 'cyber' }
+  };
 
   function renderCharAvatar(ch, sizeClass = 'w-12 h-12 text-lg') {
     if (ch.avatarUrl) return `<img src="${ch.avatarUrl}" alt="${esc(ch.name)}" class="${sizeClass} rounded-full object-cover border-2 border-white shadow-xs shrink-0" />`;
@@ -1154,8 +1310,8 @@
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
-            <h2 class="text-xl font-bold text-slate-900">① キャラ履歴書メーカー</h2>
-            <p class="text-xs text-slate-500">フォーム追加・削除、スリーサイズ・外見的特徴、共通特技/能力/装備、人間関係枠の追加に対応</p>
+            <h2 class="text-xl font-bold text-slate-900">① キャラプロフィールメーカー</h2>
+            <p class="text-xs text-slate-500">11種のデザイン切替、フォーム管理、スリーサイズ・外見・共通能力・人間関係、透かし入りPNG出力に対応</p>
           </div>
           <button id="add-char-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
             <i data-lucide="user-plus" class="w-4 h-4"></i> 新規キャラ追加
@@ -1209,11 +1365,12 @@
     const formIdx = Math.min(ch.activeFormIdx || 0, ch.forms.length - 1);
     const f = ch.forms[formIdx];
     const tpl = CHAR_TEMPLATES[ch.template] || CHAR_TEMPLATES.novel;
+    const dsg = CHAR_DESIGNS[ch.design || 'normal'] || CHAR_DESIGNS.normal;
     const rels = f.relationships || [];
     const otherChars = p.characters.filter(x => x.id !== ch.id);
 
     return `
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+      <div id="char-profile-card" class="${dsg.cls} rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div class="flex items-center gap-4">
             ${renderCharAvatar(ch, 'w-16 h-16 text-2xl')}
@@ -1254,8 +1411,12 @@
             `).join('')}
             <button id="ch-add-form" class="px-2.5 py-1 rounded-lg text-xs font-bold text-indigo-600 hover:bg-indigo-50">+ フォーム追加</button>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-slate-600">テンプレート:</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-600">デザイン:</span>
+            <select id="ch-design-select" class="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700">
+              ${Object.entries(CHAR_DESIGNS).map(([k, v]) => `<option value="${k}" ${(ch.design || 'normal') === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}
+            </select>
+            <span class="text-xs font-bold text-slate-600 ml-1">テンプレ:</span>
             <select id="ch-template-select" class="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700">
               ${Object.entries(CHAR_TEMPLATES).map(([k, v]) => `<option value="${k}" ${ch.template === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}
             </select>
@@ -1396,6 +1557,7 @@
       r.readAsDataURL(file);
     });
     document.getElementById('ch-template-select').addEventListener('change', (e) => { ch.template = e.target.value; saveState(); renderWorkspace(); });
+    document.getElementById('ch-design-select').addEventListener('change', (e) => { ch.design = e.target.value; saveState(); renderWorkspace(); });
 
     main.querySelectorAll('[data-form-idx]').forEach(btn => {
       btn.addEventListener('click', () => { ch.activeFormIdx = Number(btn.getAttribute('data-form-idx')); saveState(); renderWorkspace(); });
@@ -1485,30 +1647,116 @@
   }
 
   function generateCharCardPng(ch, f) {
+    const dsg = CHAR_DESIGNS[ch.design || 'normal'] || CHAR_DESIGNS.normal;
+    const accent = dsg.accent || ch.color || '#4f46e5';
+    const fnt = dsg.font || "'Noto Sans JP', sans-serif";
     const canvas = document.createElement('canvas'); canvas.width = 960; canvas.height = 540;
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 960, 540);
-    ctx.fillStyle = ch.color || '#4f46e5'; ctx.fillRect(0, 0, 18, 540);
-    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(42, 36, 876, 468, 24); ctx.fill();
-    ctx.fillStyle = ch.color || '#4f46e5'; ctx.beginPath(); ctx.arc(145, 140, 62, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 48px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = dsg.bg; ctx.fillRect(0, 0, 960, 540);
+    ctx.fillStyle = accent; ctx.fillRect(0, 0, 18, 540);
+
+    // Comic offset shadow for battle
+    if (dsg.pattern === 'halftone') {
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(52, 46, 876, 468);
+    }
+
+    ctx.save();
+    ctx.beginPath();
+    const rad = (dsg.pattern === 'dots' || dsg.pattern === 'sns') ? 32 : (dsg.pattern === 'halftone' ? 4 : 24);
+    if (ctx.roundRect) ctx.roundRect(42, 36, 876, 468, rad); else ctx.rect(42, 36, 876, 468);
+    ctx.fillStyle = dsg.card;
+    if (dsg.pattern === 'cyber' || dsg.pattern === 'horror') {
+      ctx.shadowColor = accent; ctx.shadowBlur = 24;
+    }
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.clip();
+
+    // Design-specific background patterns & effects
+    if (dsg.pattern === 'ruled') {
+      ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.lineWidth = 1;
+      for (let ry = 72; ry < 500; ry += 28) { ctx.beginPath(); ctx.moveTo(42, ry); ctx.lineTo(918, ry); ctx.stroke(); }
+      ctx.strokeStyle = 'rgba(244,63,94,0.35)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(76, 36); ctx.lineTo(76, 504); ctx.stroke();
+    } else if (dsg.pattern === 'dots' || dsg.pattern === 'halftone') {
+      ctx.fillStyle = dsg.pattern === 'dots' ? 'rgba(236,72,153,0.16)' : 'rgba(15,23,42,0.12)';
+      const step = dsg.pattern === 'dots' ? 24 : 16;
+      for (let gx = 54; gx < 910; gx += step) for (let gy = 48; gy < 496; gy += step) {
+        ctx.beginPath(); ctx.arc(gx, gy, 2, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (dsg.pattern === 'grid' || dsg.pattern === 'cyber') {
+      ctx.strokeStyle = dsg.pattern === 'cyber' ? 'rgba(6,182,212,0.16)' : 'rgba(37,99,235,0.1)'; ctx.lineWidth = 1;
+      for (let gx = 42; gx < 918; gx += 28) { ctx.beginPath(); ctx.moveTo(gx, 36); ctx.lineTo(gx, 504); ctx.stroke(); }
+      for (let gy = 36; gy < 504; gy += 28) { ctx.beginPath(); ctx.moveTo(42, gy); ctx.lineTo(918, gy); ctx.stroke(); }
+      if (dsg.pattern === 'cyber') {
+        ctx.fillStyle = 'rgba(34,211,238,0.06)';
+        for (let sy = 36; sy < 504; sy += 4) ctx.fillRect(42, sy, 876, 1);
+      }
+    } else if (dsg.pattern === 'foil') {
+      ctx.fillStyle = 'rgba(245,158,11,0.12)';
+      for (let fx = -200; fx < 1100; fx += 36) {
+        ctx.beginPath(); ctx.moveTo(fx, 36); ctx.lineTo(fx + 16, 36); ctx.lineTo(fx + 220, 504); ctx.lineTo(fx + 204, 504); ctx.closePath(); ctx.fill();
+      }
+    } else if (dsg.pattern === 'diamond') {
+      ctx.strokeStyle = 'rgba(202,138,4,0.18)'; ctx.lineWidth = 1;
+      for (let dx = 42; dx < 918; dx += 36) for (let dy = 36; dy < 504; dy += 36) {
+        ctx.beginPath(); ctx.moveTo(dx + 18, dy); ctx.lineTo(dx + 36, dy + 18); ctx.lineTo(dx + 18, dy + 36); ctx.lineTo(dx, dy + 18); ctx.closePath(); ctx.stroke();
+      }
+    } else if (dsg.pattern === 'horror') {
+      const g = ctx.createRadialGradient(840, 90, 10, 840, 90, 240);
+      g.addColorStop(0, 'rgba(185,28,28,0.45)'); g.addColorStop(1, 'rgba(185,28,28,0)');
+      ctx.fillStyle = g; ctx.fillRect(42, 36, 876, 468);
+    } else if (dsg.pattern === 'vignette') {
+      const vg = ctx.createRadialGradient(480, 270, 180, 480, 270, 520);
+      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(68,64,60,0.2)');
+      ctx.fillStyle = vg; ctx.fillRect(42, 36, 876, 468);
+    } else if (dsg.pattern === 'sns') {
+      ctx.fillStyle = 'rgba(14,165,233,0.12)'; ctx.fillRect(42, 36, 876, 22);
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = (ch.design === 'tcg' || ch.design === 'battle' || ch.design === 'fantasy') ? 4 : 2;
+    if (dsg.pattern === 'dots') ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(42, 36, 876, 468, rad); else ctx.rect(42, 36, 876, 468);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(145, 140, 62, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = `bold 46px ${fnt}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText((ch.name || '?').slice(0, 1), 145, 142);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px sans-serif';
+
+    ctx.textAlign = 'left'; ctx.fillStyle = dsg.text; ctx.font = `bold 30px ${fnt}`;
     ctx.fillText(ch.name || '', 235, 108);
-    ctx.fillStyle = '#94a3b8'; ctx.font = '17px sans-serif';
-    ctx.fillText(`${f.formName} | ${f.age} | ${f.gender} | 身長:${f.height || '-'} / 体重:${f.weight || '-'}`, 235, 146);
-    ctx.fillText(`一人称:${f.pronoun || '-'}  口調:${f.tone || '-'}`, 235, 178);
-    ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(80, 224); ctx.lineTo(880, 224); ctx.stroke();
-    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 17px sans-serif';
-    ctx.fillText(`外見：${f.appearance || '—'}`, 80, 260);
+    ctx.fillStyle = dsg.sub; ctx.font = `15px ${fnt}`;
+    ctx.fillText(`${f.formName || ''} | ${f.age || ''} | ${f.gender || ''} | 身長:${f.height || '-'} / 体重:${f.weight || '-'}`, 235, 146);
+    ctx.fillText(`一人称:${f.pronoun || '-'}  口調:${f.tone || '-'}  デザイン:${dsg.label}`, 235, 178);
+
+    ctx.strokeStyle = accent; ctx.globalAlpha = 0.35; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(80, 224); ctx.lineTo(880, 224); ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = dsg.text; ctx.font = `bold 15px ${fnt}`;
+    ctx.fillText(`外見：${(f.appearance || '—').slice(0, 44)}`, 80, 260);
     ctx.fillText(`特技：${f.skill || '—'} / 能力：${f.ability || '—'} / 装備：${f.equipment || '—'}`, 80, 292);
-    ctx.fillStyle = '#e2e8f0'; ctx.font = '16px sans-serif';
+    ctx.font = `14px ${fnt}`;
     const story = (f.story || '').replace(/\n/g, ' ');
-    let y = 338;
-    for (let i = 0; i < story.length && y < 460; i += 40) { ctx.fillText(story.slice(i, i + 40), 80, y); y += 26; }
-    ctx.fillStyle = '#64748b'; ctx.font = '14px sans-serif'; ctx.fillText('Generated by SSM ―ススム（創作支援メーカー）', 80, 478);
-    const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = `${ch.name}_紹介カード.png`; a.click();
-    showToast('SNS用キャラ紹介画像(PNG)を出力しました');
+    let y = 336;
+    for (let i = 0; i < story.length && y < 445; i += 44) { ctx.fillText(story.slice(i, i + 44), 80, y); y += 26; }
+
+    // Watermark in empty space: ＃SSM創作支援メーカー
+    ctx.save();
+    ctx.globalAlpha = 0.25;
+    ctx.fillStyle = dsg.text;
+    ctx.font = `bold 19px ${fnt}`;
+    ctx.textAlign = 'right';
+    ctx.fillText('＃SSM創作支援メーカー', 892, 478);
+    ctx.restore();
+
+    const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = `${ch.name}_プロフィール.png`; a.click();
+    showToast('キャラプロフィール画像(PNG)を出力しました');
   }
 
   // =====================================================================
@@ -1832,7 +2080,10 @@
               <div class="flex flex-wrap gap-1">${THEME_COLORS.map(c => `<button data-lgcol="${c}" class="w-5 h-5 rounded-full" style="background:${c}"></button>`).join('')}</div>
             </div>
             <div><label class="text-[10px] opacity-70">メモ</label><textarea id="lgn-memo" rows="3" class="${inCls}">${esc(n.memo || '')}</textarea></div>
-            <button id="lgn-del" class="w-full py-2 rounded-lg bg-rose-600/20 text-rose-500 text-xs font-bold">削除</button>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="lgn-dup" class="py-2 rounded-lg bg-indigo-600/15 text-indigo-600 text-xs font-bold">複製</button>
+              <button id="lgn-del" class="py-2 rounded-lg bg-rose-600/20 text-rose-500 text-xs font-bold">削除</button>
+            </div>
           </div>
         `;
         document.getElementById('lgn-name').oninput = (e) => { n.name = e.target.value; saveState(); renderLgNodes(); };
@@ -1843,6 +2094,10 @@
         document.getElementById('lgn-img').onchange = (e) => {
           const f = e.target.files[0]; if (!f) return;
           const r = new FileReader(); r.onload = () => { n.imageUrl = r.result; saveState(); renderLgAll(); }; r.readAsDataURL(f);
+        };
+        document.getElementById('lgn-dup').onclick = () => {
+          const copy = { ...JSON.parse(JSON.stringify(n)), id: 'rn_' + Date.now(), name: `${n.name}（複製）`, x: n.x + 28, y: n.y + 28 };
+          rState.nodes.push(copy); ui.selectedType = 'node'; ui.selectedId = copy.id; saveState(); renderLgAll(); showToast('ノードを複製しました');
         };
         document.getElementById('lgn-del').onclick = () => {
           rState.nodes = rState.nodes.filter(x => x.id !== n.id);
@@ -1869,6 +2124,7 @@
               <button data-lgesty="dashed" class="py-1 rounded text-[11px] ${e.style === 'dashed' ? 'bg-indigo-600 text-white' : 'bg-slate-500/20'}">破線</button>
             </div>
             <div><label class="text-[10px] opacity-70">メモ</label><textarea id="lge-memo" rows="3" placeholder="関係性の補足や経緯..." class="${inCls}">${esc(e.memo || '')}</textarea></div>
+            <button id="lge-to-deep" class="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">詳細相関図メーカーで詳しく書く →</button>
             <button id="lge-del" class="w-full py-2 rounded-lg bg-rose-600/20 text-rose-500 text-xs font-bold">削除</button>
           </div>
         `;
@@ -1877,6 +2133,27 @@
         panel.querySelectorAll('[data-lgecol]').forEach(b => b.onclick = () => { e.color = b.getAttribute('data-lgecol'); saveState(); renderLgAll(); });
         panel.querySelectorAll('[data-lgedir]').forEach(b => b.onclick = () => { e.direction = b.getAttribute('data-lgedir'); saveState(); renderLgAll(); });
         panel.querySelectorAll('[data-lgesty]').forEach(b => b.onclick = () => { e.style = b.getAttribute('data-lgesty'); saveState(); renderLgAll(); });
+        document.getElementById('lge-to-deep').onclick = () => {
+          const sn = rState.nodes.find(x => x.id === e.source), tn = rState.nodes.find(x => x.id === e.target);
+          const sName = sn?.name || '人物A', tName = tn?.name || '人物B';
+          const cids = [sn?.charId, tn?.charId].filter(Boolean);
+          let found = p.deepRelations.find(dr => {
+            if (cids.length === 2 && (dr.charIds || []).includes(cids[0]) && (dr.charIds || []).includes(cids[1])) return true;
+            return dr.title === `${sName} × ${tName}` || dr.title === `${tName} × ${sName}`;
+          });
+          if (!found) {
+            found = {
+              id: 'dr_' + Date.now(), charIds: cids, title: `${sName} × ${tName}`,
+              mutualImpression: e.memo ? `【相関図メモ（${e.label || '関係'}）】${e.memo}` : '',
+              encounter: '', secret: '', callingChange: '', dialogueLog: '', timeline: [e.label || '出会い'], freeMemo: ''
+            };
+            p.deepRelations.push(found);
+          }
+          state.selectedDeepId = found.id;
+          saveState();
+          switchPage('workspace', 'deep');
+          showToast(`「${found.title}」の詳細相関図を開きました`);
+        };
         document.getElementById('lge-del').onclick = () => { rState.edges = rState.edges.filter(x => x.id !== e.id); ui.selectedType = null; ui.selectedId = null; saveState(); renderLgAll(); };
       } else if (ui.selectedType === 'group') {
         const g = rState.groups.find(x => x.id === ui.selectedId); if (!g) return;
@@ -1885,11 +2162,18 @@
             <div class="font-bold text-xs border-b pb-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}">グループ編集</div>
             <div><label class="text-[10px] opacity-70">グループ名</label><input id="lgg-name" value="${esc(g.title)}" class="${inCls}"/></div>
             <div class="flex flex-wrap gap-1">${THEME_COLORS.map(c => `<button data-lggcol="${c}" class="w-5 h-5 rounded-full" style="background:${c}"></button>`).join('')}</div>
-            <button id="lgg-del" class="w-full py-2 rounded-lg bg-rose-600/20 text-rose-500 text-xs font-bold">グループ削除</button>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="lgg-dup" class="py-2 rounded-lg bg-indigo-600/15 text-indigo-600 text-xs font-bold">複製</button>
+              <button id="lgg-del" class="py-2 rounded-lg bg-rose-600/20 text-rose-500 text-xs font-bold">グループ削除</button>
+            </div>
           </div>
         `;
         document.getElementById('lgg-name').oninput = (ev) => { g.title = ev.target.value; saveState(); renderLgGroups(); };
         panel.querySelectorAll('[data-lggcol]').forEach(b => b.onclick = () => { g.color = b.getAttribute('data-lggcol'); saveState(); renderLgGroups(); });
+        document.getElementById('lgg-dup').onclick = () => {
+          const copy = { ...JSON.parse(JSON.stringify(g)), id: 'grp_' + Date.now(), title: `${g.title}（複製）`, x: g.x + 28, y: g.y + 28 };
+          rState.groups.push(copy); ui.selectedType = 'group'; ui.selectedId = copy.id; saveState(); renderLgAll(); showToast('グループを複製しました');
+        };
         document.getElementById('lgg-del').onclick = () => { rState.groups = rState.groups.filter(x => x.id !== g.id); ui.selectedType = null; ui.selectedId = null; saveState(); renderLgAll(); };
       }
     }
@@ -2134,6 +2418,8 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                   <input id="dr-title" type="text" value="${esc(dr.title)}" class="font-bold text-lg text-slate-900 bg-transparent focus:outline-none flex-1 min-w-[200px]" />
                   <div class="flex items-center gap-2">
+                    <button id="dr-dup" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">複製</button>
+                    <button id="dr-export-png" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">PNG保存</button>
                     <button id="dr-add-char-btn" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">+ 履歴書キャラをペアに追加</button>
                     <button id="dr-del" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                   </div>
@@ -2259,6 +2545,46 @@
       document.getElementById('dr-add-tl').addEventListener('click', () => { dr.timeline.push('新たな展開'); saveState(); renderWorkspace(); });
       main.querySelectorAll('.dr-tl-input').forEach(el => el.addEventListener('input', () => { dr.timeline[Number(el.getAttribute('data-tl-idx'))] = el.value; saveState(); }));
       main.querySelectorAll('[data-tl-del]').forEach(btn => btn.addEventListener('click', () => { dr.timeline.splice(Number(btn.getAttribute('data-tl-del')), 1); saveState(); renderWorkspace(); }));
+      document.getElementById('dr-export-png').addEventListener('click', () => {
+        const cv = document.createElement('canvas'); cv.width = 1000; cv.height = 760;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = state.darkMode ? '#0f172a' : '#fffbeb'; ctx.fillRect(0, 0, 1000, 760);
+        ctx.fillStyle = state.darkMode ? '#1e293b' : '#ffffff';
+        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 3;
+        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(28, 28, 944, 704, 20); else ctx.rect(28, 28, 944, 704); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = state.darkMode ? '#f8fafc' : '#0f172a'; ctx.font = 'bold 26px sans-serif';
+        ctx.fillText(dr.title || '詳細関係図', 56, 76);
+        const charNames = (dr.charIds || []).map(cid => p.characters.find(x => x.id === cid)?.name).filter(Boolean).join(' / ');
+        ctx.fillStyle = '#b45309'; ctx.font = 'bold 14px sans-serif';
+        ctx.fillText(`関連キャラ：${charNames || '未指定'}`, 56, 108);
+        const rows = [
+          ['お互いの印象', dr.mutualImpression],
+          ['出会いのきっかけ', dr.encounter],
+          ['共有している秘密', dr.secret],
+          ['呼び方の変化', dr.callingChange],
+          ['重要な会話ログ', dr.dialogueLog],
+          ['タイムライン', (dr.timeline || []).map((t, i) => `${i + 1}. ${t}`).join('  /  ')],
+          ['自由メモ', dr.freeMemo]
+        ];
+        let y = 152;
+        rows.forEach(([lbl, val]) => {
+          ctx.fillStyle = '#d97706'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(`■ ${lbl}`, 56, y);
+          y += 22;
+          ctx.fillStyle = state.darkMode ? '#e2e8f0' : '#334155'; ctx.font = '14px sans-serif';
+          const txt = (val || '—').replace(/\n/g, ' ');
+          for (let i = 0; i < Math.min(txt.length, 108); i += 54) { ctx.fillText(txt.slice(i, i + 54), 68, y); y += 20; }
+          y += 14;
+        });
+        ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = state.darkMode ? '#cbd5e1' : '#78350f';
+        ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText('＃SSM創作支援メーカー', 944, 712); ctx.restore();
+        const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `${dr.title || '詳細関係図'}.png`; a.click();
+        showToast('詳細関係図PNGを保存しました');
+      });
+      document.getElementById('dr-dup').addEventListener('click', () => {
+        const copy = { ...JSON.parse(JSON.stringify(dr)), id: 'dr_' + Date.now(), title: `${dr.title || 'ペア'}（複製）` };
+        p.deepRelations.push(copy); state.selectedDeepId = copy.id; saveState(); renderWorkspace(); showToast('ペアを複製しました');
+      });
       document.getElementById('dr-del').addEventListener('click', () => {
         p.deepRelations = p.deepRelations.filter(x => x.id !== dr.id); state.selectedDeepId = p.deepRelations[0]?.id || null; saveState(); renderWorkspace();
       });
@@ -2364,6 +2690,7 @@
                 <button id="org-align-v" class="py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold ${p.org.layoutDir === 'vertical' ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'text-slate-600'}">縦ツリー整列</button>
                 <button id="org-align-h" class="py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold ${p.org.layoutDir === 'horizontal' ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'text-slate-600'}">横ツリー整列</button>
               </div>
+              <button id="org-png-btn" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">組織図PNG保存</button>
               <div class="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-100 leading-relaxed">
                 カードの右端にある青い丸を別のカードへドラッグすると、矢印を伸ばして繋げることができます。
               </div>
@@ -2477,6 +2804,7 @@
                           ? `<button data-go-char="${r.promotedCharId}" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">昇格済 →</button>`
                           : `<button data-promote="${r.id}" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">履歴書へ昇格</button>`
                         }
+                        <button data-dup-ros="${r.id}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">複製</button>
                         <button data-del-ros="${r.id}" class="p-1 text-slate-400 hover:text-rose-600">×</button>
                       </td>
                     </tr>
@@ -2534,11 +2862,17 @@
         orgEdgesG.innerHTML = '';
         orgLinkLabels.innerHTML = '';
 
-        // 1. Hierarchy parentId lines with arrows
+        // 1. Hierarchy parentId lines (customizable color/style/route/arrow/label)
+        const svgDefs = document.querySelector('#org-edges-svg defs');
         p.org.nodes.forEach(node => {
           if (!node.parentId) return;
           const par = p.org.nodes.find(x => x.id === node.parentId);
           if (!par) return;
+          const plk = node.parentLink || {};
+          const col = plk.color || '#64748b';
+          const sty = plk.style || 'solid';
+          const route = plk.route || 'ortho';
+          const arrow = plk.arrow || 'end';
           const parEl = document.getElementById(`org-card-${par.id}`);
           const chEl = document.getElementById(`org-card-${node.id}`);
           const pw = parEl ? parEl.offsetWidth : CARD_W;
@@ -2548,25 +2882,66 @@
 
           const pcx = par.x + pw / 2, pcy = par.y + ph / 2;
           const ccx = node.x + cw / 2, ccy = node.y + ch / 2;
-          let d = '';
-          if (Math.abs(ccx - pcx) > Math.abs(ccy - pcy) && p.org.layoutDir === 'horizontal') {
+          let d = '', lx = (pcx + ccx) / 2, ly = (pcy + ccy) / 2;
+          if (route === 'straight') {
+            const p1 = getBoxEdgePt(pcx, pcy, pw + 2, ph + 2, ccx, ccy);
+            const p2 = getBoxEdgePt(ccx, ccy, cw + 8, ch + 8, pcx, pcy);
+            d = `M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`;
+            lx = (p1.x + p2.x) / 2; ly = (p1.y + p2.y) / 2;
+          } else if (route === 'curve') {
+            const p1 = getBoxEdgePt(pcx, pcy, pw + 2, ph + 2, ccx, ccy);
+            const p2 = getBoxEdgePt(ccx, ccy, cw + 8, ch + 8, pcx, pcy);
+            const cx = (p1.x + p2.x) / 2, cy = (p1.y + p2.y) / 2 - 48;
+            d = `M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}`;
+            lx = 0.25 * p1.x + 0.5 * cx + 0.25 * p2.x; ly = 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y;
+          } else if (Math.abs(ccx - pcx) > Math.abs(ccy - pcy) && p.org.layoutDir === 'horizontal') {
             const x1 = ccx >= pcx ? par.x + pw : par.x;
             const x2 = ccx >= pcx ? node.x - 4 : node.x + cw + 4;
             const mx = (x1 + x2) / 2;
             d = `M ${x1} ${pcy} L ${mx} ${pcy} L ${mx} ${ccy} L ${x2} ${ccy}`;
+            lx = mx; ly = (pcy + ccy) / 2;
           } else {
             const y1 = ccy >= pcy ? par.y + ph : par.y;
             const y2 = ccy >= pcy ? node.y - 4 : node.y + ch + 4;
             const my = (y1 + y2) / 2;
             d = `M ${pcx} ${y1} L ${pcx} ${my} L ${ccx} ${my} L ${ccx} ${y2}`;
+            lx = (pcx + ccx) / 2; ly = my;
           }
+
+          const mkEndId = `org-pe-${node.id}`, mkStId = `org-ps-${node.id}`;
+          if (svgDefs && !document.getElementById(mkEndId)) {
+            svgDefs.insertAdjacentHTML('beforeend',
+              `<marker id="${mkEndId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="${col}"/></marker>` +
+              `<marker id="${mkStId}" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 1.5L1 5L10 8.5z" fill="${col}"/></marker>`
+            );
+          } else if (document.getElementById(mkEndId)) {
+            document.querySelector(`#${mkEndId} path`)?.setAttribute('fill', col);
+            document.querySelector(`#${mkStId} path`)?.setAttribute('fill', col);
+          }
+
           const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          path.setAttribute('d', d);
-          path.setAttribute('fill', 'none');
-          path.setAttribute('stroke', '#64748b');
-          path.setAttribute('stroke-width', '2');
-          path.setAttribute('marker-end', 'url(#org-arrow-par)');
+          path.setAttribute('d', d); path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', col); path.setAttribute('stroke-width', '2.2');
+          if (sty === 'dashed') path.setAttribute('stroke-dasharray', '6,5');
+          else if (sty === 'dotted') path.setAttribute('stroke-dasharray', '2,4');
+          if (arrow === 'end' || arrow === 'both') path.setAttribute('marker-end', `url(#${mkEndId})`);
+          if (arrow === 'both') path.setAttribute('marker-start', `url(#${mkStId})`);
           orgEdgesG.appendChild(path);
+
+          const hit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          hit.setAttribute('d', d); hit.setAttribute('fill', 'none'); hit.setAttribute('stroke', 'transparent'); hit.setAttribute('stroke-width', '18');
+          hit.style.cursor = 'pointer';
+          hit.addEventListener('pointerdown', (e) => { e.stopPropagation(); openOrgParentLinkModal(node); });
+          orgEdgesG.appendChild(hit);
+
+          if (plk.label) {
+            const lbl = document.createElement('button');
+            lbl.style.cssText = `left:${lx}px;top:${ly}px;border-color:${col};color:${col};`;
+            lbl.className = 'absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto px-2 py-0.5 rounded-full bg-white border text-[10px] font-bold shadow-xs whitespace-nowrap';
+            lbl.textContent = plk.label;
+            lbl.addEventListener('pointerdown', (e) => { e.stopPropagation(); openOrgParentLinkModal(node); });
+            orgLinkLabels.appendChild(lbl);
+          }
         });
 
         // 2. Custom drawn arrows (p.org.links)
@@ -2611,6 +2986,59 @@
         });
       }
 
+      function openOrgParentLinkModal(node) {
+        const plk = node.parentLink || {};
+        const others = p.org.nodes.filter(x => x.id !== node.id);
+        openModal(`上下関係の線を編集（${node.title}）`, `
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">親組織（接続先）</label>
+              <select id="opl-par" class="w-full border rounded-xl p-2">
+                <option value="">（親なし・独立）</option>
+                ${others.map(o => `<option value="${o.id}" ${node.parentId === o.id ? 'selected' : ''}>${esc(o.title)}</option>`).join('')}
+              </select>
+            </div>
+            <input id="opl-lbl" value="${esc(plk.label || '')}" placeholder="線のラベル（任意：直轄・指揮など）" class="w-full border rounded-xl p-2" />
+            <div class="grid grid-cols-3 gap-2">
+              <select id="opl-sty" class="border rounded-xl p-2 text-xs">
+                <option value="solid" ${(plk.style || 'solid') === 'solid' ? 'selected' : ''}>実線</option>
+                <option value="dashed" ${plk.style === 'dashed' ? 'selected' : ''}>破線</option>
+                <option value="dotted" ${plk.style === 'dotted' ? 'selected' : ''}>点線</option>
+              </select>
+              <select id="opl-route" class="border rounded-xl p-2 text-xs">
+                <option value="ortho" ${(plk.route || 'ortho') === 'ortho' ? 'selected' : ''}>折れ線</option>
+                <option value="straight" ${plk.route === 'straight' ? 'selected' : ''}>直線</option>
+                <option value="curve" ${plk.route === 'curve' ? 'selected' : ''}>曲線</option>
+              </select>
+              <select id="opl-arr" class="border rounded-xl p-2 text-xs">
+                <option value="end" ${(plk.arrow || 'end') === 'end' ? 'selected' : ''}>矢印 →</option>
+                <option value="both" ${plk.arrow === 'both' ? 'selected' : ''}>双方向 ↔</option>
+                <option value="none" ${plk.arrow === 'none' ? 'selected' : ''}>矢印なし</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2"><span class="text-xs font-bold text-slate-500">線の色</span><input id="opl-col" type="color" value="${esc(plk.color || '#64748b')}" class="w-12 h-8 rounded border" /></div>
+            <div class="flex gap-2">
+              <button id="opl-save" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">保存</button>
+              <button id="opl-del" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">上下関係を解除</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('opl-save').onclick = () => {
+          node.parentId = document.getElementById('opl-par').value || null;
+          node.parentLink = {
+            label: document.getElementById('opl-lbl').value,
+            style: document.getElementById('opl-sty').value,
+            route: document.getElementById('opl-route').value,
+            arrow: document.getElementById('opl-arr').value,
+            color: document.getElementById('opl-col').value
+          };
+          saveState(); closeModal(); renderOrgEdges();
+        };
+        document.getElementById('opl-del').onclick = () => {
+          node.parentId = null; saveState(); closeModal(); renderOrgEdges(); showToast('上下関係を解除しました');
+        };
+      }
+
       function openOrgLinkModal(lk) {
         openModal('矢印を編集', `
           <div class="space-y-3 text-sm">
@@ -2636,8 +3064,9 @@
               <div class="px-3 py-2 flex items-center justify-between text-white text-xs font-bold rounded-t-[13px]" style="background:${esc(node.color || '#10b981')}">
                 <span class="truncate mr-1">${esc(node.kind || '組織')}・${esc(node.rank || '')}</span>
                 <div class="flex items-center gap-1 shrink-0">
-                  <button data-add-sub="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]" title="下部に組織を追加">＋下部組織</button>
+                  <button data-add-sub="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]" title="下部に組織を追加">＋下部</button>
                   <button data-add-side="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]" title="横に組織を追加">＋横</button>
+                  <button data-dup-org="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]" title="組織・個人を複製">複製</button>
                   <button data-edit-org="${node.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]">編集</button>
                 </div>
               </div>
@@ -2684,6 +3113,13 @@
           e.stopPropagation();
           const ref = p.org.nodes.find(x => x.id === b.getAttribute('data-add-side'));
           if (ref) openOrgModal(ref.parentId || null, null, { x: ref.x + CARD_W + 42, y: ref.y });
+        });
+        orgNodesLayer.querySelectorAll('[data-dup-org]').forEach(b => b.onclick = (e) => {
+          e.stopPropagation();
+          const srcN = p.org.nodes.find(x => x.id === b.getAttribute('data-dup-org'));
+          if (!srcN) return;
+          const copy = { ...JSON.parse(JSON.stringify(srcN)), id: 'o_' + Date.now(), title: `${srcN.title}（複製）`, x: srcN.x + 32, y: srcN.y + 32 };
+          p.org.nodes.push(copy); saveState(); renderOrgNodes(); showToast('組織・個人を複製しました');
         });
         orgNodesLayer.querySelectorAll('[data-edit-org]').forEach(b => b.onclick = (e) => { e.stopPropagation(); openOrgModal(null, p.org.nodes.find(x => x.id === b.getAttribute('data-edit-org'))); });
         orgNodesLayer.querySelectorAll('[data-rm-om]').forEach(b => b.onclick = (e) => {
@@ -2853,6 +3289,53 @@
       document.getElementById('org-add-root').onclick = () => openOrgModal(null);
       document.getElementById('org-align-v').onclick = () => { layoutOrgTree('vertical'); saveState(); renderWorkspace(); };
       document.getElementById('org-align-h').onclick = () => { layoutOrgTree('horizontal'); saveState(); renderWorkspace(); };
+      document.getElementById('org-png-btn').onclick = () => {
+        if (!p.org.nodes.length) { showToast('組織ノードがありません', 'info'); return; }
+        const minX = Math.min(...p.org.nodes.map(n => n.x)) - 40;
+        const minY = Math.min(...p.org.nodes.map(n => n.y)) - 40;
+        const maxX = Math.max(...p.org.nodes.map(n => n.x + CARD_W)) + 40;
+        const maxY = Math.max(...p.org.nodes.map(n => n.y + CARD_H)) + 60;
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(800, maxX - minX);
+        cv.height = Math.max(500, maxY - minY);
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = state.darkMode ? '#0f172a' : '#f8fafc'; ctx.fillRect(0, 0, cv.width, cv.height);
+        const ox = -minX, oy = -minY;
+
+        // Parent lines
+        p.org.nodes.forEach(n => {
+          if (!n.parentId) return;
+          const par = p.org.nodes.find(x => x.id === n.parentId); if (!par) return;
+          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(par.x + ox + CARD_W / 2, par.y + oy + CARD_H); ctx.lineTo(n.x + ox + CARD_W / 2, n.y + oy); ctx.stroke();
+        });
+        // Custom links
+        (p.org.links || []).forEach(lk => {
+          const s = p.org.nodes.find(x => x.id === lk.fromId), t = p.org.nodes.find(x => x.id === lk.toId);
+          if (!s || !t) return;
+          ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(s.x + ox + CARD_W / 2, s.y + oy + CARD_H / 2); ctx.lineTo(t.x + ox + CARD_W / 2, t.y + oy + CARD_H / 2); ctx.stroke();
+          ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 12px sans-serif';
+          ctx.fillText(lk.label || '連携', (s.x + t.x) / 2 + ox + CARD_W / 2, (s.y + t.y) / 2 + oy + CARD_H / 2 - 6);
+        });
+        // Nodes
+        p.org.nodes.forEach(n => {
+          const x = n.x + ox, y = n.y + oy;
+          ctx.fillStyle = '#ffffff'; ctx.strokeStyle = n.color || '#10b981'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, CARD_W, CARD_H, 14); else ctx.rect(x, y, CARD_W, CARD_H); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = n.color || '#10b981'; ctx.fillRect(x, y, CARD_W, 30);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(`${n.kind || '組織'}・${n.rank || ''}`, x + 10, y + 19);
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.fillText((n.title || '').slice(0, 18), x + 12, y + 54);
+          ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText((n.purpose || '').slice(0, 24), x + 12, y + 76);
+          const mNames = (n.memberIds || []).map(cid => p.characters.find(c => c.id === cid)?.name).filter(Boolean).join(', ');
+          if (mNames) { ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`所属: ${mNames.slice(0, 24)}`, x + 12, y + 104); }
+        });
+        ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = state.darkMode ? '#cbd5e1' : '#334155';
+        ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText('＃SSM創作支援メーカー', cv.width - 20, cv.height - 16); ctx.restore();
+        const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `${p.name}_組織図.png`; a.click();
+        showToast('組織図PNGを保存しました');
+      };
 
       main.querySelectorAll('[data-drag-char]').forEach(el => el.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', el.getAttribute('data-drag-char'))));
 
@@ -2912,6 +3395,14 @@
         r.promotedCharId = cid; state.selectedCharId = cid; saveState(); showToast(`「${r.name}」を履歴書へ昇格しました`); switchPage('workspace', 'char');
       });
       main.querySelectorAll('[data-go-char]').forEach(b => b.onclick = () => { state.selectedCharId = b.getAttribute('data-go-char'); switchPage('workspace', 'char'); });
+      main.querySelectorAll('[data-dup-ros]').forEach(b => b.onclick = () => {
+        const idx = p.org.roster.findIndex(x => x.id === b.getAttribute('data-dup-ros'));
+        if (idx === -1) return;
+        const srcR = p.org.roster[idx];
+        const copy = { ...JSON.parse(JSON.stringify(srcR)), id: 'r_' + Date.now(), name: `${srcR.name || '構成員'}（複製）`, promotedCharId: null };
+        p.org.roster.splice(idx + 1, 0, copy);
+        saveState(); renderWorkspace(); showToast('構成員を複製しました');
+      });
       main.querySelectorAll('[data-del-ros]').forEach(b => b.onclick = () => {
         const rid = b.getAttribute('data-del-ros');
         p.org.roster = p.org.roster.filter(x => x.id !== rid);
@@ -2934,10 +3425,10 @@
     const isDark = state.darkMode === true;
 
     const MODES = {
-      sf: { label: '🚀 SF・宙域/銀河', bg: isDark ? '#050811' : '#f0f7ff', grid: isDark ? 'rgba(56,189,248,0.22)' : 'rgba(14,116,144,0.18)', unit: 'LY', types: { star_main: { label: '恒星', color: '#0284c7' }, planet: { label: '惑星', color: '#059669' }, station: { label: 'ステーション', color: '#7c3aed' }, gate: { label: 'ゲート', color: '#0891b2' }, nebula: { label: '星雲', color: '#9333ea' } } },
-      world: { label: '🌍 世界・大陸地図', bg: isDark ? '#191612' : '#faf6ee', grid: isDark ? 'rgba(217,185,132,0.2)' : 'rgba(146,112,62,0.22)', unit: 'km', types: { capital: { label: '王都・首都', color: '#d97706' }, city: { label: '都市', color: '#dc2626' }, port: { label: '港湾', color: '#0284c7' }, mountain: { label: '山脈', color: '#78716c' }, forest: { label: '大森林', color: '#059669' } } },
-      country: { label: '🏰 国・地方マップ', bg: isDark ? '#111916' : '#f2f9f5', grid: isDark ? 'rgba(110,231,183,0.18)' : 'rgba(16,185,129,0.20)', unit: 'km', types: { castle_town: { label: '城下町', color: '#d97706' }, village: { label: '村落', color: '#059669' }, checkpoint: { label: '関所', color: '#dc2626' }, mine: { label: '鉱山', color: '#64748b' } } },
-      city: { label: '🏙️ 街・施設マップ', bg: isDark ? '#0b1320' : '#f4f6fa', grid: isDark ? 'rgba(96,165,250,0.22)' : 'rgba(59,130,246,0.20)', unit: 'm', types: { plaza: { label: '広場', color: '#059669' }, facility: { label: '施設・学園', color: '#0284c7' }, commercial: { label: '商業区', color: '#d97706' }, hideout: { label: '拠点', color: '#e11d48' } } }
+      sf: { label: '🚀 SF・宙域/銀河', bg: isDark ? '#050811' : '#f0f7ff', grid: isDark ? 'rgba(56,189,248,0.22)' : 'rgba(14,116,144,0.18)', unit: 'LY', types: { star_main: { label: '恒星', color: '#0284c7' }, planet: { label: '惑星', color: '#059669' }, station: { label: 'ステーション', color: '#7c3aed' }, gate: { label: 'ゲート', color: '#0891b2' }, nebula: { label: '星雲', color: '#9333ea' }, custom: { label: '自由ノード', color: '#8b5cf6' } } },
+      world: { label: '🌍 世界・大陸地図', bg: isDark ? '#191612' : '#faf6ee', grid: isDark ? 'rgba(217,185,132,0.2)' : 'rgba(146,112,62,0.22)', unit: 'km', types: { capital: { label: '王都・首都', color: '#d97706' }, city: { label: '都市', color: '#dc2626' }, port: { label: '港湾', color: '#0284c7' }, mountain: { label: '山脈', color: '#78716c' }, forest: { label: '大森林', color: '#059669' }, desert: { label: '砂漠', color: '#eab308' }, volcano: { label: '火山', color: '#ef4444' }, snowfield: { label: '雪原', color: '#7dd3fc' }, sea: { label: '海', color: '#0284c7' }, lake: { label: '湖', color: '#38bdf8' }, custom: { label: '自由ノード', color: '#8b5cf6' } } },
+      country: { label: '🏰 国・地方マップ', bg: isDark ? '#111916' : '#f2f9f5', grid: isDark ? 'rgba(110,231,183,0.18)' : 'rgba(16,185,129,0.20)', unit: 'km', types: { castle_town: { label: '城下町', color: '#d97706' }, village: { label: '村落', color: '#059669' }, checkpoint: { label: '関所', color: '#dc2626' }, mine: { label: '鉱山', color: '#64748b' }, custom: { label: '自由ノード', color: '#8b5cf6' } } },
+      city: { label: '🏙️ 街・施設マップ', bg: isDark ? '#0b1320' : '#f4f6fa', grid: isDark ? 'rgba(96,165,250,0.22)' : 'rgba(59,130,246,0.20)', unit: 'm', types: { plaza: { label: '広場', color: '#059669' }, facility: { label: '施設・学園', color: '#0284c7' }, commercial: { label: '商業区', color: '#d97706' }, hideout: { label: '拠点', color: '#e11d48' }, custom: { label: '自由ノード', color: '#8b5cf6' } } }
     };
     const cfg = MODES[m.mapMode] || MODES.world;
     const hexR = 42, sqS = 72;
@@ -3182,7 +3673,7 @@
         }
         ctx.fillStyle = col; ctx.beginPath(); ctx.arc(o.x, o.y, 9, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = isDark ? '#0f172a' : '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
-        placeNonOverlappingLabel(placedLabels, o.x, o.y + 20, o.name, sel ? (isDark ? '#67e8f9' : '#4f46e5') : (isDark ? '#f1f5f9' : '#0f172a'));
+        placeNonOverlappingLabel(placedLabels, o.x, o.y + 20, o.customRole ? `${o.name} [${o.customRole}]` : o.name, sel ? (isDark ? '#67e8f9' : '#4f46e5') : (isDark ? '#f1f5f9' : '#0f172a'));
         ctx.restore();
       });
 
@@ -3342,27 +3833,39 @@
       if (wasHidden !== !show) setTimeout(resizeMp, 10);
     }
 
-    function renderInsp() {
+    function renderInsp(autoOpen = false) {
       const insp = document.getElementById('mp-insp');
       const inCls = `w-full border rounded-lg p-1.5 ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`;
+      if (autoOpen && mu.selType && mu.selId) syncInspVisibility(true);
       if (!mu.selType || !mu.selId) {
-        insp.innerHTML = '';
-        syncInspVisibility(false);
+        if (autoOpen) syncInspVisibility(false);
+        insp.innerHTML = `
+          <div class="flex items-center justify-between border-b pb-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}">
+            <span class="font-bold">詳細・編集</span>
+            <button id="mp-insp-close" class="px-1.5 py-0.5 rounded hover:bg-slate-500/20 text-xs">×</button>
+          </div>
+          <div class="opacity-65 text-center py-6 leading-relaxed">拠点・ルート・グループ・キャラ駒を選択すると編集や削除ができます。</div>
+        `;
+        document.getElementById('mp-insp-close').onclick = () => syncInspVisibility(false);
         return;
       }
-      syncInspVisibility(true);
       if (mu.selType === 'object') {
-        const o = m.objects.find(x => x.id === mu.selId); if (!o) { mu.selType = null; mu.selId = null; renderInsp(); return; }
+        const o = m.objects.find(x => x.id === mu.selId); if (!o) { mu.selType = null; mu.selId = null; renderInsp(true); return; }
         insp.innerHTML = `
           <div class="flex items-center justify-between border-b pb-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}"><span class="font-bold ${isDark ? 'text-cyan-300' : 'text-indigo-700'}">拠点編集</span><button id="mp-insp-close" class="px-1.5 py-0.5 rounded hover:bg-slate-500/20">×</button></div>
-          <input id="mi-name" value="${esc(o.name)}" class="${inCls}" />
+          <input id="mi-name" value="${esc(o.name)}" placeholder="名称" class="${inCls}" />
+          <input id="mi-role" value="${esc(o.customRole || '')}" placeholder="役割・種別（自由入力可）" class="${inCls}" />
           <input id="mi-fac" value="${esc(o.faction || '')}" placeholder="勢力" class="${inCls}" />
           <div class="flex items-center justify-between"><span>色</span><input id="mi-col" type="color" value="${esc(o.factionColor || '#0284c7')}" /></div>
           <textarea id="mi-notes" rows="3" placeholder="メモ" class="${inCls}">${esc(o.notes || '')}</textarea>
           ${m.gridType !== 'none' ? `<button id="mi-retile" class="w-full py-2 rounded-lg bg-amber-500/20 border border-amber-500/40 ${isDark ? 'text-amber-300' : 'text-amber-800'} font-bold">占有タイルを再設定</button>` : ''}
-          <button id="mi-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-600 font-bold">削除</button>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="mi-dup" class="py-2 rounded-lg bg-indigo-500/15 text-indigo-600 font-bold">複製</button>
+            <button id="mi-del" class="py-2 rounded-lg bg-rose-500/20 text-rose-600 font-bold">削除</button>
+          </div>
         `;
         document.getElementById('mi-name').oninput = e => { o.name = e.target.value; saveState(); drawMp(); };
+        document.getElementById('mi-role').oninput = e => { o.customRole = e.target.value; saveState(); drawMp(); };
         document.getElementById('mi-fac').oninput = e => { o.faction = e.target.value; saveState(); };
         document.getElementById('mi-col').oninput = e => { o.factionColor = e.target.value; saveState(); drawMp(); };
         document.getElementById('mi-notes').oninput = e => { o.notes = e.target.value; saveState(); };
@@ -3373,6 +3876,10 @@
             updateToolBtns(); renderSubPalette(); drawMp();
           };
         }
+        document.getElementById('mi-dup').onclick = () => {
+          const copy = { ...JSON.parse(JSON.stringify(o)), id: 'mo_' + Date.now(), name: `${o.name}（複製）`, x: o.x + 36, y: o.y + 36, tiles: null };
+          m.objects.push(copy); mu.selType = 'object'; mu.selId = copy.id; saveState(); renderInsp(true); drawMp(); showToast('ノードを複製しました');
+        };
         document.getElementById('mi-del').onclick = () => { m.objects = m.objects.filter(x => x.id !== o.id); m.routes = m.routes.filter(r => r.fromId !== o.id && r.toId !== o.id); mu.selType = null; mu.selId = null; saveState(); renderInsp(); drawMp(); };
       } else if (mu.selType === 'group') {
         const g = m.groups.find(x => x.id === mu.selId); if (!g) { mu.selType = null; mu.selId = null; renderInsp(); return; }
@@ -3381,7 +3888,10 @@
           <input id="mg-name" value="${esc(g.name)}" class="${inCls}" />
           <div class="flex items-center justify-between"><span>色</span><input id="mg-col" type="color" value="${esc(g.color || '#0284c7')}" /></div>
           <button id="mg-redef" class="w-full py-2 rounded-lg bg-indigo-500/15 border border-indigo-500/35 ${isDark ? 'text-cyan-300' : 'text-indigo-700'} font-bold">囲み対象・頂点を再設定</button>
-          <button id="mg-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-600 font-bold">削除</button>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="mg-dup" class="py-2 rounded-lg bg-indigo-500/15 text-indigo-600 font-bold">複製</button>
+            <button id="mg-del" class="py-2 rounded-lg bg-rose-500/20 text-rose-600 font-bold">削除</button>
+          </div>
         `;
         document.getElementById('mg-name').oninput = e => { g.name = e.target.value; saveState(); drawMp(); };
         document.getElementById('mg-col').oninput = e => { g.color = e.target.value; saveState(); drawMp(); };
@@ -3392,6 +3902,11 @@
           mu.draftGrpPts = g.points ? [...g.points] : [];
           updateToolBtns(); renderSubPalette(); drawMp();
         };
+        document.getElementById('mg-dup').onclick = () => {
+          const copy = JSON.parse(JSON.stringify(g)); copy.id = 'mg_' + Date.now(); copy.name = `${g.name}（複製）`;
+          if (copy.points) copy.points = copy.points.map(pt => ({ x: pt.x + 36, y: pt.y + 36 }));
+          m.groups.push(copy); mu.selType = 'group'; mu.selId = copy.id; saveState(); renderInsp(true); drawMp(); showToast('グループを複製しました');
+        };
         document.getElementById('mg-del').onclick = () => { m.groups = m.groups.filter(x => x.id !== g.id); mu.selType = null; mu.selId = null; saveState(); renderInsp(); drawMp(); };
       } else if (mu.selType === 'token') {
         const tk = m.charTokens.find(x => x.id === mu.selId); if (!tk) { mu.selType = null; mu.selId = null; renderInsp(); return; }
@@ -3399,9 +3914,16 @@
         insp.innerHTML = `
           <div class="flex items-center justify-between border-b pb-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}"><span class="font-bold ${isDark ? 'text-amber-300' : 'text-indigo-700'}">キャラ駒：${esc(ch?.name || '不明')}</span><button id="mp-insp-close" class="px-1.5 py-0.5 rounded hover:bg-slate-500/20">×</button></div>
           <textarea id="mt-note" rows="3" placeholder="この地点での行動メモ" class="${inCls}">${esc(tk.note || '')}</textarea>
-          <button id="mt-del" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-600 font-bold">この駒を削除</button>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="mt-dup" class="py-2 rounded-lg bg-indigo-500/15 text-indigo-600 font-bold">複製</button>
+            <button id="mt-del" class="py-2 rounded-lg bg-rose-500/20 text-rose-600 font-bold">削除</button>
+          </div>
         `;
         document.getElementById('mt-note').oninput = e => { tk.note = e.target.value; saveState(); };
+        document.getElementById('mt-dup').onclick = () => {
+          const copy = { ...JSON.parse(JSON.stringify(tk)), id: 'mt_' + Date.now(), x: tk.x + 28, y: tk.y + 28 };
+          m.charTokens.push(copy); mu.selType = 'token'; mu.selId = copy.id; saveState(); renderSubPalette(); renderInsp(true); drawMp(); showToast('駒を複製しました');
+        };
         document.getElementById('mt-del').onclick = () => { m.charTokens = m.charTokens.filter(x => x.id !== tk.id); mu.selType = null; mu.selId = null; saveState(); renderSubPalette(); renderInsp(); drawMp(); showToast('駒を削除しました'); };
       } else if (mu.selType === 'route') {
         const rt = m.routes.find(x => x.id === mu.selId); if (!rt) { mu.selType = null; mu.selId = null; renderInsp(); return; }
@@ -3418,7 +3940,7 @@
         document.getElementById('mr-del').onclick = () => { m.routes = m.routes.filter(x => x.id !== rt.id); mu.selType = null; mu.selId = null; saveState(); renderInsp(); drawMp(); };
       }
       if (document.getElementById('mp-insp-close')) {
-        document.getElementById('mp-insp-close').onclick = () => { state.mapInspOpen = false; renderWorkspace(); };
+        document.getElementById('mp-insp-close').onclick = () => syncInspVisibility(false);
       }
     }
 
@@ -3492,9 +4014,9 @@
       const wp = mpS2w(e.clientX, e.clientY);
       if (mu.tool === 'select') {
         const tk = hitTok(wp.x, wp.y);
-        if (tk) { mu.dragTokenId = tk.id; mu.dragOffset = { x: wp.x - tk.x, y: wp.y - tk.y }; mu.selType = 'token'; mu.selId = tk.id; renderInsp(); drawMp(); return; }
+        if (tk) { mu.dragTokenId = tk.id; mu.dragOffset = { x: wp.x - tk.x, y: wp.y - tk.y }; mu.selType = 'token'; mu.selId = tk.id; renderInsp(true); drawMp(); return; }
         const ob = hitObj(wp.x, wp.y);
-        if (ob) { mu.dragObjId = ob.id; mu.dragOffset = { x: wp.x - ob.x, y: wp.y - ob.y }; mu.selType = 'object'; mu.selId = ob.id; renderInsp(); drawMp(); return; }
+        if (ob) { mu.dragObjId = ob.id; mu.dragOffset = { x: wp.x - ob.x, y: wp.y - ob.y }; mu.selType = 'object'; mu.selId = ob.id; renderInsp(true); drawMp(); return; }
       }
       mu.dragCam = true;
     });
@@ -3574,18 +4096,18 @@
           const c = w2cell(wp.x, wp.y);
           const pt = (m.snapToGrid && m.gridType !== 'none') ? cell2w(c.col, c.row) : wp;
           const no = { id: 'mo_' + Date.now(), name: cfg.types[mu.spawnType].label, type: mu.spawnType, col: c.col, row: c.row, x: pt.x, y: pt.y, faction: '', factionColor: '', notes: '' };
-          m.objects.push(no); mu.selType = 'object'; mu.selId = no.id; saveState(); renderInsp(); drawMp();
+          m.objects.push(no); mu.selType = 'object'; mu.selId = no.id; saveState(); renderInsp(true); drawMp();
         }
       } else if (mu.tool === 'token') {
         if (p.characters.length === 0) { promptCreateCharIfEmpty('マップに配置できる履歴書キャラがまだいません。キャラ履歴書作成へ移りますか？'); return; }
         if (!mu.selCharId) { showToast('配置するキャラを選択してください', 'info'); return; }
         const nt = { id: 'ct_' + Date.now(), charId: mu.selCharId, x: wp.x, y: wp.y, note: '' };
-        m.charTokens.push(nt); mu.selType = 'token'; mu.selId = nt.id; saveState(); renderSubPalette(); renderInsp(); drawMp();
+        m.charTokens.push(nt); mu.selType = 'token'; mu.selId = nt.id; saveState(); renderSubPalette(); renderInsp(true); drawMp();
       } else if (mu.tool === 'route' && ob) {
         if (!mu.routeFromId) { mu.routeFromId = ob.id; renderSubPalette(); drawMp(); }
         else if (mu.routeFromId !== ob.id) {
           const nr = { id: 'mr_' + Date.now(), fromId: mu.routeFromId, toId: ob.id, name: '新ルート', distance: '10 ' + cfg.unit };
-          m.routes.push(nr); mu.routeFromId = null; mu.selType = 'route'; mu.selId = nr.id; saveState(); renderSubPalette(); renderInsp(); drawMp();
+          m.routes.push(nr); mu.routeFromId = null; mu.selType = 'route'; mu.selId = nr.id; saveState(); renderSubPalette(); renderInsp(true); drawMp();
         }
       } else if (mu.tool === 'group') {
         if (mu.groupMethod === 'nodes' && ob) {
@@ -3640,7 +4162,7 @@
     document.getElementById('mp-mode').onchange = (e) => { m.mapMode = e.target.value; saveState(); renderWorkspace(); };
     main.querySelectorAll('[data-mgrid]').forEach(b => b.onclick = () => { m.gridType = b.getAttribute('data-mgrid'); saveState(); renderWorkspace(); });
     document.getElementById('mp-snap').onclick = () => { m.snapToGrid = !m.snapToGrid; saveState(); renderWorkspace(); };
-        document.getElementById('mp-insp-toggle').onclick = () => { state.mapInspOpen = !state.mapInspOpen; renderWorkspace(); };
+        document.getElementById('mp-insp-toggle').onclick = () => { syncInspVisibility(!state.mapInspOpen); };
     document.getElementById('mp-zin').onclick = () => { const r = cv.getBoundingClientRect(); zoomMpAt(r.left + r.width / 2, r.top + r.height / 2, mu.cam.zoom * 1.15); };
     document.getElementById('mp-zout').onclick = () => { const r = cv.getBoundingClientRect(); zoomMpAt(r.left + r.width / 2, r.top + r.height / 2, mu.cam.zoom / 1.15); };
     document.getElementById('mp-zrst').onclick = () => { mu.cam = { x: 40, y: 40, zoom: 1 }; document.getElementById('mp-ztxt').textContent = '100%'; drawMp(); };
@@ -3699,9 +4221,9 @@
     function renderEpCard(ep, scopeAttr) {
       const { setups, payoffs } = getEpForeshadowings(ep);
       return `
-        <div draggable="true" data-drag-ep="${scopeAttr}" class="ep-card p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 transition">
+        <div data-drag-ep="${scopeAttr}" class="ep-card p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 transition">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="cursor-grab text-slate-400 hover:text-slate-600 select-none font-bold text-sm" title="ドラッグで移動">⠿</span>
+            <span data-touch-drag="ep:${scopeAttr}" style="touch-action:none;" class="plot-drag-handle cursor-grab active:cursor-grabbing text-slate-400 hover:text-violet-600 select-none font-bold text-base px-1 py-0.5 rounded bg-white border border-slate-200" title="ドラッグ（指タップ対応）で移動">⠿</span>
             <input data-ep="${scopeAttr}:num" value="${esc(ep.num || '')}" placeholder="話数（例：第1話）" class="ep-in w-24 px-2.5 py-1.5 rounded-lg border bg-white text-xs font-bold" />
             <input data-ep="${scopeAttr}:title" value="${esc(ep.title || '')}" placeholder="タイトル" class="ep-in flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg border bg-white text-xs font-bold" />
             <input data-ep="${scopeAttr}:timeWhen" value="${esc(ep.timeWhen || '')}" placeholder="時期（例：1024年春）" class="ep-in w-44 px-2.5 py-1.5 rounded-lg border bg-amber-50/50 text-xs font-semibold text-amber-900" />
@@ -3727,7 +4249,8 @@
             <label class="block text-[10px] font-bold text-slate-500 mb-1">自由メモ</label>
             <textarea data-ep="${scopeAttr}:freeMemo" rows="2" placeholder="自由メモ..." class="ep-in w-full border rounded-lg p-2 bg-white text-xs">${esc(ep.freeMemo || '')}</textarea>
           </div>
-          <div class="flex justify-end pt-1">
+          <div class="flex justify-end gap-2 pt-1">
+            <button data-dup-ep="${scopeAttr}" class="px-2.5 py-1 rounded-lg bg-slate-200/70 hover:bg-slate-200 text-slate-700 text-xs font-bold">この話を複製</button>
             <button data-del-ep="${scopeAttr}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">× この話を削除</button>
           </div>
         </div>
@@ -3736,13 +4259,14 @@
 
     function renderChapterCard(ch, chScope) {
       return `
-        <div draggable="true" data-drag-ch="${chScope}" class="ch-card p-3.5 rounded-xl bg-white border border-slate-200 space-y-2.5 transition">
+        <div data-drag-ch="${chScope}" class="ch-card p-3.5 rounded-xl bg-white border border-slate-200 space-y-2.5 transition">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="cursor-grab text-slate-400 hover:text-slate-600 select-none font-bold text-sm" title="ドラッグで章を移動">⠿</span>
+            <span data-touch-drag="ch:${chScope}" style="touch-action:none;" class="plot-drag-handle cursor-grab active:cursor-grabbing text-slate-400 hover:text-violet-600 select-none font-bold text-base px-1 py-0.5 rounded bg-slate-50 border border-slate-200" title="ドラッグ（指タップ対応）で章を移動">⠿</span>
             <input data-ch="${chScope}:title" value="${esc(ch.title || '')}" placeholder="章タイトル" class="chp-in font-bold text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 flex-1 min-w-[160px]" />
             <input data-ch="${chScope}:timeWhen" value="${esc(ch.timeWhen || '')}" placeholder="時期" class="chp-in w-36 bg-amber-50/40 border border-slate-200 rounded-lg px-2.5 py-1 text-xs" />
             <input data-ch="${chScope}:stage" value="${esc(ch.stage || '')}" placeholder="場所" class="chp-in w-32 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs" />
             <button data-add-ep="${chScope}" class="px-2.5 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-bold">+ 話を追加</button>
+            <button data-dup-ch="${chScope}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">複製</button>
             <button data-del-ch="${chScope}" class="text-slate-400 hover:text-rose-600 px-1 font-bold">×</button>
           </div>
           <textarea data-ch="${chScope}:synopsis" rows="2" placeholder="章のあらすじ..." class="chp-in w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs">${esc(ch.synopsis || '')}</textarea>
@@ -3757,7 +4281,7 @@
       <div class="max-w-6xl mx-auto space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-xl font-bold text-slate-900">⑥ プロット・各部各章各話リストメーカー</h2>
+            <h2 class="text-xl font-bold text-slate-900">⑥ プロット・各話メーカー</h2>
             <p class="text-xs text-slate-500">全体プロット、部・章・話（単独章/単独話対応・ドラッグ移動可）、ユーザー辞書蛍光切替、伏線バトン</p>
           </div>
           <button id="plot-hl-btn" class="px-3.5 py-2 rounded-xl border text-xs font-bold transition ${state.plotHighlightDict ? 'bg-amber-400 border-amber-500 text-amber-950 shadow-xs' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
@@ -3810,13 +4334,14 @@
 
           <div class="space-y-4" id="parts-dropzone">
             ${pl.parts.map((pt, pIdx) => `
-              <div draggable="true" data-drag-pt="${pIdx}" class="pt-card p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 transition">
+              <div data-drag-pt="${pIdx}" class="pt-card p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 transition">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="cursor-grab text-slate-400 hover:text-slate-600 select-none font-bold text-base" title="ドラッグで部を移動">⠿</span>
+                  <span data-touch-drag="pt:${pIdx}" style="touch-action:none;" class="plot-drag-handle cursor-grab active:cursor-grabbing text-slate-400 hover:text-violet-600 select-none font-bold text-base px-1.5 py-0.5 rounded bg-white border border-slate-200" title="ドラッグ（指タップ対応）で部を移動">⠿</span>
                   <input data-pt="${pIdx}:title" value="${esc(pt.title || '')}" placeholder="部タイトル" class="pt-in font-extrabold text-base text-violet-900 bg-white border border-slate-200 rounded-xl px-3 py-1.5 flex-1 min-w-[180px]" />
                   <input data-pt="${pIdx}:timeWhen" value="${esc(pt.timeWhen || '')}" placeholder="時期" class="pt-in w-36 bg-amber-50/40 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs" />
                   <input data-pt="${pIdx}:stage" value="${esc(pt.stage || '')}" placeholder="場所" class="pt-in w-32 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs" />
                   <button data-add-ch="${pIdx}" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">+ 章を追加</button>
+                  <button data-dup-pt="${pIdx}" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold">複製</button>
                   <button data-del-pt="${pIdx}" class="text-slate-400 hover:text-rose-600 px-1.5 font-bold">×</button>
                 </div>
                 <textarea data-pt="${pIdx}:synopsis" rows="2" placeholder="部のあらすじ..." class="pt-in w-full bg-white border border-slate-200 rounded-xl p-2 text-xs">${esc(pt.synopsis || '')}</textarea>
@@ -3973,6 +4498,43 @@
       const arr = resolveEpisodeArray(segs.join(':'));
       if (arr && arr[ei]) { arr[ei][k] = el.value; saveState(); }
     });
+    main.querySelectorAll('[data-dup-pt]').forEach(b => b.onclick = () => {
+      const idx = Number(b.getAttribute('data-dup-pt'));
+      const copy = JSON.parse(JSON.stringify(pl.parts[idx]));
+      const ts = Date.now();
+      copy.id = 'pt_' + ts;
+      copy.title = `${copy.title || '部'}（複製）`;
+      (copy.chapters || []).forEach((ch, ci) => {
+        ch.id = `ch_${ts}_${ci}`;
+        (ch.episodes || []).forEach((ep, ei) => { ep.id = `ep_${ts}_${ci}_${ei}`; });
+      });
+      pl.parts.splice(idx + 1, 0, copy);
+      saveState(); renderWorkspace(); showToast('部を複製しました');
+    });
+
+    main.querySelectorAll('[data-dup-ch]').forEach(b => b.onclick = () => {
+      const segs = b.getAttribute('data-dup-ch').split(':');
+      const arr = segs[0] === 'p' ? pl.parts[Number(segs[1])].chapters : pl.standaloneChapters;
+      const idx = Number(segs[segs.length - 1]);
+      const copy = JSON.parse(JSON.stringify(arr[idx]));
+      const ts = Date.now();
+      copy.id = 'ch_' + ts;
+      copy.title = `${copy.title || '章'}（複製）`;
+      (copy.episodes || []).forEach((ep, ei) => { ep.id = `ep_${ts}_${ei}`; });
+      arr.splice(idx + 1, 0, copy);
+      saveState(); renderWorkspace(); showToast('章を複製しました');
+    });
+
+    main.querySelectorAll('[data-dup-ep]').forEach(b => b.onclick = () => {
+      const segs = b.getAttribute('data-dup-ep').split(':');
+      const ei = Number(segs.pop());
+      const arr = resolveEpisodeArray(segs.join(':'));
+      if (!arr || !arr[ei]) return;
+      const copy = { ...JSON.parse(JSON.stringify(arr[ei])), id: 'ep_' + Date.now(), title: `${arr[ei].title || '話'}（複製）` };
+      arr.splice(ei + 1, 0, copy);
+      saveState(); renderWorkspace(); showToast('話を複製しました');
+    });
+
     main.querySelectorAll('[data-del-ep]').forEach(b => b.onclick = () => {
       const segs = b.getAttribute('data-del-ep').split(':');
       const ei = Number(segs.pop());
@@ -3980,108 +4542,159 @@
       if (arr) { arr.splice(ei, 1); saveState(); renderWorkspace(); }
     });
 
-    // Drag & Drop reordering for Parts, Chapters, and Episodes
-    let dragPayload = null;
-    main.querySelectorAll('[data-drag-pt]').forEach(el => {
-      el.addEventListener('dragstart', (e) => {
-        if (e.target !== el) return;
-        dragPayload = { type: 'pt', idx: Number(el.getAttribute('data-drag-pt')) };
-        e.dataTransfer.effectAllowed = 'move';
-        el.classList.add('opacity-50');
-      });
-      el.addEventListener('dragend', () => { el.classList.remove('opacity-50'); dragPayload = null; });
-      el.addEventListener('dragover', (e) => { if (dragPayload?.type === 'pt') e.preventDefault(); });
-      el.addEventListener('drop', (e) => {
-        if (dragPayload?.type !== 'pt') return;
+    // Pointer/Touch-friendly Drag & Drop for Parts, Chapters & Episodes
+    if (window._plotAbort) window._plotAbort.abort();
+    const plotAc = new AbortController();
+    window._plotAbort = plotAc;
+
+    let ptrDrag = null;
+    function clearDragRing() { main.querySelectorAll('.ring-violet-500').forEach(x => x.classList.remove('ring-2', 'ring-violet-500')); }
+
+    function applyPlotDrop(payload, targetEl) {
+      if (!payload || !targetEl) return false;
+      if (payload.type === 'pt') {
+        const ptEl = targetEl.closest('[data-drag-pt]');
+        if (!ptEl) return false;
+        const pIdx = Number(ptEl.getAttribute('data-drag-pt'));
+        if (payload.idx === pIdx) return false;
+        const [moved] = pl.parts.splice(payload.idx, 1);
+        pl.parts.splice(pIdx, 0, moved);
+        return true;
+      }
+      if (payload.type === 'ch') {
+        const chEl = targetEl.closest('[data-drag-ch]');
+        if (chEl) {
+          const toScope = chEl.getAttribute('data-drag-ch');
+          if (payload.scope === toScope) return false;
+          const fSeg = payload.scope.split(':'), tSeg = toScope.split(':');
+          const fArr = fSeg[0] === 'p' ? pl.parts[Number(fSeg[1])].chapters : pl.standaloneChapters;
+          const tArr = tSeg[0] === 'p' ? pl.parts[Number(tSeg[1])].chapters : pl.standaloneChapters;
+          const [moved] = fArr.splice(Number(fSeg[fSeg.length - 1]), 1);
+          tArr.splice(Number(tSeg[tSeg.length - 1]), 0, moved);
+          return true;
+        }
+        const dz = targetEl.closest('[data-ch-dropzone]');
+        if (dz) {
+          const fSeg = payload.scope.split(':');
+          const fArr = fSeg[0] === 'p' ? pl.parts[Number(fSeg[1])].chapters : pl.standaloneChapters;
+          const tDz = dz.getAttribute('data-ch-dropzone').split(':');
+          const tArr = tDz[0] === 'p' ? pl.parts[Number(tDz[1])].chapters : pl.standaloneChapters;
+          const [moved] = fArr.splice(Number(fSeg[fSeg.length - 1]), 1);
+          tArr.push(moved);
+          return true;
+        }
+        const ptEl = targetEl.closest('[data-drag-pt]');
+        if (ptEl) {
+          const pIdx = Number(ptEl.getAttribute('data-drag-pt'));
+          const fSeg = payload.scope.split(':');
+          const fArr = fSeg[0] === 'p' ? pl.parts[Number(fSeg[1])].chapters : pl.standaloneChapters;
+          const [moved] = fArr.splice(Number(fSeg[fSeg.length - 1]), 1);
+          pl.parts[pIdx].chapters.push(moved);
+          return true;
+        }
+        return false;
+      }
+      if (payload.type === 'ep') {
+        const epEl = targetEl.closest('[data-drag-ep]');
+        if (epEl) {
+          const toScope = epEl.getAttribute('data-drag-ep');
+          if (payload.scope === toScope) return false;
+          const fSeg = payload.scope.split(':'), fIdx = Number(fSeg.pop());
+          const tSeg = toScope.split(':'), tIdx = Number(tSeg.pop());
+          const fArr = resolveEpisodeArray(fSeg.join(':'));
+          const tArr = resolveEpisodeArray(tSeg.join(':'));
+          if (!fArr || !tArr) return false;
+          const [moved] = fArr.splice(fIdx, 1);
+          tArr.splice(tIdx, 0, moved);
+          return true;
+        }
+        const dz = targetEl.closest('[data-ep-dropzone]');
+        if (dz) {
+          const fSeg = payload.scope.split(':'), fIdx = Number(fSeg.pop());
+          const fArr = resolveEpisodeArray(fSeg.join(':'));
+          const tArr = resolveEpisodeArray(dz.getAttribute('data-ep-dropzone'));
+          if (!fArr || !tArr) return false;
+          const [moved] = fArr.splice(fIdx, 1);
+          tArr.push(moved);
+          return true;
+        }
+        const chEl = targetEl.closest('[data-drag-ch]');
+        if (chEl) {
+          const fSeg = payload.scope.split(':'), fIdx = Number(fSeg.pop());
+          const fArr = resolveEpisodeArray(fSeg.join(':'));
+          const tCh = resolveChapter(chEl.getAttribute('data-drag-ch'));
+          if (!fArr || !tCh) return false;
+          const [moved] = fArr.splice(fIdx, 1);
+          tCh.episodes.push(moved);
+          return true;
+        }
+        const ptEl = targetEl.closest('[data-drag-pt]');
+        if (ptEl) {
+          const pIdx = Number(ptEl.getAttribute('data-drag-pt'));
+          const fSeg = payload.scope.split(':'), fIdx = Number(fSeg.pop());
+          const fArr = resolveEpisodeArray(fSeg.join(':'));
+          if (!fArr) return false;
+          const [moved] = fArr.splice(fIdx, 1);
+          if (!pl.parts[pIdx].chapters.length) pl.parts[pIdx].chapters.push({ id: 'ch_' + Date.now(), title: '第1章', timeWhen: '', stage: '', synopsis: '', episodes: [] });
+          pl.parts[pIdx].chapters[0].episodes.push(moved);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    main.querySelectorAll('.plot-drag-handle').forEach(handle => {
+      handle.addEventListener('pointerdown', (e) => {
         e.preventDefault(); e.stopPropagation();
-        const toIdx = Number(el.getAttribute('data-drag-pt'));
-        if (dragPayload.idx === toIdx) return;
-        const [moved] = pl.parts.splice(dragPayload.idx, 1);
-        pl.parts.splice(toIdx, 0, moved);
-        dragPayload = null; saveState(); renderWorkspace();
+        const raw = handle.getAttribute('data-touch-drag');
+        const idx = raw.indexOf(':');
+        const type = raw.slice(0, idx), rest = raw.slice(idx + 1);
+        const payload = type === 'pt' ? { type, idx: Number(rest) } : { type, scope: rest };
+        const srcCard = handle.closest('[data-drag-ep], [data-drag-ch], [data-drag-pt]');
+        ptrDrag = { payload, srcCard, startX: e.clientX, startY: e.clientY, active: false, ghost: null };
       });
     });
 
-    main.querySelectorAll('[data-drag-ch]').forEach(el => {
-      el.addEventListener('dragstart', (e) => {
-        if (e.target !== el) return;
-        e.stopPropagation();
-        dragPayload = { type: 'ch', scope: el.getAttribute('data-drag-ch') };
-        e.dataTransfer.effectAllowed = 'move';
-        el.classList.add('opacity-50');
-      });
-      el.addEventListener('dragend', () => { el.classList.remove('opacity-50'); dragPayload = null; });
-      el.addEventListener('dragover', (e) => { if (dragPayload?.type === 'ch') { e.preventDefault(); e.stopPropagation(); } });
-      el.addEventListener('drop', (e) => {
-        if (dragPayload?.type !== 'ch') return;
-        e.preventDefault(); e.stopPropagation();
-        const toScope = el.getAttribute('data-drag-ch');
-        if (dragPayload.scope === toScope) return;
-        const fSeg = dragPayload.scope.split(':'), tSeg = toScope.split(':');
-        const fArr = fSeg[0] === 'p' ? pl.parts[Number(fSeg[1])].chapters : pl.standaloneChapters;
-        const tArr = tSeg[0] === 'p' ? pl.parts[Number(tSeg[1])].chapters : pl.standaloneChapters;
-        const fIdx = Number(fSeg[fSeg.length - 1]), tIdx = Number(tSeg[tSeg.length - 1]);
-        const [moved] = fArr.splice(fIdx, 1);
-        tArr.splice(tIdx, 0, moved);
-        dragPayload = null; saveState(); renderWorkspace();
-      });
-    });
+    window.addEventListener('pointermove', (e) => {
+      if (state.activeTool !== 'plot' || !ptrDrag) return;
+      const dist = Math.hypot(e.clientX - ptrDrag.startX, e.clientY - ptrDrag.startY);
+      if (!ptrDrag.active && dist > 6) {
+        ptrDrag.active = true;
+        if (ptrDrag.srcCard) ptrDrag.srcCard.classList.add('opacity-50');
+        const g = document.createElement('div');
+        g.className = 'fixed z-50 pointer-events-none px-3 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-bold shadow-lg';
+        g.textContent = ptrDrag.payload.type === 'pt' ? '部を移動中...' : (ptrDrag.payload.type === 'ch' ? '章を移動中...' : '話を移動中...');
+        document.body.appendChild(g);
+        ptrDrag.ghost = g;
+      }
+      if (ptrDrag.active) {
+        e.preventDefault();
+        if (ptrDrag.ghost) { ptrDrag.ghost.style.left = `${e.clientX + 12}px`; ptrDrag.ghost.style.top = `${e.clientY + 12}px`; }
+        clearDragRing();
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        if (hit) {
+          const box = hit.closest('[data-drag-ep], [data-drag-ch], [data-drag-pt]');
+          if (box && box !== ptrDrag.srcCard) box.classList.add('ring-2', 'ring-violet-500');
+        }
+      }
+    }, { signal: plotAc.signal, passive: false });
 
-    main.querySelectorAll('[data-ch-dropzone]').forEach(dz => {
-      dz.addEventListener('dragover', (e) => { if (dragPayload?.type === 'ch') { e.preventDefault(); e.stopPropagation(); } });
-      dz.addEventListener('drop', (e) => {
-        if (dragPayload?.type !== 'ch' || e.target.closest('[data-drag-ch]')) return;
-        e.preventDefault(); e.stopPropagation();
-        const fSeg = dragPayload.scope.split(':');
-        const fArr = fSeg[0] === 'p' ? pl.parts[Number(fSeg[1])].chapters : pl.standaloneChapters;
-        const tDz = dz.getAttribute('data-ch-dropzone').split(':');
-        const tArr = tDz[0] === 'p' ? pl.parts[Number(tDz[1])].chapters : pl.standaloneChapters;
-        const [moved] = fArr.splice(Number(fSeg[fSeg.length - 1]), 1);
-        tArr.push(moved);
-        dragPayload = null; saveState(); renderWorkspace();
-      });
-    });
-
-    main.querySelectorAll('[data-drag-ep]').forEach(el => {
-      el.addEventListener('dragstart', (e) => {
-        if (e.target !== el) return;
-        e.stopPropagation();
-        dragPayload = { type: 'ep', scope: el.getAttribute('data-drag-ep') };
-        e.dataTransfer.effectAllowed = 'move';
-        el.classList.add('opacity-50');
-      });
-      el.addEventListener('dragend', () => { el.classList.remove('opacity-50'); dragPayload = null; });
-      el.addEventListener('dragover', (e) => { if (dragPayload?.type === 'ep') { e.preventDefault(); e.stopPropagation(); } });
-      el.addEventListener('drop', (e) => {
-        if (dragPayload?.type !== 'ep') return;
-        e.preventDefault(); e.stopPropagation();
-        const toScope = el.getAttribute('data-drag-ep');
-        if (dragPayload.scope === toScope) return;
-        const fSeg = dragPayload.scope.split(':'), fIdx = Number(fSeg.pop());
-        const tSeg = toScope.split(':'), tIdx = Number(tSeg.pop());
-        const fArr = resolveEpisodeArray(fSeg.join(':'));
-        const tArr = resolveEpisodeArray(tSeg.join(':'));
-        if (!fArr || !tArr) return;
-        const [moved] = fArr.splice(fIdx, 1);
-        tArr.splice(tIdx, 0, moved);
-        dragPayload = null; saveState(); renderWorkspace();
-      });
-    });
-
-    main.querySelectorAll('[data-ep-dropzone]').forEach(dz => {
-      dz.addEventListener('dragover', (e) => { if (dragPayload?.type === 'ep') { e.preventDefault(); e.stopPropagation(); } });
-      dz.addEventListener('drop', (e) => {
-        if (dragPayload?.type !== 'ep' || e.target.closest('[data-drag-ep]')) return;
-        e.preventDefault(); e.stopPropagation();
-        const fSeg = dragPayload.scope.split(':'), fIdx = Number(fSeg.pop());
-        const fArr = resolveEpisodeArray(fSeg.join(':'));
-        const tArr = resolveEpisodeArray(dz.getAttribute('data-ep-dropzone'));
-        if (!fArr || !tArr) return;
-        const [moved] = fArr.splice(fIdx, 1);
-        tArr.push(moved);
-        dragPayload = null; saveState(); renderWorkspace();
-      });
-    });
+    function finishPtrDrag(e) {
+      if (!ptrDrag) return;
+      const cur = ptrDrag;
+      ptrDrag = null;
+      clearDragRing();
+      if (cur.srcCard) cur.srcCard.classList.remove('opacity-50');
+      if (cur.ghost) cur.ghost.remove();
+      if (cur.active && e) {
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        if (hit && applyPlotDrop(cur.payload, hit)) {
+          saveState(); renderWorkspace(); showToast('移動しました');
+        }
+      }
+    }
+    window.addEventListener('pointerup', finishPtrDrag, { signal: plotAc.signal });
+    window.addEventListener('pointercancel', () => finishPtrDrag(null), { signal: plotAc.signal });
 
     document.getElementById('fs-add-btn').onclick = () => { pl.foreshadowings.push({ id: 'f_' + Date.now(), title: '新しい伏線', setupEp: '第1話', payoffEp: '', status: '未回収', note: '', payoffDetail: '' }); saveState(); renderWorkspace(); };
     main.querySelectorAll('.fs-in').forEach(el => el.oninput = () => {
@@ -4139,7 +4752,8 @@
                     <input data-ud="${realIdx}:reading" value="${esc(item.reading)}" placeholder="読み" class="ud-in sm:col-span-2 px-2.5 py-1.5 rounded-lg border bg-white text-xs" />
                     <input data-ud="${realIdx}:desc" value="${esc(item.desc)}" placeholder="意味・使用メモ" class="ud-in sm:col-span-3 px-2.5 py-1.5 rounded-lg border bg-white text-xs" />
                     <div class="sm:col-span-2 flex items-center justify-end gap-1">
-                      <button data-copy-word="${esc(item.word)}" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-orange-50 text-xs font-bold">コピー</button>
+                      <button data-copy-word="${esc(item.word)}" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-orange-50 text-xs font-bold">コピー</button>
+                      <button data-ud-dup="${realIdx}" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold">複製</button>
                       <button data-ud-del="${realIdx}" class="text-slate-400 hover:text-rose-600 px-1 font-bold">×</button>
                     </div>
                   </div>
@@ -4160,8 +4774,11 @@
                   <input data-gl="${idx}:word" value="${esc(g.word)}" placeholder="用語名" class="gl-in sm:col-span-3 px-2.5 py-1.5 rounded-lg border bg-white text-sm font-bold" />
                   <input data-gl="${idx}:reading" value="${esc(g.reading)}" placeholder="読み" class="gl-in sm:col-span-2 px-2.5 py-1.5 rounded-lg border bg-white text-xs" />
                   <input data-gl="${idx}:cat" value="${esc(g.cat)}" placeholder="分類" class="gl-in sm:col-span-2 px-2.5 py-1.5 rounded-lg border bg-white text-xs" />
-                  <input data-gl="${idx}:desc" value="${esc(g.desc)}" placeholder="解説" class="gl-in sm:col-span-4 px-2.5 py-1.5 rounded-lg border bg-white text-xs" />
-                  <button data-gl-del="${idx}" class="sm:col-span-1 text-slate-400 hover:text-rose-600 text-sm font-bold">×</button>
+                  <input data-gl="${idx}:desc" value="${esc(g.desc)}" placeholder="解説" class="gl-in sm:col-span-3 px-2.5 py-1.5 rounded-lg border bg-white text-xs" />
+                  <div class="sm:col-span-2 flex items-center justify-end gap-1">
+                    <button data-gl-dup="${idx}" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold">複製</button>
+                    <button data-gl-del="${idx}" class="text-slate-400 hover:text-rose-600 px-1 text-sm font-bold">×</button>
+                  </div>
                 </div>
               `).join('')}
             </div>
@@ -4181,6 +4798,12 @@
       main.querySelectorAll('.ud-in').forEach(el => el.oninput = () => {
         const [i, k] = el.getAttribute('data-ud').split(':'); p.userDict[Number(i)][k] = el.value; saveState();
       });
+      main.querySelectorAll('[data-ud-dup]').forEach(b => b.onclick = () => {
+        const idx = Number(b.getAttribute('data-ud-dup'));
+        const item = p.userDict[idx]; if (!item) return;
+        p.userDict.splice(idx + 1, 0, { ...JSON.parse(JSON.stringify(item)), id: 'ud_' + Date.now(), word: `${item.word || ''}（複製）` });
+        saveState(); renderWorkspace(); showToast('表現を複製しました');
+      });
       main.querySelectorAll('[data-ud-del]').forEach(b => b.onclick = () => { p.userDict.splice(Number(b.getAttribute('data-ud-del')), 1); saveState(); renderWorkspace(); });
       main.querySelectorAll('[data-copy-word]').forEach(b => b.onclick = () => {
         const text = b.getAttribute('data-copy-word');
@@ -4191,8 +4814,658 @@
     } else {
       document.getElementById('my-gl-add').onclick = () => { p.glossary.push({ id: 'gl_' + Date.now(), word: '新しい用語', reading: '', cat: '設定用語', desc: '' }); saveState(); renderWorkspace(); };
       main.querySelectorAll('.gl-in').forEach(el => el.oninput = () => { const [i, k] = el.getAttribute('data-gl').split(':'); p.glossary[Number(i)][k] = el.value; saveState(); });
+      main.querySelectorAll('[data-gl-dup]').forEach(b => b.onclick = () => {
+        const idx = Number(b.getAttribute('data-gl-dup'));
+        const item = p.glossary[idx]; if (!item) return;
+        p.glossary.splice(idx + 1, 0, { ...JSON.parse(JSON.stringify(item)), id: 'gl_' + Date.now(), word: `${item.word || ''}（複製）` });
+        saveState(); renderWorkspace(); showToast('用語を複製しました');
+      });
       main.querySelectorAll('[data-gl-del]').forEach(b => b.onclick = () => { p.glossary.splice(Number(b.getAttribute('data-gl-del')), 1); saveState(); renderWorkspace(); });
     }
+  }
+
+  // =====================================================================
+  // TOOL 8: 魔法・能力系統図メーカー (Magic & Skill Tree)
+  // =====================================================================
+  function renderMagicTool(main, p) {
+    if (window._mgAbort) window._mgAbort.abort();
+    const mgAc = new AbortController();
+    window._mgAbort = mgAc;
+
+    if (!p.magicSystem) p.magicSystem = { vp: { x: 30, y: 30, scale: 1 }, nodes: [], links: [] };
+    const ms = p.magicSystem;
+    if (!ms.vp) ms.vp = { x: 30, y: 30, scale: 1 };
+    const CW = 240, CH = 152;
+
+    main.innerHTML = `
+      <div class="max-w-7xl mx-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">⑧ 魔法・能力系統図メーカー</h2>
+            <p class="text-xs text-slate-500">魔法・スキル・異能の系統樹、発動条件・代償、使用者キャラ連携、矢印接続＆PNG保存</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="mg-add-root" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">+ 系統・能力を追加</button>
+            <button id="mg-png-btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">PNG保存</button>
+          </div>
+        </div>
+
+        <div id="mg-canvas" class="relative bg-white rounded-2xl border border-slate-200 overflow-hidden h-[580px] canvas-grid-light cursor-grab active:cursor-grabbing no-select" style="touch-action:none;">
+          ${ms.nodes.length === 0 ? `<div class="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">「+ 系統・能力を追加」から魔法・能力ツリーを作成できます。</div>` : ''}
+          <div id="mg-world" class="absolute top-0 left-0 origin-top-left pointer-events-none" style="width:4000px;height:4000px;">
+            <svg id="mg-edges-svg" class="absolute inset-0 w-full h-full overflow-visible pointer-events-none">
+              <defs>
+                <marker id="mg-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#9333ea"/></marker>
+                <marker id="mg-arr-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284c7"/></marker>
+              </defs>
+              <g id="mg-edges-g" class="pointer-events-auto"></g>
+              <path id="mg-temp-edge" d="" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6,4" class="hidden" />
+            </svg>
+            <div id="mg-link-labels" class="absolute inset-0 pointer-events-none"></div>
+            <div id="mg-nodes-layer" class="absolute inset-0 pointer-events-none"></div>
+          </div>
+          <div class="absolute bottom-3 right-3 z-20 flex items-center gap-1 bg-white/95 border border-slate-200 p-1 rounded-xl shadow-md">
+            <button id="mg-zout" class="px-2 py-1 rounded-lg hover:bg-slate-100 text-xs font-bold">−</button>
+            <span id="mg-ztxt" class="text-xs font-mono w-10 text-center">${Math.round(ms.vp.scale * 100)}%</span>
+            <button id="mg-zin" class="px-2 py-1 rounded-lg hover:bg-slate-100 text-xs font-bold">＋</button>
+            <button id="mg-zfit" class="px-2 py-1 rounded-lg hover:bg-slate-100 text-[11px] font-bold">リセット</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const cvEl = document.getElementById('mg-canvas');
+    const worldEl = document.getElementById('mg-world');
+    const edgesG = document.getElementById('mg-edges-g');
+    const linkLabels = document.getElementById('mg-link-labels');
+    const nodesLayer = document.getElementById('mg-nodes-layer');
+
+    function updateVp() {
+      worldEl.style.transform = `translate(${ms.vp.x}px, ${ms.vp.y}px) scale(${ms.vp.scale})`;
+      document.getElementById('mg-ztxt').textContent = `${Math.round(ms.vp.scale * 100)}%`;
+    }
+    function zoomAt(cx, cy, s) {
+      const r = cvEl.getBoundingClientRect();
+      const ns = Math.min(2.2, Math.max(0.25, s));
+      const wx = (cx - r.left - ms.vp.x) / ms.vp.scale, wy = (cy - r.top - ms.vp.y) / ms.vp.scale;
+      ms.vp.scale = ns; ms.vp.x = cx - r.left - wx * ns; ms.vp.y = cy - r.top - wy * ns; updateVp();
+    }
+    function s2w(cx, cy) { const r = cvEl.getBoundingClientRect(); return { x: (cx - r.left - ms.vp.x) / ms.vp.scale, y: (cy - r.top - ms.vp.y) / ms.vp.scale }; }
+
+    function openMagicParentLinkModal(n) {
+      const plk = n.parentLink || {};
+      const others = ms.nodes.filter(x => x.id !== n.id);
+      openModal(`派生関係の線を編集（${n.name}）`, `
+        <div class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">派生元（親能力）</label>
+            <select id="mpl-par" class="w-full border rounded-xl p-2">
+              <option value="">（派生元なし・独立）</option>
+              ${others.map(o => `<option value="${o.id}" ${n.parentId === o.id ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}
+            </select>
+          </div>
+          <input id="mpl-lbl" value="${esc(plk.label || '')}" placeholder="線ラベル（任意：上位魔法・進化・禁忌派生）" class="w-full border rounded-xl p-2" />
+          <div class="grid grid-cols-3 gap-2">
+            <select id="mpl-sty" class="border rounded-xl p-2 text-xs">
+              <option value="solid" ${(plk.style || 'solid') === 'solid' ? 'selected' : ''}>実線</option>
+              <option value="dashed" ${plk.style === 'dashed' ? 'selected' : ''}>破線</option>
+              <option value="dotted" ${plk.style === 'dotted' ? 'selected' : ''}>点線</option>
+            </select>
+            <select id="mpl-route" class="border rounded-xl p-2 text-xs">
+              <option value="ortho" ${(plk.route || 'ortho') === 'ortho' ? 'selected' : ''}>折れ線</option>
+              <option value="straight" ${plk.route === 'straight' ? 'selected' : ''}>直線</option>
+              <option value="curve" ${plk.route === 'curve' ? 'selected' : ''}>曲線</option>
+            </select>
+            <select id="mpl-arr" class="border rounded-xl p-2 text-xs">
+              <option value="end" ${(plk.arrow || 'end') === 'end' ? 'selected' : ''}>矢印 →</option>
+              <option value="both" ${plk.arrow === 'both' ? 'selected' : ''}>双方向 ↔</option>
+              <option value="none" ${plk.arrow === 'none' ? 'selected' : ''}>矢印なし</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2"><span class="text-xs font-bold text-slate-500">線の色</span><input id="mpl-col" type="color" value="${esc(plk.color || '#9333ea')}" class="w-12 h-8 rounded border" /></div>
+          <div class="flex gap-2">
+            <button id="mpl-save" class="flex-1 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-bold">保存</button>
+            <button id="mpl-del" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">派生関係を解除</button>
+          </div>
+        </div>
+      `);
+      document.getElementById('mpl-save').onclick = () => {
+        n.parentId = document.getElementById('mpl-par').value || null;
+        n.parentLink = {
+          label: document.getElementById('mpl-lbl').value,
+          style: document.getElementById('mpl-sty').value,
+          route: document.getElementById('mpl-route').value,
+          arrow: document.getElementById('mpl-arr').value,
+          color: document.getElementById('mpl-col').value
+        };
+        saveState(); closeModal(); renderEdges();
+      };
+      document.getElementById('mpl-del').onclick = () => { n.parentId = null; saveState(); closeModal(); renderEdges(); showToast('派生関係を解除しました'); };
+    }
+
+    function renderEdges() {
+      edgesG.innerHTML = ''; linkLabels.innerHTML = '';
+      const mgDefs = document.querySelector('#mg-edges-svg defs');
+      ms.nodes.forEach(n => {
+        if (!n.parentId) return;
+        const par = ms.nodes.find(x => x.id === n.parentId); if (!par) return;
+        const plk = n.parentLink || {};
+        const col = plk.color || '#9333ea', sty = plk.style || 'solid', route = plk.route || 'ortho', arrow = plk.arrow || 'end';
+        const pcx = par.x + CW / 2, pcy = par.y + CH / 2, ncx = n.x + CW / 2, ncy = n.y + CH / 2;
+        let d = '', lx = (pcx + ncx) / 2, ly = (par.y + CH + n.y) / 2;
+        if (route === 'straight') {
+          d = `M ${pcx} ${pcy} L ${ncx} ${ncy}`;
+          lx = (pcx + ncx) / 2; ly = (pcy + ncy) / 2;
+        } else if (route === 'curve') {
+          const cx = (pcx + ncx) / 2 + 40, cy = (pcy + ncy) / 2;
+          d = `M ${pcx} ${par.y + CH} Q ${cx} ${cy} ${ncx} ${n.y - 4}`;
+          lx = 0.25 * pcx + 0.5 * cx + 0.25 * ncx; ly = 0.25 * (par.y + CH) + 0.5 * cy + 0.25 * n.y;
+        } else {
+          const my = (par.y + CH + n.y) / 2;
+          d = `M ${pcx} ${par.y + CH} L ${pcx} ${my} L ${ncx} ${my} L ${ncx} ${n.y - 4}`;
+          lx = (pcx + ncx) / 2; ly = my;
+        }
+        const mEnd = `mg-pe-${n.id}`, mSt = `mg-ps-${n.id}`;
+        if (mgDefs && !document.getElementById(mEnd)) {
+          mgDefs.insertAdjacentHTML('beforeend',
+            `<marker id="${mEnd}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="${col}"/></marker>` +
+            `<marker id="${mSt}" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 1.5L1 5L10 8.5z" fill="${col}"/></marker>`
+          );
+        } else if (document.getElementById(mEnd)) {
+          document.querySelector(`#${mEnd} path`)?.setAttribute('fill', col);
+          document.querySelector(`#${mSt} path`)?.setAttribute('fill', col);
+        }
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d); path.setAttribute('fill', 'none'); path.setAttribute('stroke', col); path.setAttribute('stroke-width', '2.2');
+        if (sty === 'dashed') path.setAttribute('stroke-dasharray', '6,5');
+        else if (sty === 'dotted') path.setAttribute('stroke-dasharray', '2,4');
+        if (arrow === 'end' || arrow === 'both') path.setAttribute('marker-end', `url(#${mEnd})`);
+        if (arrow === 'both') path.setAttribute('marker-start', `url(#${mSt})`);
+        edgesG.appendChild(path);
+
+        const hit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        hit.setAttribute('d', d); hit.setAttribute('fill', 'none'); hit.setAttribute('stroke', 'transparent'); hit.setAttribute('stroke-width', '18');
+        hit.style.cursor = 'pointer';
+        hit.addEventListener('pointerdown', (e) => { e.stopPropagation(); openMagicParentLinkModal(n); });
+        edgesG.appendChild(hit);
+
+        if (plk.label) {
+          const lbl = document.createElement('button');
+          lbl.style.cssText = `left:${lx}px;top:${ly}px;border-color:${col};color:${col};`;
+          lbl.className = 'absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto px-2 py-0.5 rounded-full bg-white border text-[10px] font-bold shadow-xs';
+          lbl.textContent = plk.label;
+          lbl.addEventListener('pointerdown', (e) => { e.stopPropagation(); openMagicParentLinkModal(n); });
+          linkLabels.appendChild(lbl);
+        }
+      });
+      ms.links.forEach(lk => {
+        const s = ms.nodes.find(x => x.id === lk.fromId), t = ms.nodes.find(x => x.id === lk.toId); if (!s || !t) return;
+        const d = `M ${s.x + CW / 2} ${s.y + CH / 2} L ${t.x + CW / 2} ${t.y + CH / 2}`;
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d); path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#0284c7'); path.setAttribute('stroke-width', '2.2');
+        path.setAttribute('marker-end', 'url(#mg-arr-l)'); edgesG.appendChild(path);
+        const lbl = document.createElement('button');
+        lbl.style.cssText = `left:${(s.x + t.x) / 2 + CW / 2}px;top:${(s.y + t.y) / 2 + CH / 2}px;`;
+        lbl.className = 'absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto px-2 py-0.5 rounded-full bg-white border border-sky-400 text-[10px] font-bold text-sky-700 shadow-xs';
+        lbl.textContent = lk.label || '相性・派生';
+        lbl.onclick = () => {
+          openModal('関係矢印を編集', `<div class="space-y-3"><input id="mgl-l" value="${esc(lk.label)}" class="w-full border rounded-xl p-2 text-sm"/><div class="flex gap-2"><button id="mgl-s" class="flex-1 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">保存</button><button id="mgl-d" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">削除</button></div></div>`);
+          document.getElementById('mgl-s').onclick = () => { lk.label = document.getElementById('mgl-l').value; saveState(); closeModal(); renderEdges(); };
+          document.getElementById('mgl-d').onclick = () => { ms.links = ms.links.filter(x => x.id !== lk.id); saveState(); closeModal(); renderEdges(); };
+        };
+        linkLabels.appendChild(lbl);
+      });
+    }
+
+    let dragId = null, linkFromId = null, dragOff = { x: 0, y: 0 }, pan = false, panS = { x: 0, y: 0 }, vpS = { x: 0, y: 0 };
+
+    function renderNodes() {
+      nodesLayer.innerHTML = ms.nodes.map(n => {
+        const users = (n.userCharIds || []).map(cid => p.characters.find(c => c.id === cid)).filter(Boolean);
+        return `
+          <div id="mg-card-${n.id}" style="left:${n.x}px;top:${n.y}px;width:${CW}px;border-color:${esc(n.color || '#9333ea')};touch-action:none;" class="mg-card group absolute pointer-events-auto bg-white rounded-2xl border-2 shadow-sm hover:shadow-md cursor-grab active:cursor-grabbing">
+            <div class="px-3 py-1.5 flex items-center justify-between text-white text-[11px] font-bold rounded-t-[13px]" style="background:${esc(n.color || '#9333ea')}">
+              <span class="truncate">${esc(n.category || '系統')}・${esc(n.rank || '')}</span>
+              <div class="flex gap-1 shrink-0">
+                <button data-mg-sub="${n.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]">+派生</button>
+                <button data-mg-dup="${n.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]">複製</button>
+                <button data-mg-ed="${n.id}" class="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px]">編集</button>
+              </div>
+            </div>
+            <div class="p-3 space-y-1">
+              <div class="font-bold text-sm text-slate-900 truncate">${esc(n.name)}</div>
+              <div class="text-[10px] text-purple-700 font-semibold truncate">消費: ${esc(n.cost || '-')} / 条件: ${esc(n.condition || '-')}</div>
+              <div class="text-[11px] text-slate-500 line-clamp-2">${esc(n.desc || '')}</div>
+              ${users.length ? `<div class="flex flex-wrap gap-1 pt-1">${users.map(u => `<span class="px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">${esc(u.name)}</span>`).join('')}</div>` : ''}
+            </div>
+            <div class="mg-conn opacity-70 group-hover:opacity-100 absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-sky-600 border-2 border-white shadow cursor-crosshair flex items-center justify-center"><div class="w-1.5 h-1.5 rounded-full bg-white"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      nodesLayer.querySelectorAll('.mg-card').forEach(card => {
+        const id = card.id.replace('mg-card-', '');
+        card.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button')) return;
+          e.stopPropagation();
+          if (e.target.closest('.mg-conn')) { linkFromId = id; return; }
+          const n = ms.nodes.find(x => x.id === id); if (!n) return;
+          dragId = id; const wp = s2w(e.clientX, e.clientY); dragOff = { x: wp.x - n.x, y: wp.y - n.y };
+        });
+      });
+      nodesLayer.querySelectorAll('[data-mg-sub]').forEach(b => b.onclick = (e) => { e.stopPropagation(); openMagicModal(b.getAttribute('data-mg-sub')); });
+      nodesLayer.querySelectorAll('[data-mg-dup]').forEach(b => b.onclick = (e) => {
+        e.stopPropagation();
+        const srcN = ms.nodes.find(x => x.id === b.getAttribute('data-mg-dup')); if (!srcN) return;
+        const copy = { ...JSON.parse(JSON.stringify(srcN)), id: 'mg_n' + Date.now(), name: `${srcN.name}（複製）`, x: srcN.x + 32, y: srcN.y + 32 };
+        ms.nodes.push(copy); saveState(); renderNodes(); showToast('魔法・能力を複製しました');
+      });
+      nodesLayer.querySelectorAll('[data-mg-ed]').forEach(b => b.onclick = (e) => { e.stopPropagation(); openMagicModal(null, ms.nodes.find(x => x.id === b.getAttribute('data-mg-ed'))); });
+      renderEdges();
+    }
+
+    function openMagicModal(parentId, editNode = null) {
+      openModal(editNode ? '魔法・能力を編集' : '魔法・能力を追加', `
+        <div class="space-y-3 text-sm">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="mgn-cat" value="${esc(editNode?.category || '魔法系統')}" placeholder="分類（系統・固有等）" class="border rounded-xl p-2" />
+            <input id="mgn-rank" value="${esc(editNode?.rank || '中級')}" placeholder="階位・ランク" class="border rounded-xl p-2" />
+          </div>
+          <input id="mgn-name" value="${esc(editNode?.name || '')}" placeholder="能力・魔法名" class="w-full border rounded-xl p-2 font-bold" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="mgn-cost" value="${esc(editNode?.cost || '')}" placeholder="消費・代償" class="border rounded-xl p-2" />
+            <input id="mgn-cond" value="${esc(editNode?.condition || '')}" placeholder="発動条件・制約" class="border rounded-xl p-2" />
+          </div>
+          <textarea id="mgn-desc" rows="2" placeholder="効果・説明" class="w-full border rounded-xl p-2 text-xs">${esc(editNode?.desc || '')}</textarea>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">使用者キャラ（プロフィール連携）</label>
+            <div class="flex flex-wrap gap-2 max-h-24 overflow-y-auto p-2 rounded-xl border border-slate-200 bg-slate-50">
+              ${p.characters.length === 0 ? '<span class="text-xs text-slate-400">キャラ未作成</span>' : p.characters.map(c => `
+                <label class="inline-flex items-center gap-1 text-xs font-semibold"><input type="checkbox" class="mgn-uchk" value="${c.id}" ${(editNode?.userCharIds || []).includes(c.id) ? 'checked' : ''} />${esc(c.name)}</label>
+              `).join('')}
+            </div>
+          </div>
+          <div class="flex items-center gap-2"><span class="text-xs">色</span><input id="mgn-col" type="color" value="${esc(editNode?.color || '#9333ea')}" class="w-10 h-8 rounded border" /></div>
+          <div class="flex gap-2">
+            <button id="mgn-save" class="flex-1 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-bold">保存</button>
+            ${editNode ? `<button id="mgn-del" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">削除</button>` : ''}
+          </div>
+        </div>
+      `);
+      document.getElementById('mgn-save').onclick = () => {
+        const userCharIds = [...document.querySelectorAll('.mgn-uchk:checked')].map(x => x.value);
+        const data = {
+          category: document.getElementById('mgn-cat').value, rank: document.getElementById('mgn-rank').value,
+          name: document.getElementById('mgn-name').value || '新能力', cost: document.getElementById('mgn-cost').value,
+          condition: document.getElementById('mgn-cond').value, desc: document.getElementById('mgn-desc').value,
+          color: document.getElementById('mgn-col').value, userCharIds
+        };
+        if (editNode) Object.assign(editNode, data);
+        else {
+          const par = parentId ? ms.nodes.find(x => x.id === parentId) : null;
+          ms.nodes.push({ id: 'mg_n' + Date.now(), parentId, x: par ? par.x : 40 + ms.nodes.length * 40, y: par ? par.y + CH + 50 : 40, ...data });
+        }
+        saveState(); closeModal(); renderWorkspace();
+      };
+      if (editNode) {
+        document.getElementById('mgn-del').onclick = () => {
+          ms.nodes.forEach(x => { if (x.parentId === editNode.id) x.parentId = editNode.parentId || null; });
+          ms.nodes = ms.nodes.filter(x => x.id !== editNode.id);
+          ms.links = ms.links.filter(l => l.fromId !== editNode.id && l.toId !== editNode.id);
+          saveState(); closeModal(); renderWorkspace();
+        };
+      }
+    }
+
+    const mgPtrs = new Map(); let mgPinch = null;
+    cvEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || e.target.closest('.mg-card')) return;
+      mgPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (mgPtrs.size === 2) { pan = false; const pts = [...mgPtrs.values()]; mgPinch = { dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), midX: (pts[0].x + pts[1].x) / 2, midY: (pts[0].y + pts[1].y) / 2 }; return; }
+      pan = true; panS = { x: e.clientX, y: e.clientY }; vpS = { ...ms.vp };
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (state.activeTool !== 'magic') return;
+      if (mgPtrs.has(e.pointerId)) mgPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (mgPtrs.size === 2 && mgPinch) {
+        const pts = [...mgPtrs.values()], d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), mx = (pts[0].x + pts[1].x) / 2, my = (pts[0].y + pts[1].y) / 2;
+        if (mgPinch.dist > 5) { ms.vp.x += mx - mgPinch.midX; ms.vp.y += my - mgPinch.midY; zoomAt(mx, my, ms.vp.scale * (d / mgPinch.dist)); }
+        mgPinch = { dist: d, midX: mx, midY: my }; return;
+      }
+      if (linkFromId) {
+        const s = ms.nodes.find(x => x.id === linkFromId); if (!s) return;
+        const wp = s2w(e.clientX, e.clientY), tl = document.getElementById('mg-temp-edge');
+        tl.classList.remove('hidden'); tl.setAttribute('d', `M ${s.x + CW / 2} ${s.y + CH / 2} L ${wp.x} ${wp.y}`);
+      } else if (dragId) {
+        const n = ms.nodes.find(x => x.id === dragId); if (!n) return;
+        const wp = s2w(e.clientX, e.clientY); n.x = Math.max(0, Math.round(wp.x - dragOff.x)); n.y = Math.max(0, Math.round(wp.y - dragOff.y));
+        const d = document.getElementById(`mg-card-${n.id}`); if (d) { d.style.left = `${n.x}px`; d.style.top = `${n.y}px`; }
+        renderEdges();
+      } else if (pan) { ms.vp.x = vpS.x + (e.clientX - panS.x); ms.vp.y = vpS.y + (e.clientY - panS.y); updateVp(); }
+    }, { signal: mgAc.signal });
+    window.addEventListener('pointerup', (e) => {
+      mgPtrs.delete(e.pointerId); if (mgPtrs.size < 2) mgPinch = null;
+      if (state.activeTool !== 'magic') return;
+      if (linkFromId) {
+        document.getElementById('mg-temp-edge').classList.add('hidden');
+        const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest('.mg-card');
+        if (hit) { const tid = hit.id.replace('mg-card-', ''); if (tid && tid !== linkFromId) { ms.links.push({ id: 'mgl_' + Date.now(), fromId: linkFromId, toId: tid, label: '派生・相性' }); saveState(); renderEdges(); } }
+        linkFromId = null;
+      }
+      if (dragId) { dragId = null; saveState(); }
+      if (pan) { pan = false; saveState(); }
+    }, { signal: mgAc.signal });
+    cvEl.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(e.clientX, e.clientY, ms.vp.scale * Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.002))); }, { passive: false });
+
+    document.getElementById('mg-add-root').onclick = () => openMagicModal(null);
+    document.getElementById('mg-zin').onclick = () => { const r = cvEl.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, ms.vp.scale * 1.15); };
+    document.getElementById('mg-zout').onclick = () => { const r = cvEl.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, ms.vp.scale / 1.15); };
+    document.getElementById('mg-zfit').onclick = () => { ms.vp = { x: 30, y: 30, scale: 1 }; updateVp(); saveState(); };
+    document.getElementById('mg-png-btn').onclick = () => {
+      if (!ms.nodes.length) { showToast('能力ノードがありません', 'info'); return; }
+      const minX = Math.min(...ms.nodes.map(n => n.x)) - 40, minY = Math.min(...ms.nodes.map(n => n.y)) - 40;
+      const maxX = Math.max(...ms.nodes.map(n => n.x + CW)) + 40, maxY = Math.max(...ms.nodes.map(n => n.y + CH)) + 60;
+      const cv = document.createElement('canvas'); cv.width = Math.max(800, maxX - minX); cv.height = Math.max(500, maxY - minY);
+      const ctx = cv.getContext('2d'); ctx.fillStyle = state.darkMode ? '#0f172a' : '#f8fafc'; ctx.fillRect(0, 0, cv.width, cv.height);
+      const ox = -minX, oy = -minY;
+      ms.nodes.forEach(n => {
+        if (!n.parentId) return; const par = ms.nodes.find(x => x.id === n.parentId); if (!par) return;
+        ctx.strokeStyle = '#9333ea'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(par.x + ox + CW / 2, par.y + oy + CH); ctx.lineTo(n.x + ox + CW / 2, n.y + oy); ctx.stroke();
+      });
+      ms.nodes.forEach(n => {
+        const x = n.x + ox, y = n.y + oy;
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = n.color || '#9333ea'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, CW, CH, 14); else ctx.rect(x, y, CW, CH); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = n.color || '#9333ea'; ctx.fillRect(x, y, CW, 28);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`${n.category || ''}・${n.rank || ''}`, x + 10, y + 18);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.fillText((n.name || '').slice(0, 16), x + 10, y + 52);
+        ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText((n.desc || '').slice(0, 22), x + 10, y + 76);
+      });
+      ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = state.darkMode ? '#cbd5e1' : '#334155'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('＃SSM創作支援メーカー', cv.width - 20, cv.height - 16); ctx.restore();
+      const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `${p.name}_魔法能力系統図.png`; a.click();
+      showToast('系統図PNGを保存しました');
+    };
+
+    updateVp(); renderNodes();
+  }
+
+  // =====================================================================
+  // TOOL 9: 架空年表・歴史イベントメーカー（連携）
+  // =====================================================================
+  function renderTimelineTool(main, p) {
+    if (!p.timelineEvents) p.timelineEvents = [];
+    const sorted = [...p.timelineEvents].sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
+    const eraRows = [];
+    sorted.forEach(ev => {
+      const key = `${Number(ev.sortOrder) || 0}__${ev.year || ''}`;
+      let row = eraRows.find(r => r.key === key);
+      if (!row) { row = { key, year: ev.year || '時期未定', sortOrder: Number(ev.sortOrder) || 0, events: [] }; eraRows.push(row); }
+      row.events.push(ev);
+    });
+
+    main.innerHTML = `
+      <div class="max-w-6xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">⑨ 架空年表・歴史イベントメーカー</h2>
+            <p class="text-xs text-slate-500">世界の出来事を時系列で整理。同時期の別場所の出来事は「+ 右横に追加」で並べて記録できます</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="tl-import-plot" class="px-3 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">プロット各話を取り込む</button>
+            <button id="tl-add-btn" class="px-3 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold">+ 歴史イベント追加</button>
+            <button id="tl-png-btn" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">PNG保存</button>
+          </div>
+        </div>
+
+        <div class="relative pl-6 border-l-2 border-cyan-300 space-y-5">
+          ${eraRows.length === 0 ? `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-400">「+ 歴史イベント追加」または「プロット各話を取り込む」から年表を作成できます。</div>` : ''}
+          ${eraRows.map(row => `
+            <div class="relative space-y-2">
+              <span class="absolute -left-[33px] top-3 w-4 h-4 rounded-full bg-cyan-600 border-4 border-white shadow"></span>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-xs font-extrabold">${esc(row.year)}</span>
+                <button data-tl-side="${row.events[0].id}" class="px-2.5 py-0.5 rounded-full bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-800 text-[11px] font-bold">+ 右横に追加（同時期）</button>
+              </div>
+              <div class="flex gap-3 overflow-x-auto pb-1">
+                ${row.events.map(ev => {
+                  const chars = (ev.charIds || []).map(cid => p.characters.find(c => c.id === cid)).filter(Boolean);
+                  const orgs = (ev.orgIds || []).map(oid => (p.org?.nodes || []).find(o => o.id === oid)).filter(Boolean);
+                  return `
+                    <div class="min-w-[290px] flex-1 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                          <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">${esc(ev.category || '事件')}</span>
+                          <h3 class="font-bold text-sm text-slate-900 truncate">${esc(ev.title)}</h3>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <button data-tl-dup="${ev.id}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold">複製</button>
+                          <button data-tl-edit="${ev.id}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold">編集</button>
+                          <button data-tl-del="${ev.id}" class="text-slate-400 hover:text-rose-600 px-1 font-bold">×</button>
+                        </div>
+                      </div>
+                      <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">${esc(ev.summary || '')}</p>
+                      <div class="flex flex-wrap gap-1.5 pt-1">
+                        ${ev.placeName ? `<span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-semibold">📍 ${esc(ev.placeName)}</span>` : ''}
+                        ${chars.map(c => `<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 text-[11px] font-semibold">🧑 ${esc(c.name)}</span>`).join('')}
+                        ${orgs.map(o => `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold">🏛️ ${esc(o.title)}</span>`).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    function openTimelineModal(editEv = null, preset = null) {
+      const mapPlaces = (p.mapData?.objects || []).map(o => o.name);
+      openModal(editEv ? '歴史イベントを編集' : (preset ? '同時期の歴史イベントを右横に追加' : '歴史イベントを追加'), `
+        <div class="space-y-3 text-sm">
+          <div class="grid grid-cols-3 gap-2">
+            <input id="tle-year" value="${esc(editEv?.year ?? preset?.year ?? '')}" placeholder="年号・時期（例：星暦1024年）" class="col-span-2 border rounded-xl p-2" />
+            <input id="tle-sort" type="number" value="${esc(editEv?.sortOrder ?? preset?.sortOrder ?? (p.timelineEvents.length + 1) * 10)}" placeholder="並び順数値" class="border rounded-xl p-2" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="tle-title" value="${esc(editEv?.title || '')}" placeholder="出来事のタイトル" class="border rounded-xl p-2 font-bold" />
+            <select id="tle-cat" class="border rounded-xl p-2">
+              ${['事件', '戦争', '建国', 'キャラ動向', '災害・異変', 'その他'].map(c => `<option ${editEv?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+          <input id="tle-place" list="tl-place-dl" value="${esc(editEv?.placeName || '')}" placeholder="発生場所（マップ拠点から選択可）" class="w-full border rounded-xl p-2" />
+          <datalist id="tl-place-dl">${mapPlaces.map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist>
+          <textarea id="tle-sum" rows="3" placeholder="出来事の詳細・影響..." class="w-full border rounded-xl p-2 text-xs">${esc(editEv?.summary || '')}</textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">関連キャラ</label>
+              <div class="max-h-24 overflow-y-auto p-2 rounded-xl border bg-slate-50 space-y-1">
+                ${p.characters.map(c => `<label class="flex items-center gap-1.5 text-xs"><input type="checkbox" class="tle-c" value="${c.id}" ${(editEv?.charIds || []).includes(c.id) ? 'checked' : ''} />${esc(c.name)}</label>`).join('') || '<span class="text-xs text-slate-400">なし</span>'}
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">関連組織</label>
+              <div class="max-h-24 overflow-y-auto p-2 rounded-xl border bg-slate-50 space-y-1">
+                ${(p.org?.nodes || []).map(o => `<label class="flex items-center gap-1.5 text-xs"><input type="checkbox" class="tle-o" value="${o.id}" ${(editEv?.orgIds || []).includes(o.id) ? 'checked' : ''} />${esc(o.title)}</label>`).join('') || '<span class="text-xs text-slate-400">なし</span>'}
+              </div>
+            </div>
+          </div>
+          <button id="tle-save" class="w-full py-2.5 rounded-xl bg-cyan-600 text-white text-xs font-bold">保存</button>
+        </div>
+      `);
+      document.getElementById('tle-save').onclick = () => {
+        const data = {
+          year: document.getElementById('tle-year').value || '時期未定',
+          sortOrder: Number(document.getElementById('tle-sort').value) || 0,
+          title: document.getElementById('tle-title').value || '新規イベント',
+          category: document.getElementById('tle-cat').value,
+          placeName: document.getElementById('tle-place').value,
+          summary: document.getElementById('tle-sum').value,
+          charIds: [...document.querySelectorAll('.tle-c:checked')].map(x => x.value),
+          orgIds: [...document.querySelectorAll('.tle-o:checked')].map(x => x.value)
+        };
+        if (editEv) Object.assign(editEv, data);
+        else p.timelineEvents.push({ id: 'tl_' + Date.now(), ...data });
+        saveState(); closeModal(); renderWorkspace();
+      };
+    }
+
+    document.getElementById('tl-add-btn').onclick = () => openTimelineModal(null);
+    main.querySelectorAll('[data-tl-side]').forEach(b => b.onclick = () => {
+      const ref = p.timelineEvents.find(x => x.id === b.getAttribute('data-tl-side'));
+      if (ref) openTimelineModal(null, { year: ref.year, sortOrder: ref.sortOrder });
+    });
+    main.querySelectorAll('[data-tl-dup]').forEach(b => b.onclick = () => {
+      const ref = p.timelineEvents.find(x => x.id === b.getAttribute('data-tl-dup'));
+      if (!ref) return;
+      const copy = { ...JSON.parse(JSON.stringify(ref)), id: 'tl_' + Date.now(), title: `${ref.title}（複製）` };
+      delete copy.linkedEpId;
+      p.timelineEvents.push(copy); saveState(); renderWorkspace(); showToast('歴史イベントを複製しました');
+    });
+    main.querySelectorAll('[data-tl-edit]').forEach(b => b.onclick = () => openTimelineModal(p.timelineEvents.find(x => x.id === b.getAttribute('data-tl-edit'))));
+    main.querySelectorAll('[data-tl-del]').forEach(b => b.onclick = () => { p.timelineEvents = p.timelineEvents.filter(x => x.id !== b.getAttribute('data-tl-del')); saveState(); renderWorkspace(); });
+
+    document.getElementById('tl-import-plot').onclick = () => {
+      const eps = [];
+      (p.plot?.parts || []).forEach(pt => (pt.chapters || []).forEach(ch => (ch.episodes || []).forEach(ep => eps.push(ep))));
+      (p.plot?.standaloneChapters || []).forEach(ch => (ch.episodes || []).forEach(ep => eps.push(ep)));
+      (p.plot?.standaloneEpisodes || []).forEach(ep => eps.push(ep));
+      let added = 0;
+      eps.forEach((ep, idx) => {
+        if (!ep.timeWhen) return;
+        const exists = p.timelineEvents.some(ev => ev.linkedEpId === ep.id);
+        if (!exists) {
+          p.timelineEvents.push({
+            id: 'tl_ep_' + ep.id, linkedEpId: ep.id,
+            year: ep.timeWhen, sortOrder: 2000 + idx * 10,
+            category: '物語本編', title: `${ep.num || ''} ${ep.title || ''}`.trim(),
+            summary: ep.synopsis || '', placeName: ep.stage || '', charIds: [], orgIds: []
+          });
+          added++;
+        }
+      });
+      saveState(); renderWorkspace();
+      showToast(added > 0 ? `プロットから ${added}件 の時期付きイベントを取り込みました` : '取り込める新規の時期付き話がありませんでした', added > 0 ? 'success' : 'info');
+    };
+
+    document.getElementById('tl-png-btn').onclick = () => {
+      const cv = document.createElement('canvas'); cv.width = 1000; cv.height = Math.max(480, 140 + sorted.length * 105);
+      const ctx = cv.getContext('2d'); ctx.fillStyle = state.darkMode ? '#0f172a' : '#f8fafc'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = state.darkMode ? '#f8fafc' : '#0f172a'; ctx.font = 'bold 24px sans-serif'; ctx.fillText(`${p.name} ― 架空年表`, 48, 56);
+      ctx.strokeStyle = '#0891b2'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(68, 90); ctx.lineTo(68, cv.height - 50); ctx.stroke();
+      let y = 105;
+      sorted.forEach(ev => {
+        ctx.fillStyle = '#0891b2'; ctx.beginPath(); ctx.arc(68, y + 16, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = state.darkMode ? '#1e293b' : '#ffffff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(96, y, 856, 84, 12); else ctx.rect(96, y, 856, 84); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0e7490'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(`${ev.year}  [${ev.category}]`, 114, y + 24);
+        ctx.fillStyle = state.darkMode ? '#f8fafc' : '#0f172a'; ctx.font = 'bold 16px sans-serif'; ctx.fillText((ev.title || '').slice(0, 36), 114, y + 48);
+        ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText((ev.summary || '').replace(/\n/g, ' ').slice(0, 62), 114, y + 70);
+        y += 100;
+      });
+      ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = state.darkMode ? '#cbd5e1' : '#334155'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('＃SSM創作支援メーカー', 952, cv.height - 16); ctx.restore();
+      const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `${p.name}_年表.png`; a.click();
+      showToast('年表PNGを保存しました');
+    };
+  }
+
+  // =====================================================================
+  // GLOBAL FEATURE: 執筆サポート（矛盾チェック）
+  // =====================================================================
+  function openConsistencyChecker() {
+    const p = getProject();
+    const issues = [];
+    const charIds = new Set((p.characters || []).map(c => c.id));
+    const orgIds = new Set((p.org?.nodes || []).map(o => o.id));
+    const mapObjIds = new Set((p.mapData?.objects || []).map(o => o.id));
+
+    // 1. Characters
+    const charNames = {};
+    (p.characters || []).forEach(c => {
+      if (!c.name || !c.name.trim()) issues.push({ level: '警告', tool: 'char', msg: '名前が未設定のキャラクターがいます。' });
+      else { charNames[c.name] = (charNames[c.name] || 0) + 1; }
+    });
+    Object.entries(charNames).forEach(([nm, cnt]) => { if (cnt > 1) issues.push({ level: '警告', tool: 'char', msg: `キャラクター名「${nm}」が ${cnt}件 重複しています。` }); });
+
+    // 2. Relations & Deep Relations
+    (p.relData?.nodes || []).forEach(n => {
+      if (n.charId && !charIds.has(n.charId)) issues.push({ level: 'エラー', tool: 'rel', msg: `相関図ノード「${n.name}」の参照元キャラが削除されています。` });
+    });
+    (p.deepRelations || []).forEach(dr => {
+      (dr.charIds || []).forEach(cid => { if (!charIds.has(cid)) issues.push({ level: 'エラー', tool: 'deep', msg: `詳細関係図「${dr.title}」に削除済みキャラの参照が残っています。` }); });
+    });
+
+    // 3. Org & Roster
+    const assignedCharMap = {};
+    (p.org?.nodes || []).forEach(o => {
+      if (o.parentId && !orgIds.has(o.parentId)) issues.push({ level: 'エラー', tool: 'org', msg: `組織「${o.title}」の親組織が存在しません。` });
+      (o.memberIds || []).forEach(cid => {
+        if (!charIds.has(cid)) issues.push({ level: 'エラー', tool: 'org', msg: `組織「${o.title}」に削除済みキャラが配属されています。` });
+        else { (assignedCharMap[cid] ||= []).push(o.title); }
+      });
+    });
+    Object.entries(assignedCharMap).forEach(([cid, list]) => {
+      if (list.length > 1) {
+        const cn = p.characters.find(c => c.id === cid)?.name || cid;
+        issues.push({ level: 'ヒント', tool: 'org', msg: `「${cn}」が複数の組織（${list.join(' / ')}）に重複配属されています。` });
+      }
+    });
+    (p.org?.roster || []).forEach(r => {
+      if (r.orgNodeId && !orgIds.has(r.orgNodeId)) issues.push({ level: '警告', tool: 'org', msg: `構成員「${r.name || '無名'}」の所属組織が存在しません。` });
+    });
+
+    // 4. Map
+    (p.mapData?.charTokens || []).forEach(tk => {
+      if (!charIds.has(tk.charId)) issues.push({ level: 'エラー', tool: 'map', msg: 'マップ上に削除済みキャラの駒が残っています。' });
+    });
+    (p.mapData?.routes || []).forEach(rt => {
+      if (!mapObjIds.has(rt.fromId) || !mapObjIds.has(rt.toId)) issues.push({ level: 'エラー', tool: 'map', msg: `マップのルート「${rt.name}」の接続先拠点が削除されています。` });
+    });
+
+    // 5. Plot & Foreshadowing
+    const allEps = [];
+    (p.plot?.parts || []).forEach(pt => (pt.chapters || []).forEach(ch => (ch.episodes || []).forEach(ep => allEps.push(ep))));
+    (p.plot?.standaloneChapters || []).forEach(ch => (ch.episodes || []).forEach(ep => allEps.push(ep)));
+    (p.plot?.standaloneEpisodes || []).forEach(ep => allEps.push(ep));
+
+    allEps.forEach(ep => {
+      if (!ep.timeWhen || !ep.timeWhen.trim()) issues.push({ level: 'ヒント', tool: 'plot', msg: `「${ep.num || ''} ${ep.title || ''}」の時期（いつの出来事か）が未入力です。` });
+    });
+    const epKeys = allEps.flatMap(ep => [ep.num, ep.title].map(x => (x || '').trim()).filter(Boolean));
+    (p.plot?.foreshadowings || []).forEach(f => {
+      if (f.status === '未回収') issues.push({ level: '警告', tool: 'plot', msg: `伏線「${f.title}」が未回収のままです（設置：${f.setupEp || '未指定'}）。` });
+      if (f.setupEp && !epKeys.some(k => f.setupEp.includes(k))) issues.push({ level: 'ヒント', tool: 'plot', msg: `伏線「${f.title}」の設置話（${f.setupEp}）に一致する話が各話リストに見つかりません。` });
+      if (f.payoffEp && !epKeys.some(k => f.payoffEp.includes(k))) issues.push({ level: 'ヒント', tool: 'plot', msg: `伏線「${f.title}」の回収話（${f.payoffEp}）に一致する話が各話リストに見つかりません。` });
+    });
+
+    // 6. Timeline
+    (p.timelineEvents || []).forEach(ev => {
+      (ev.charIds || []).forEach(cid => { if (!charIds.has(cid)) issues.push({ level: 'エラー', tool: 'timeline', msg: `年表「${ev.title}」に削除済みキャラが紐づいています。` }); });
+      (ev.orgIds || []).forEach(oid => { if (!orgIds.has(oid)) issues.push({ level: 'エラー', tool: 'timeline', msg: `年表「${ev.title}」に削除済み組織が紐づいています。` }); });
+    });
+
+    const badgeCls = { 'エラー': 'bg-rose-100 text-rose-700', '警告': 'bg-amber-100 text-amber-800', 'ヒント': 'bg-sky-100 text-sky-700' };
+    openModal(`執筆サポート：矛盾チェック（${p.name}）`, `
+      <div class="space-y-3">
+        <div class="text-xs text-slate-500">プロジェクト全体のキャラ・組織・マップ・プロット・伏線・年表を横断チェックしました（検出: <strong>${issues.length}件</strong>）。</div>
+        ${issues.length === 0 ? `<div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold text-center">矛盾や参照切れは見つかりませんでした！</div>` : `
+          <div class="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
+            ${issues.map(it => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="px-2 py-0.5 rounded-full font-bold shrink-0 ${badgeCls[it.level]}">${it.level}</span>
+                  <span class="text-slate-700">${esc(it.msg)}</span>
+                </div>
+                <button data-cc-go="${it.tool}" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold shrink-0">確認 →</button>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      </div>
+    `);
+    document.querySelectorAll('[data-cc-go]').forEach(b => b.onclick = () => { closeModal(); switchPage('workspace', b.getAttribute('data-cc-go')); });
   }
 
   // =====================================================================
@@ -4201,6 +5474,7 @@
   document.querySelectorAll('.page-tab, .footer-page-link').forEach(btn => btn.addEventListener('click', () => switchPage(btn.getAttribute('data-page'))));
   document.getElementById('nav-home-btn').addEventListener('click', () => switchPage('portal'));
   document.getElementById('go-guide-btn').addEventListener('click', () => switchPage('guide'));
+  document.getElementById('global-consistency-btn').addEventListener('click', openConsistencyChecker);
   document.getElementById('global-theme-btn').addEventListener('click', () => {
     state.darkMode = !state.darkMode;
     saveState();
@@ -4267,14 +5541,8 @@
   renderProjectSelect();
   switchPage('portal');
   </script>
-  <!-- ここから横並び広告エリア -->
-<div style="max-width: 640px; width: 100%; margin: 30px auto; padding: 0 10px; box-sizing: border-box;">
-  <!-- PR表記 -->
-  <div style="text-align: left; font-size: 11px; color: #777; margin-bottom: 6px; line-height: 1;">
-    PR
-  </div>
 
-  <!-- 横並びの枠（PCでは横並び、スマホでは自動で縦並び） -->
+    <!-- 横並びの枠（PCでは横並び、スマホでは自動で縦並び） -->
   <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
     <!-- 1つ目の広告 -->
     <div style="max-width: 100%; text-align: center;">
@@ -4298,5 +5566,6 @@
 <footer>
   <!-- 既存のフッター内容 -->
 </footer>
-　</body>
+  
+</body>
 </html>
